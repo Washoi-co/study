@@ -12,6 +12,8 @@
                      until：この日まで（Gift など）。過ぎてから build すると箱を作らない＝開けない。alias：前の番号（同じパスワードで開ける）
                      track：その生徒の専門（下の TRACKS のキー）。ONにすると話すも単語もその専門になる。無い生徒は普通の教材だけ
                      shadowing："business" ならシャドーイングは Business の動画だけ（無ければ General と Business の2つのタブ）
+                     extra：その生徒だけの追加コースのファイル（例 "business_s.json"＝STU005 の Business S。2026-11-30 kimi）。
+                            中身はアプリの章の形そのまま（study-src/to_app_s.py が作る）。レベルの並びに「Business S」が1つ増える
                      only：true なら全部その専門の仕様（話すは専門の章だけ・単語は General・Native＋専門だけ）。無ければ専門が1つ増えるだけ
   business.json / civil.json  専門の章 [{ch,title,ja,items:[[T,S,T訳,S訳,絵文字],...]}]。その専門の生徒だけが開ける
 生徒を足した・パスワードを変えた時は、もう一度これを実行して data.enc を push する。
@@ -120,6 +122,11 @@ def main():
             continue
         tkeys[tid], tiv = os.urandom(32), os.urandom(12)
         out["t"][tid] = {"i": b64(tiv), "c": b64(AESGCM(tkeys[tid]).encrypt(tiv, json.dumps(lv, ensure_ascii=False).encode(), None))}
+    xkeys = {}   # 生徒だけの追加コース（students.json の extra）：ファイルごとに別の鍵。その生徒にだけ鍵を渡す
+    for f in sorted({st["extra"] for st in students if st.get("extra")}):
+        lv = {"id": "s", "name": "Business S", "chapters": json.load(open(os.path.join(SRC, f), encoding="utf-8"))}
+        xkeys[f], xiv = os.urandom(32), os.urandom(12)
+        out["t"]["x:" + f] = {"i": b64(xiv), "c": b64(AESGCM(xkeys[f]).encrypt(xiv, json.dumps(lv, ensure_ascii=False).encode(), None))}
     pk_file = os.path.join(os.path.dirname(__file__), "..", "exam-src", "bank", "plus.key")
     if not os.path.exists(pk_file):   # club-kit/build.py の plus_key() と同じ物（どちらが先に作ってもよい）
         with open(pk_file, "w") as f:
@@ -145,6 +152,8 @@ def main():
                 me["track"].update({"only": True, "groups": ["General", "Native", TRACKS[tid]["words"]]})
             if tid in tkeys:
                 me["kb"] = b64(tkeys[tid])
+        if st.get("extra") in xkeys:
+            me["kx"] = {"id": "x:" + st["extra"], "k": b64(xkeys[st["extra"]])}
         if st.get("shadowing") == "business":   # シャドーイングは Business だけ（2026-11-18 kimi）
             me["shadow"] = "business"
         inner = json.dumps(me, ensure_ascii=False).encode()

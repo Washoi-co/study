@@ -271,6 +271,11 @@ async function unlock(sid,pass,as){   /* as：体験コードの時だけ {sid, 
     data.levels.push(JSON.parse(await dec(bk,tb)));
     if(TRACK.only)data.levels=data.levels.filter(l=>l.id==="z");   /* 全部専門仕様の生徒（students.json の only）：Beginner・Intermediate は出さない（2026-11-15 kimi） */
   }
+  const xb=me.kx&&enc.t&&enc.t[me.kx.id];
+  if(xb){   /* その生徒だけの追加コース（students.json の extra。STU005 の Business S。2026-11-30 kimi） */
+    const xk=await crypto.subtle.importKey("raw",b64(me.kx.k),"AES-GCM",false,["decrypt"]);
+    data.levels.push(JSON.parse(await dec(xk,xb)));
+  }
   store.set("track",TRACK);   /* 単語のページが読む（専門のコースの出し方） */
   store.set("shadow",me.shadow||null);   /* シャドーイングが読む（"business"＝Business だけ。2026-11-18） */
   store.set("pk",me.pk||null);   /* 単語帳・模擬テストの plus（本生徒だけの問題）を開ける鍵（2026-11-04 監査 M1） */
@@ -385,7 +390,7 @@ function go(ch,s){
   let html="",u=null;
   level().chapters.forEach((c,i)=>{
     if(c.u!==u){if(u)html+="</optgroup>";u=c.u;html+='<optgroup label="'+esc(level().name)+" "+u+'">';}
-    html+='<option value="'+i+'">Ch '+c.n+"　"+esc(c.title)+"</option>";
+    html+='<option value="'+i+'">'+esc(c.tag||"Ch "+c.n)+"　"+esc(c.title)+"</option>";
   });
   $("chsel").innerHTML=html+"</optgroup>";
   $("chsel").value=CH;
