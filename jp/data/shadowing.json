@@ -1,0 +1,542 @@
+[
+ {
+  "id": "n4-01",
+  "level": "N4",
+  "title": "自己紹介",
+  "lines": [
+   {
+    "ja": "はじめまして。",
+    "en": "Nice to meet you."
+   },
+   {
+    "ja": "ミラーです。",
+    "en": "I'm Miller."
+   },
+   {
+    "ja": "アメリカから来ました。",
+    "en": "I came from America."
+   },
+   {
+    "ja": "会社で営業をしています。",
+    "en": "I work in sales."
+   },
+   {
+    "ja": "日本に来て、二年です。",
+    "en": "I've been in Japan for two years."
+   },
+   {
+    "ja": "趣味は料理です。",
+    "en": "My hobby is cooking."
+   },
+   {
+    "ja": "よろしくお願いします。",
+    "en": "Pleased to work with you."
+   }
+  ]
+ },
+ {
+  "id": "n4-02",
+  "level": "N4",
+  "title": "会議室の予約",
+  "lines": [
+   {
+    "ja": "すみません、会議室を借りたいです。",
+    "en": "Excuse me, I'd like to use a meeting room."
+   },
+   {
+    "ja": "いつがいいですか。",
+    "en": "When would be good?"
+   },
+   {
+    "ja": "あした、三時からです。",
+    "en": "Tomorrow, from three."
+   },
+   {
+    "ja": "何人ですか。",
+    "en": "How many people?"
+   },
+   {
+    "ja": "六人です。",
+    "en": "Six people."
+   },
+   {
+    "ja": "三階の会議室が空いています。",
+    "en": "The third-floor room is free."
+   },
+   {
+    "ja": "では、そこをお願いします。",
+    "en": "Then, that one please."
+   },
+   {
+    "ja": "わかりました。予約します。",
+    "en": "Understood. I'll book it."
+   }
+  ]
+ },
+ {
+  "id": "n4-03",
+  "level": "N4",
+  "title": "道を聞く",
+  "lines": [
+   {
+    "ja": "すみません。駅はどこですか。",
+    "en": "Excuse me. Where is the station?"
+   },
+   {
+    "ja": "この道をまっすぐ行ってください。",
+    "en": "Go straight on this road."
+   },
+   {
+    "ja": "コンビニの角を右に曲がります。",
+    "en": "Turn right at the convenience store."
+   },
+   {
+    "ja": "そこから五分ぐらいです。",
+    "en": "It's about five minutes from there."
+   },
+   {
+    "ja": "歩いて行けますか。",
+    "en": "Can I walk there?"
+   },
+   {
+    "ja": "はい、歩いて行けますよ。",
+    "en": "Yes, you can walk."
+   },
+   {
+    "ja": "ありがとうございました。",
+    "en": "Thank you very much."
+   }
+  ]
+ },
+ {
+  "id": "n4-04",
+  "level": "N4",
+  "title": "お昼ご飯",
+  "lines": [
+   {
+    "ja": "今日はとても暑いですね。",
+    "en": "It's very hot today."
+   },
+   {
+    "ja": "お昼は何を食べますか。",
+    "en": "What will you eat for lunch?"
+   },
+   {
+    "ja": "冷たいそばがいいです。",
+    "en": "Cold soba sounds good."
+   },
+   {
+    "ja": "駅の近くにおいしい店があります。",
+    "en": "There's a tasty place near the station."
+   },
+   {
+    "ja": "雨が降りそうですよ。",
+    "en": "It looks like rain."
+   },
+   {
+    "ja": "かさを持って行きましょう。",
+    "en": "Let's take an umbrella."
+   },
+   {
+    "ja": "十二時に会社の前で会いましょう。",
+    "en": "Let's meet in front of the office at noon."
+   }
+  ]
+ },
+ {
+  "id": "n3-01",
+  "level": "N3",
+  "title": "仕事の依頼",
+  "lines": [
+   {
+    "ja": "お疲れさまです。ちょっといいですか。",
+    "en": "Hi, do you have a moment?"
+   },
+   {
+    "ja": "来週の会議の資料をお願いしたいんです。",
+    "en": "I'd like to ask you to make the materials for next week's meeting."
+   },
+   {
+    "ja": "締め切りはいつですか。",
+    "en": "When is the deadline?"
+   },
+   {
+    "ja": "金曜日までにお願いできますか。",
+    "en": "Could you do it by Friday?"
+   },
+   {
+    "ja": "わかりました。今日中に案を作ります。",
+    "en": "Okay. I'll draft it by the end of today."
+   },
+   {
+    "ja": "できたら、先に見せてください。",
+    "en": "When it's done, please show me first."
+   },
+   {
+    "ja": "はい、確認していただいてから進めます。",
+    "en": "Yes, I'll proceed after you check it."
+   }
+  ]
+ },
+ {
+  "id": "n3-02",
+  "level": "N3",
+  "title": "出張の準備",
+  "lines": [
+   {
+    "ja": "来週、大阪へ出張することになりました。",
+    "en": "I'm going on a business trip to Osaka next week."
+   },
+   {
+    "ja": "新幹線のチケットはもう取りましたか。",
+    "en": "Have you already got the shinkansen ticket?"
+   },
+   {
+    "ja": "いいえ、まだなので、今日取ります。",
+    "en": "No, not yet, so I'll get it today."
+   },
+   {
+    "ja": "ホテルは会社が予約してくれます。",
+    "en": "The company books the hotel for me."
+   },
+   {
+    "ja": "お客様に渡す資料も印刷しておきます。",
+    "en": "I'll also print the materials for the client."
+   },
+   {
+    "ja": "天気予報によると、向こうは雨だそうです。",
+    "en": "The forecast says it will rain there."
+   },
+   {
+    "ja": "かさを忘れないようにします。",
+    "en": "I'll make sure not to forget my umbrella."
+   },
+   {
+    "ja": "帰ってきたら、報告書を出します。",
+    "en": "When I return, I'll submit a report."
+   }
+  ]
+ },
+ {
+  "id": "n3-03",
+  "level": "N3",
+  "title": "電話での対応",
+  "lines": [
+   {
+    "ja": "お電話ありがとうございます。",
+    "en": "Thank you for calling."
+   },
+   {
+    "ja": "先日買った商品が壊れていたんです。",
+    "en": "The product I bought the other day was broken."
+   },
+   {
+    "ja": "申し訳ございません。詳しく教えていただけますか。",
+    "en": "I'm very sorry. Could you tell me the details?"
+   },
+   {
+    "ja": "箱を開けたら、画面が割れていました。",
+    "en": "When I opened the box, the screen was cracked."
+   },
+   {
+    "ja": "すぐに新しい物をお送りします。",
+    "en": "We'll send a new one right away."
+   },
+   {
+    "ja": "古い物は、どうすればいいですか。",
+    "en": "What should I do with the old one?"
+   },
+   {
+    "ja": "同じ箱に入れて、送り返してください。",
+    "en": "Please put it in the same box and send it back."
+   }
+  ]
+ },
+ {
+  "id": "n3-04",
+  "level": "N3",
+  "title": "ニュース：駅の混雑",
+  "lines": [
+   {
+    "ja": "今朝、都内の主要な駅で混雑が見られました。",
+    "en": "This morning, crowds were seen at major stations in Tokyo."
+   },
+   {
+    "ja": "信号トラブルの影響で、電車が三十分ほど遅れたためです。",
+    "en": "This was because trains were delayed about 30 minutes due to a signal problem."
+   },
+   {
+    "ja": "会社に遅れる人が相次ぎました。",
+    "en": "Many people were late to work."
+   },
+   {
+    "ja": "鉄道会社は、遅延証明書を出しています。",
+    "en": "The railway company is issuing delay certificates."
+   },
+   {
+    "ja": "必要な人は、駅で受け取ることができます。",
+    "en": "Those who need one can get it at the station."
+   },
+   {
+    "ja": "夕方には、通常どおりに戻る見込みです。",
+    "en": "It is expected to be back to normal by evening."
+   }
+  ]
+ },
+ {
+  "id": "n2-01",
+  "level": "N2",
+  "title": "進捗の報告",
+  "lines": [
+   {
+    "ja": "現在の進み具合についてご報告します。",
+    "en": "I'll report on current progress."
+   },
+   {
+    "ja": "開発は、予定より一週間ほど遅れています。",
+    "en": "Development is about a week behind schedule."
+   },
+   {
+    "ja": "原因は、仕様の変更が重なったことです。",
+    "en": "The cause is repeated specification changes."
+   },
+   {
+    "ja": "そのため、テストの期間を短くする予定です。",
+    "en": "So we plan to shorten the testing period."
+   },
+   {
+    "ja": "ただし、品質は落とさないようにします。",
+    "en": "However, we'll make sure quality does not drop."
+   },
+   {
+    "ja": "来週の月曜日までに、改めて日程をお知らせします。",
+    "en": "We'll inform you of the schedule again by next Monday."
+   },
+   {
+    "ja": "ご迷惑をおかけして、申し訳ありません。",
+    "en": "We apologize for the inconvenience."
+   }
+  ]
+ },
+ {
+  "id": "n2-02",
+  "level": "N2",
+  "title": "ニュース：社内の取り組み",
+  "lines": [
+   {
+    "ja": "ある企業が、週四日勤務の制度を導入しました。",
+    "en": "A company introduced a four-day work week."
+   },
+   {
+    "ja": "給与は変えずに、勤務日数だけを減らす仕組みです。",
+    "en": "Only the number of workdays is cut, with pay unchanged."
+   },
+   {
+    "ja": "社員からは、家族と過ごす時間が増えたと好評です。",
+    "en": "Employees welcome having more time with their families."
+   },
+   {
+    "ja": "一方で、仕事が終わらないという声も出ています。",
+    "en": "On the other hand, some say work doesn't get finished."
+   },
+   {
+    "ja": "会社は、会議の数を減らして対応しています。",
+    "en": "The company is responding by reducing meetings."
+   },
+   {
+    "ja": "今後、結果を見て制度を見直すとしています。",
+    "en": "It says it will review the system based on results."
+   }
+  ]
+ },
+ {
+  "id": "n2-03",
+  "level": "N2",
+  "title": "敬語の説明",
+  "lines": [
+   {
+    "ja": "日本語の敬語には、大きく三つの種類があります。",
+    "en": "Japanese honorific language has three main types."
+   },
+   {
+    "ja": "相手を高める尊敬語、自分を低くする謙譲語、",
+    "en": "Respectful speech raising others, humble speech lowering oneself,"
+   },
+   {
+    "ja": "そして、丁寧に話す丁寧語です。",
+    "en": "and polite speech."
+   },
+   {
+    "ja": "たとえば、「行く」は、尊敬語では「いらっしゃる」になります。",
+    "en": "For example, 'go' becomes 'irassharu' in respectful form."
+   },
+   {
+    "ja": "謙譲語では、「参る」を使います。",
+    "en": "In humble form, 'mairu' is used."
+   },
+   {
+    "ja": "場面に合わせて使い分けることが大切です。",
+    "en": "It's important to use them according to the situation."
+   }
+  ]
+ },
+ {
+  "id": "n2-04",
+  "level": "N2",
+  "title": "商談",
+  "lines": [
+   {
+    "ja": "本日はお時間をいただき、ありがとうございます。",
+    "en": "Thank you for your time today."
+   },
+   {
+    "ja": "早速ですが、新しいサービスについてご説明します。",
+    "en": "Let me get right to explaining our new service."
+   },
+   {
+    "ja": "このサービスを使うと、作業時間を半分に減らせます。",
+    "en": "With this service, you can cut the time spent on tasks in half."
+   },
+   {
+    "ja": "費用は、人数に応じて変わります。",
+    "en": "The cost varies according to headcount."
+   },
+   {
+    "ja": "まずは、一か月の試用はいかがでしょうか。",
+    "en": "How about a one-month trial first?"
+   },
+   {
+    "ja": "社内で検討してから、改めてご連絡いたします。",
+    "en": "I'll discuss it internally and contact you again."
+   },
+   {
+    "ja": "お待ちしております。",
+    "en": "We look forward to hearing from you."
+   }
+  ]
+ },
+ {
+  "id": "n1-01",
+  "level": "N1",
+  "title": "論説：働き方",
+  "lines": [
+   {
+    "ja": "働き方改革が叫ばれて久しいが、本質的な議論は乏しい。",
+    "en": "Work-style reform has long been touted, but real debate is scarce."
+   },
+   {
+    "ja": "労働時間の短縮ばかりが、目標になっていないだろうか。",
+    "en": "Isn't shortening hours becoming the only goal?"
+   },
+   {
+    "ja": "時間が減っても、仕事の量が変わらなければ意味がない。",
+    "en": "Cutting hours means little if workload remains."
+   },
+   {
+    "ja": "むしろ、何をやめるかを決めることこそが重要だ。",
+    "en": "Rather, deciding what to stop is what matters."
+   },
+   {
+    "ja": "そのためには、現場の裁量を広げる必要がある。",
+    "en": "For that, we must widen discretion on the front line."
+   },
+   {
+    "ja": "制度を整えるだけでは、職場は変わらない。",
+    "en": "Merely setting up systems will not change workplaces."
+   }
+  ]
+ },
+ {
+  "id": "n1-02",
+  "level": "N1",
+  "title": "論説：地方と人口",
+  "lines": [
+   {
+    "ja": "地方の人口減少は、もはや避けられない現実である。",
+    "en": "Population decline in rural areas is now unavoidable."
+   },
+   {
+    "ja": "問題は、減少そのものよりも、その受け止め方にある。",
+    "en": "The issue lies less in the decline itself than in how we perceive it."
+   },
+   {
+    "ja": "人口を維持することだけを目標にすれば、無理が生じる。",
+    "en": "Aiming only to hold population will cause strain."
+   },
+   {
+    "ja": "小さくなっても豊かな地域を、どう築くかが問われている。",
+    "en": "The question is how to build a fulfilling community, even if it is smaller."
+   },
+   {
+    "ja": "そこには、住民自身の主体的な関わりが欠かせない。",
+    "en": "Residents' own active involvement is indispensable."
+   },
+   {
+    "ja": "外から人を呼ぶ前に、今いる人を大切にすべきだ。",
+    "en": "Before calling people in, cherish those already there."
+   }
+  ]
+ },
+ {
+  "id": "n1-03",
+  "level": "N1",
+  "title": "論説：言葉の変化",
+  "lines": [
+   {
+    "ja": "言葉の乱れが嘆かれることは、いつの時代にもあった。",
+    "en": "People have lamented the decline of language in every era."
+   },
+   {
+    "ja": "しかし、変化そのものを悪と決めつけるのは早計だ。",
+    "en": "But it is hasty to label change itself as bad."
+   },
+   {
+    "ja": "今は正しいとされる表現も、かつては新しい言い方だった。",
+    "en": "Expressions deemed correct now were once new."
+   },
+   {
+    "ja": "大切なのは、場面に応じて使い分ける感覚である。",
+    "en": "What matters is the sense to use them by situation."
+   },
+   {
+    "ja": "相手に伝わらなければ、どんな言葉も意味を持たない。",
+    "en": "No words have meaning if they don't reach the listener."
+   },
+   {
+    "ja": "規範を学びつつ、変化にも寛容でありたい。",
+    "en": "I'd like to learn norms while tolerating change."
+   }
+  ]
+ },
+ {
+  "id": "n1-04",
+  "level": "N1",
+  "title": "論説：学び直し",
+  "lines": [
+   {
+    "ja": "社会人の学び直しが、注目を集めている。",
+    "en": "Reskilling among working adults is attracting attention."
+   },
+   {
+    "ja": "技術の進歩が速く、既存の知識は陳腐化しやすいからだ。",
+    "en": "Technology moves fast, so existing knowledge goes stale easily."
+   },
+   {
+    "ja": "とはいえ、学ぶ時間の確保は容易ではない。",
+    "en": "Even so, securing time to study isn't easy."
+   },
+   {
+    "ja": "企業が支援しなければ、個人の努力には限界がある。",
+    "en": "Without company support, personal effort has limits."
+   },
+   {
+    "ja": "学んだ成果を、評価に反映する仕組みも欠かせない。",
+    "en": "A system reflecting results in evaluation is also vital."
+   },
+   {
+    "ja": "学びは、費用ではなく投資として捉えるべきだろう。",
+    "en": "Learning should be seen as an investment, not a cost."
+   }
+  ]
+ }
+]
