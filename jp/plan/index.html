@@ -78,6 +78,9 @@ a.row{text-decoration:none;color:var(--ink)}
     <div><b id="st-week">0</b>日 今週</div>
     <div><b id="st-words">0</b>語 今月</div>
   </div>
+  <p class="sub" id="jp-from" hidden></p>
+  <script>(function(){try{var v=JSON.parse(localStorage.getItem("jp_vocab")||"null"),c=((window.SITE||{}).words.courses||[]).filter(function(x){return v&&x.id===v.start;})[0];if(!v||!c)return;   /* 入会時の単語テストで決まった、毎日の単語の始まり */
+    var n=(+v.from||0)+1,e=document.getElementById("jp-from");e.textContent="毎日の単語：「"+c.t+"」の"+n.toLocaleString()+"語目から（每天的单词：从「"+c.t+"」第"+n+"个词开始）";e.hidden=false;}catch(e){}})();</script>
   <p class="label">今日やること</p>
   <div class="group" id="today"></div>
 

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。メールや電話番号は聞きません。输入昵称即可开始。公司负责人可以看到您何时练习了什么、练习了多少分钟（显示昵称）。不会询问邮箱或电话号码。","code":false},"jp":true};</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F4F5">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/jp/favicon.png">
+<link rel="apple-touch-icon" href="/jp/apple-touch-icon.png">
+<title>単語のレベルチェック｜A-PUSH</title>
+<script>/* 生徒用：ログインしていなければトップへ */try{if(!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))location.replace("/jp/");}catch(e){location.replace("/jp/");}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/jp/ui.css">
+<style>
+/* 単語のレベルチェック（見た目は /ui.css＝ほかのページと同じ。ここは足りない分だけ）
+   種類（General/TOEIC/IELTS/TOEFL/ネイティブ/スラング）を選び、やさしいレベルから6問ずつ。5問以上わかれば次のレベルへ。わからなかったレベルを、おすすめのコースにする。 */
+.en{font-family:var(--en)}
+.tracks{display:flex;flex-direction:column;gap:9px}
+.tracks .row{grid-template-columns:1fr auto}
+.tracks .go{color:var(--brand);font-weight:700;font-size:14px;white-space:nowrap}
+.word{margin:0;font-family:var(--en);font-size:clamp(30px,8vw,40px);font-weight:900;letter-spacing:-.02em;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.say{align-self:center;background:var(--soft);color:var(--brand);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.ch.idk{background:transparent;box-shadow:0 0 0 1px var(--line2) inset;color:var(--mute);font-weight:500;justify-content:center}
+.rc{margin:0;text-align:center;font-family:var(--fd);font-size:clamp(24px,6.5vw,30px);font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--brand)}
+.lv{display:flex;flex-direction:column}
+.lv div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:.5px solid var(--line2);font-size:14px}
+.lv div:last-child{border-bottom:0}
+.lv .y{color:var(--ok);font-weight:700}.lv .n{color:var(--ng);font-weight:700}.lv .s{color:var(--mute)}
+.acts a{text-align:center;text-decoration:none}
+.foot{font-size:12px;color:var(--mute);line-height:1.7;margin:4px 2px 0}
+.notabs .tabbar{display:none!important}   /* はじめのレベルテスト（?full=1）の間は下のタブを出さない（2026-11-19） */
+</style>
+<script src="/jp/say.js"></script><script src="/jp/lock.js"></script>
+</head>
+<body data-tab="wd">
+<main class="screen">
+  <div class="nav"><span class="navl"><span class="mini">単語</span></span><span class="navr"><a class="pill press" href="./" id="to-words" hidden>単語へ</a></span></div>
+  <h1 class="large">レベルチェック</h1>
+  <p class="sub">3〜5分。やさしいレベルから順に出ます。知らない単語は「わからない」を押してください。当てずっぽうより、正しいレベルが出ます。</p>
+
+  <section class="card" id="v-pick"><div class="cin">
+    <p class="say" style="align-self:stretch;background:none;color:var(--mute);font-weight:500;text-align:left;padding:0">どの目的で単語を覚えますか？</p>
+    <div class="tracks" id="tracks"></div>
+  </div></section>
+
+  <section class="card" id="v-q" hidden><div class="cin">
+    <div class="meta"><span id="q-level"></span><span id="q-count"></span></div>
+    <p class="word" id="q-word"></p>
+    <button class="say" id="q-say">🔊 発音を聞く</button>
+    <div class="choices" id="q-choices"></div>
+  </div></section>
+
+  <section class="card" id="v-vs" hidden><div class="cin">
+    <p class="say" style="padding:0;background:none;text-align:left">Versant を受けたことはありますか？</p>
+    <div class="choices"><button class="ch" data-vs="1"><span class="k">Y</span><span>はい</span></button><button class="ch" data-vs="0"><span class="k">N</span><span>いいえ</span></button></div>
+  </div></section>
+
+  <section class="card" id="v-res" hidden><div class="cin">
+    <p class="say" style="padding:0;background:none">あなたにおすすめのコース</p>
+    <p class="rc" id="r-course"></p>
+    <p class="say" style="padding:0;background:none;font-weight:500;color:var(--mute)" id="r-msg"></p>
+    <div class="lv" id="r-levels"></div>
+    <div class="acts"><a class="primary" id="r-start" href="#">このコースで始める</a></div>
+    <div class="acts"><button class="ghost" id="r-again">ほかの目的でもチェックする</button></div>
+  </div></section>
+
+  <p class="foot">目安のチェックです。始めてみて、やさしすぎる・難しすぎると感じたら、単語ページの上のメニューでいつでもコースを変えられます。</p>
+</main>
+
+<script src="/jp/activity.js"></script>
+<script>window.APW_COURSES=(window.SITE||{}).words.courses||[];</script>
+<script>
+// 本コース：単語帳を開ける鍵（ap_pk）が無ければ、トップで開け直す（words/index.html と同じ）
+try{ if((!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))||(!SITE.jp&&!JSON.parse(localStorage.getItem("jp_pk")))) location.replace("/jp/"); }catch(e){ location.replace("/jp/"); }
+// 土木のコースは、その専門の生徒だけ。Business は本コースの全員に出す（2026-10-21 kimi・words/index.html と同じ）
+(function(){ var tr=null;try{tr=JSON.parse(localStorage.getItem("jp_track"));}catch(e){} var mine=tr&&tr.words;
+  APW_COURSES=APW_COURSES.filter(function(x){ return ["土木"].indexOf(x.g)<0||x.g===mine; });
+  if(tr&&tr.groups)APW_COURSES=APW_COURSES.filter(function(x){ return tr.groups.indexOf(x.g)>=0; });   // 全部専門仕様の生徒（only）：General・Native＋専門だけ（2026-11-15 kimi）
+})();
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function speak(t){if(window.apSay)return apSay(t);try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+const PER=6, PASS=5;  // 1レベル6問、5問以上で次へ
+const TRACKS=[
+  {g:"General",d:"中学〜高校の基本。日常会話の土台"},
+  {g:"TOEIC",d:"仕事・ビジネスの英語"},
+  {g:"IELTS",d:"留学・移住。アカデミックな英語"},
+  {g:"TOEFL iBT",d:"アメリカなどへの留学"},
+  // 2026-10-21：ネイティブのフレーズ・スラングは、それぞれ1レベルだけ（ids で選ぶ）
+  {g:"ネイティブ",ids:["native"],d:"会話でよく使うフレーズ"},
+  {g:"スラング",ids:["slang"],d:"SNS・話し言葉の、今どきの英語"},
+  // ビジネスは本コースの全員に。チェックは基本200〜レベル4だけ（biz5〜10 は分野別でレベルではない）
+  {g:"Business",ids:["biz0","biz1","biz2","biz3","biz4"],d:"仕事で使う英語。基本から経営・海外ビジネスまで"},
+];
+const levelsOf=t=>APW_COURSES.filter(c=>t.ids?t.ids.indexOf(c.id)>=0:c.g===t.g);
+const nm=l=>R.g===l.t?l.t:R.g+" "+l.t;  // 「スラング スラング」と重ねない
+/* 専門の生徒（土木）には、その専門も目的に出す */
+(function(){
+  var tr=null;try{tr=JSON.parse(localStorage.getItem("jp_track"));}catch(e){}
+  var D={"Business":"仕事で使う英語。基本から経営・海外ビジネスまで","土木":"現場で使う英語。道具・材料から安全・管理まで"};
+  if(tr&&tr.words&&!TRACKS.some(function(t){return t.g===tr.words;})&&APW_COURSES.some(function(c){return c.g===tr.words;}))TRACKS.push({g:tr.words,d:D[tr.words]||tr.label});
+})();
+try{var lc=JSON.parse(localStorage.getItem("jp_levelcheck")||"null");if(localStorage.getItem("jpsh-words-course")||(lc&&lc.id))$("to-words").hidden=false;}catch(e){}   // チェック済みなら「単語へ」を出す（単語のページが結果のコースを開く。2026-11-12）
+
+$("tracks").innerHTML=TRACKS.map((t,i)=>{
+  const lv=levelsOf(t);
+  if(!lv.length)return "";  // そのサイトに無いコースは出さない
+  const range=lv.length>1?'（'+lv[0].t+'〜'+lv[lv.length-1].t+'）':'';
+  return '<button class="row" data-i="'+i+'"><span><b>'+t.g+'</b><small>'+t.d+range+'</small></span><span class="go">チェック ›</span></button>';
+}).join("");
+$("tracks").onclick=e=>{const b=e.target.closest("[data-i]");if(b)start(TRACKS[+b.dataset.i]);};
+
+// コースのファイルは apWords（activity.js）で読む
+const loaded={};
+const load=id=>loaded[id]?Promise.resolve(loaded[id]):apWords(id).then(C=>{if(!C)throw 0;return loaded[id]=C;});
+
+let R=null;  // {g, levels, li, qs, qi, right, scores}
+async function start(t){
+  R={g:t.g,levels:levelsOf(t),li:0,scores:[]};
+  await level();
+}
+async function level(){
+  const lv=R.levels[R.li],C=await load(lv.id),W=C.words;
+  R.qs=shuffle(W.map((_,i)=>i)).slice(0,PER).map(wi=>{
+    const right=W[wi][1][0][0];
+    const others=shuffle(W.filter((_,i)=>i!==wi).map(w=>w[1][0][0]).filter(m=>m!==right)).slice(0,3);
+    return {en:W[wi][0],right,opts:shuffle([right,...others])};
+  });
+  R.qi=0;R.right=0;
+  ["v-pick","v-res"].forEach(v=>$(v).hidden=true);$("v-q").hidden=false;
+  ask();
+}
+function ask(){
+  const q=R.qs[R.qi],lv=R.levels[R.li];
+  $("q-level").textContent=nm(lv)+(R.levels.length>1?"（"+(R.li+1)+" / "+R.levels.length+" レベル）":"");
+  $("q-count").textContent=(R.qi+1)+" / "+PER;
+  $("q-word").textContent=q.en;speak(q.en);
+  $("q-choices").innerHTML=q.opts.map((o,n)=>'<button class="ch"><span class="k">'+(n+1)+'</span><span>'+o.replace(/[&<>]/g,"")+'</span></button>').join("")+'<button class="ch idk" data-idk="1">わからない</button>';
+  window.scrollTo(0,0);
+}
+$("q-say").onclick=()=>speak(R.qs[R.qi].en);
+$("q-choices").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(!b.dataset.idk&&b.lastElementChild.textContent===R.qs[R.qi].right.replace(/[&<>]/g,""))R.right++;
+  if(R.qi<PER-1){R.qi++;ask();return;}
+  R.scores.push(R.right);
+  // 5問以上わかったら次のレベル。わからなかったレベルがおすすめ
+  if(R.right>=PASS&&R.li<R.levels.length-1){R.li++;level();return;}
+  result();
+};
+function result(){
+  const passedAll=R.right>=PASS, rec=R.levels[R.li];
+  $("r-course").textContent=nm(rec);
+  $("r-msg").textContent=passedAll?"いちばん上のレベルまで、ほとんどわかりました。このコースで仕上げましょう。"
+    :R.li===0?"まずはこのレベルから。知らない単語を、絵と声で毎日覚えていきましょう。"
+    :"ひとつ下のレベルはほとんどわかりました。このレベルから始めると、ちょうどいい難しさです。";
+  $("r-levels").innerHTML=R.levels.map((l,i)=>{
+    const s=R.scores[i];
+    return '<div><span>'+nm(l)+'</span>'+(s==null?'<span class="s">—</span>':'<span class="'+(s>=PASS?"y":"n")+'">'+s+" / "+PER+'</span>')+'</div>';
+  }).join("");
+  $("r-start").href="./?c="+rec.id;
+  try{localStorage.setItem("jp_levelcheck",JSON.stringify({g:R.g,id:rec.id,scores:R.scores,date:new Date().toLocaleDateString("sv")}));}catch(e){}
+  $("v-q").hidden=true;$("v-res").hidden=false;window.scrollTo(0,0);
+}
+$("r-again").onclick=()=>{$("v-res").hidden=true;$("v-pick").hidden=false;};
+</script>
+
+<script>
+/* ---- 単語のレベルテスト（2026-11-17 kimi）：?full=1。自分の計画（/start/）の後に通る。
+   帳を易しい順に1冊ずつ（中学2年→…→高校発展→目的の帳→ビジネス→試験→専門）。1冊 20問（中学・高校）／8問（それ以外）。
+   「もう8割に届かない」と分かった瞬間にそこで終了。その帳が毎日の単語の開始（こちらが決めて出す・選ばせない）。
+   できる人はどこまでも進む（ビジネスの先の試験・専門の帳も出す）。正答率×帳の語数で「推定の語数」。
+   帳ごと・10問ごとに端末に保存＝途中で閉じても続きから。
+   2026-11-19 kimi「各レベル3問間違えたら、そのレベルで決定＆5問正解ごとに次のレベルに進む」「より簡略化」：1冊は 5問正解で次へ・3問まちがえ（「わからない」も）でそこが開始。
+   説明と帳ごとの表は出さない。テストの間は下のタブも出さない。STU005・STU009 だけ、終わりに Versant の質問。結果は端末（ap_levelcheck・ap_path・ap_vocab）と名簿（vocab）へ。 */
+(function(){
+if(new URLSearchParams(location.search).get("full")!=="1"||(window.SITE||{}).jp)return;   // 日本語アプリは下の jp の分
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const G=get("jp_goals",{}),TR=get("jp_track",null),SID=String(get("jp_sid","")||"").toUpperCase();
+const purpose=G.purpose||"general",UP=5,DOWN=3;   // 5問正解で次の帳・3問まちがえでこの帳に決まる（2026-11-19）
+document.documentElement.classList.add("notabs");
+const GEN=["gen2","gen3","gen4","high1","high2"];   // 高校難関（high3）は出さない（2026-11-17 kimi「難しすぎる」）
+const EXAMS={toeic:["toeic700","toeic800","toeic900","toeic950"],ielts:["ielts55","ielts60","ielts65","ielts70","ielts75","ielts80","ielts85"],toefl:["toefl60","toefl70","toefl80","toefl90","toefl100","toefl110"],eiken:["eikenp2","eiken2","eikenp1","eiken1"]};
+const ids=g=>APW_COURSES.filter(c=>c.g===g).map(c=>c.id);
+const tail=purpose==="business"?["native"].concat(ids("Business")):purpose==="exam"?(EXAMS[G.target]||[]):purpose==="special"&&TR&&TR.words?ids(TR.words):["native"];
+const uniq=a=>a.filter((id,i)=>a.indexOf(id)===i&&APW_COURSES.some(c=>c.id===id));
+const PATH=uniq(GEN.concat(tail));   // 目的の順番（毎日の単語はこの順）
+const REST=uniq(ids("Business").concat(EXAMS.toefl,EXAMS.ielts,EXAMS.toeic,EXAMS.eiken,APW_COURSES.filter(c=>["General","Native","Business","TOEIC","IELTS","TOEFL iBT","英検®"].indexOf(c.g)<0).map(c=>c.id))).filter(id=>PATH.indexOf(id)<0);   // できる人はこの先も（スラングは出さない）
+const SEQ=PATH.concat(REST);
+const title=id=>{const c=APW_COURSES.filter(x=>x.id===id)[0];return c?(c.g==="General"?"":c.g+" ")+c.t:id;};
+document.querySelector("h1.large").textContent="単語のレベルテスト";
+document.querySelector("p.sub").textContent="知らない単語は「わからない」。";
+document.querySelector(".foot").hidden=true;
+$("v-pick").hidden=true;$("to-words").hidden=true;$("r-again").hidden=true;
+let V=get("jp_vtest",null);if(V&&V.seq!==2)V=null;   // 前の形（1冊20問・8割の版など）は作り直す
+async function deck(){   // 今の帳（SEQ[V.di]）の問題を作る。読めない帳は飛ばす。もう無ければ false
+  while(V.di<SEQ.length){
+    const id=SEQ[V.di];let C=null;try{C=await load(id);}catch(e){}
+    if(C&&C.words&&C.words.length>=5){
+      const W=C.words,n=Math.min(UP+DOWN-1,W.length);V.size[id]=W.length;   // 1冊は多くて7問（5問正解か3問まちがえで終わる）
+      V.qs=shuffle(W.map((_,i)=>i)).slice(0,n).map(wi=>{const right=W[wi][1][0][0],others=shuffle(W.filter((_,i)=>i!==wi).map(w=>w[1][0][0]).filter(m=>m!==right)).slice(0,3);return {en:W[wi][0],right,opts:shuffle([right,...others])};});
+      V.i=0;put("jp_vtest",V);return true;
+    }
+    V.skip.push(id);V.di++;
+  }
+  return false;
+}
+function ask(){
+  const q=V.qs[V.i];
+  $("q-level").textContent=title(SEQ[V.di]);$("q-count").textContent="";
+  $("q-word").textContent=q.en;speak(q.en);
+  $("q-choices").innerHTML=q.opts.map((o,n)=>'<button class="ch"><span class="k">'+(n+1)+'</span><span>'+o.replace(/[&<>]/g,"")+'</span></button>').join("")+'<button class="ch idk" data-idk="1">わからない</button>';
+  window.scrollTo(0,0);
+}
+async function next(){if(await deck()){ask();return;}finish();}
+function finish(){
+  V.done=true;put("jp_vtest",V);$("v-q").hidden=true;
+  if(["STU005","STU009"].indexOf(SID)>=0){$("v-vs").hidden=false;window.scrollTo(0,0);}else result(null);
+}
+$("q-say").onclick=()=>speak(V.qs[V.i].en);
+$("q-choices").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const id=SEQ[V.di],q=V.qs[V.i];V.asked[id]=(V.asked[id]||0)+1;
+  if(!b.dataset.idk&&b.lastElementChild.textContent===q.right.replace(/[&<>]/g,""))V.right[id]=(V.right[id]||0)+1;
+  V.i++;
+  if(V.i%10===0)put("jp_vtest",V);   // 10問ごとに保存（続きから）
+  const ok=V.right[id]||0,ng=V.asked[id]-ok;
+  if(ng>=DOWN){V.stop=id;finish();return;}   // 3問まちがえ：この帳に決まり（ここが開始）
+  if(ok>=UP||V.i>=V.qs.length){V.di++;next();return;}   // 5問正解：次の帳へ（語数が少なく7問に届かない帳も次へ）
+  ask();
+};
+$("v-vs").onclick=e=>{const b=e.target.closest("[data-vs]");if(!b)return;$("v-vs").hidden=true;result(b.dataset.vs==="1");};
+function result(versant){
+  const sc={};Object.keys(V.asked).forEach(id=>{sc[id]=Math.round(100*(V.right[id]||0)/V.asked[id])/100;});
+  const tested=SEQ.filter(id=>id in sc);
+  let est=400;   // 中学1年（gen1）は一覧から外してあるので、知っている物として足す
+  tested.forEach(id=>{est+=Math.round(sc[id]*(V.size[id]||0));});est=Math.round(est/100)*100;
+  const last=Math.max(PATH.length,tested.length?SEQ.indexOf(tested[tested.length-1])+1:0);
+  const path=SEQ.slice(0,last).filter(id=>V.skip.indexOf(id)<0);   // 目的の順番＋進めた分
+  const start=V.stop||path[path.length-1];   // 3問まちがえた帳。最後まで進んだ人は一番先の帳
+  const per=+G.words||20;
+  document.querySelector("#v-res .say").textContent="あなたの単語力";
+  $("r-course").textContent="推定 約"+est.toLocaleString()+"語";
+  $("r-msg").textContent="毎日の単語は「"+title(start)+"」の最初から、1日 "+per+"語ずつ進めます。順番はこちらで決めてあります。";
+  $("r-levels").innerHTML="";   // 帳ごとの表は出さない（2026-11-19「より簡略化」）
+  $("r-start").href="./?c="+start;$("r-start").textContent="単語を始める";
+  const v={scores:sc,est,start,path,at:V.date};if(versant!==null)v.versant=versant;
+  put("jp_levelcheck",{g:"General",id:start,scores:[],date:V.date});put("jp_path",path);put("jp_vocab",v);
+  try{localStorage.setItem("jpsh-words-course",start);localStorage.removeItem("jp_vtest");}catch(e){}
+  try{window.aps.push(["vocab",v]);}catch(e){}
+  $("v-res").hidden=false;window.scrollTo(0,0);
+}
+(async function(){
+  if(V&&V.done){finish();return;}   // 全部答えた後（Versant の画面で閉じた等）：作り直さず結果へ
+  if(!V){V={seq:2,di:0,qs:[],i:0,right:{},asked:{},size:{},skip:[],date:new Date().toLocaleDateString("sv")};}
+  if(V.qs&&V.qs.length&&V.i<V.qs.length){$("v-q").hidden=false;ask();return;}   // 途中から
+  if(V.qs&&V.qs.length)V.di++;   // 帳の最後まで答えてから閉じた：次の帳から
+  if(!(await deck())){if(Object.keys(V.asked).length){finish();}else location.replace("./");return;}   // 帳が1つも読めない：単語のページへ（止まらない）
+  $("v-q").hidden=false;ask();
+})();
+})();
+</script>
+<script>
+/* 日本語アプリの入会時の単語テスト（2026-12-06 kimi「最初の入会時にテストで単語力を測り、どこからスタートするかを決める」）：?full=1。
+   英語版と同じ決め方（5問正解で次・3問まちがえ（わからないも）でそこに決まる・説明と表は出さない・テストの間は下のタブを隠す・続きから）。
+   日本語の帳は N2→N1 の2冊で大きいので、帳を500語ずつの段に分けて進め、決まった段の最初の語から毎日の単語を始める（計画に出す） */
+(function(){
+if(new URLSearchParams(location.search).get("full")!=="1")return;
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const UP=5,DOWN=3,STEP=500,G=get("jp_goals",{}),COURSES=SITE.words.courses||[],DECKS=COURSES.map(c=>c.id);
+const name=id=>(COURSES.filter(c=>c.id===id)[0]||{}).t||id;
+document.documentElement.classList.add("notabs");
+document.querySelector("h1.large").textContent="単語のレベルテスト";
+document.querySelector("p.sub").textContent="知らない単語は「わからない」。不认识的词，请选「わからない」（不知道）。";
+document.querySelector(".foot").hidden=true;$("v-pick").hidden=true;$("to-words").hidden=true;$("r-again").hidden=true;
+let V=get("jp_vtest",null);if(V&&V.seq!=="jp1")V=null;
+let ST=[];   // 段 [{id, from, to}]（易しい順）
+async function steps(){for(const id of DECKS){let C=null;try{C=await load(id);}catch(e){}if(!C||!C.words)continue;for(let f=0;f<C.words.length;f+=STEP)ST.push({id,from:f,to:Math.min(C.words.length,f+STEP)});}}
+function make(){   // 今の段（ST[V.si]）の問題（多くて7問）
+  const s=ST[V.si],W=loaded[s.id].words,pool=[];for(let i=s.from;i<s.to;i++)pool.push(i);
+  V.qs=shuffle(pool).slice(0,UP+DOWN-1).map(wi=>{const right=W[wi][1][0][0],others=shuffle(W.filter((_,i)=>i!==wi).map(w=>w[1][0][0]).filter(m=>m!==right)).slice(0,3);return {en:W[wi][0],right,opts:shuffle([right,...others])};});
+  V.i=0;V.ok=0;V.ng=0;put("jp_vtest",V);
+}
+function ask(){
+  const q=V.qs[V.i];$("q-level").textContent=name(ST[V.si].id);$("q-count").textContent="";
+  $("q-word").textContent=q.en;speak(q.en);
+  $("q-choices").innerHTML=q.opts.map((o,n)=>'<button class="ch"><span class="k">'+(n+1)+'</span><span>'+o.replace(/[&<>]/g,"")+'</span></button>').join("")+'<button class="ch idk" data-idk="1">わからない 不知道</button>';
+  window.scrollTo(0,0);
+}
+$("q-say").onclick=()=>speak(V.qs[V.i].en);
+$("q-choices").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const q=V.qs[V.i];if(!b.dataset.idk&&b.lastElementChild.textContent===q.right.replace(/[&<>]/g,""))V.ok++;else V.ng++;
+  V.i++;put("jp_vtest",V);
+  if(V.ng>=DOWN){finish(V.si);return;}   // 3問まちがえ：この段から始める
+  if(V.ok>=UP||V.i>=V.qs.length){if(V.si<ST.length-1){V.si++;make();ask();}else finish(V.si);return;}   // 5問正解：次の段へ（最後まで進んだ人は一番先の段）
+  ask();
+};
+function finish(si){
+  const s=ST[si],per=+G.words||20,date=V.date;
+  let est=s.from;DECKS.slice(0,DECKS.indexOf(s.id)).forEach(id=>{est+=(loaded[id]||{words:[]}).words.length;});
+  $("v-q").hidden=true;
+  document.querySelector("#v-res .say").textContent="あなたのスタート 你的起点";
+  $("r-course").textContent=name(s.id)+"・"+(s.from+1).toLocaleString()+"語目から";
+  $("r-msg").textContent="毎日の単語は「"+name(s.id)+"」の"+(s.from+1).toLocaleString()+"語目から、1日 "+per+"語ずつ進めます。每天从「"+name(s.id)+"」的第"+(s.from+1)+"个词开始，每天"+per+"个。";
+  $("r-levels").innerHTML="";
+  $("r-start").href="./?c="+s.id;$("r-start").textContent="単語を始める 开始背单词";
+  const v={scores:{},est,start:s.id,from:s.from,path:DECKS,at:date};
+  put("jp_vocab",v);put("jp_path",DECKS);put("jp_levelcheck",{g:"JLPT",id:s.id,scores:[],date});
+  const k="jpsh-words-"+s.id+"-v1",old=get(k,null);   // その帳の毎日の単語を、決まった語から
+  if(!old||!old.cards||(old.next||0)<s.from)put(k,Object.assign({settings:{per,am:"07:30",noon:"12:30",pm:"21:00"},cards:{},days:{}},old||{},{next:s.from}));
+  try{localStorage.setItem("jpsh-words-course",s.id);localStorage.removeItem("jp_vtest");}catch(e){}
+  try{window.aps.push(["vocab",v]);}catch(e){}
+  $("v-res").hidden=false;window.scrollTo(0,0);
+}
+(async function(){
+  await steps();if(!ST.length){location.replace("./");return;}
+  if(!V||!(V.si<ST.length)){V={seq:"jp1",si:0,qs:[],i:0,ok:0,ng:0,date:new Date().toLocaleDateString("sv")};make();}
+  else if(!V.qs.length||V.i>=V.qs.length)make();
+  $("v-q").hidden=false;ask();
+})();
+})();
+</script>
+<script src="/jp/ui.js" defer></script>
+</body>
+</html>

@@ -54,7 +54,7 @@ html,body{background:var(--card)}
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("jp_"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
              set(k,v){try{localStorage.setItem("jp_"+k,JSON.stringify(v));}catch(e){}}};
-const go=()=>location.replace("/jp/plan/"+location.search);
+const go=()=>location.replace((store.get("vocab",null)?"/jp/plan/":"/jp/words/check.html?full=1")+location.search);   /* 入会して最初は単語のレベルテスト（2026-12-06） */
 const j0=store.get("join",null);
 if(j0&&j0.sid&&store.get("tcode",null))go();   /* 入っている：計画へ（名簿とのひも付けは sync.js が開くたびに確かめる） */
 else $("lock").hidden=false;
