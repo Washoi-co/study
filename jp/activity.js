@@ -62,7 +62,7 @@ window.apWords = function (id) {
       var un = JSON.parse(localStorage.getItem("jp_until") || "null"), d0 = new Date(), p0 = function (x) { return (x < 10 ? "0" : "") + x; };
       if (un && JSON.parse(localStorage.getItem("jp_tcode") || "null") && un < d0.getFullYear() + "-" + p0(d0.getMonth() + 1) + "-" + p0(d0.getDate()) && (location.pathname.slice(3)||"/") !== "/") { location.replace("/jp/"); return; }
       /* 日本語アプリ（2026-12-06 kimi）：入会して、まだ単語のレベルテストをしていない人は、どのページからもテストへ（英語版の /start/ と同じ半強制） */
-      if (S0.jp && sid && nm && inok && !JSON.parse(localStorage.getItem("jp_vocab") || "null") && !/^\/words\/check/.test((location.pathname.slice(3)||"/"))) { location.replace("/jp/words/check.html?full=1"); return; }
+      if (S0.jp && S0.vocabTest && sid && nm && inok && !JSON.parse(localStorage.getItem("jp_vocab") || "null") && !/^\/words\/check/.test((location.pathname.slice(3)||"/"))) { location.replace("/jp/words/check.html?full=1"); return; }
       if (sid && nm && inok && !g0.why && !S0.jp && !/^\/(start\/|words\/check)/.test((location.pathname.slice(3)||"/"))) location.replace("/jp/start/");
     } catch (e) {}
   }
