@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"Enter a nickname to start. Your company can see when, what and how many minutes you practiced, with your nickname. We do not ask for email or phone numbers. ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。","code":false},"jp":true};</script>
+<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。メールや電話番号は聞きません。输入昵称即可开始。公司负责人可以看到您何时练习了什么、练习了多少分钟（显示昵称）。不会询问邮箱或电话号码。","code":false},"jp":true};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
@@ -172,47 +172,43 @@ html,body{background:var(--card)}
 <div class="modal" id="intro" hidden>
   <div class="card">
 
-    <h2>なぜシャドーイング？ Why shadowing?</h2>
-    <p style="font-size:13.5px;margin:0">まず台本を見ながら3回聞いて、耳を慣らします。そのあと、自分の声を録音して聞き比べます。録音はこの端末の中だけで、どこにも送りません。<br>Listen 3 times with the script, then record yourself and compare. Your recording stays on this device.</p>
+    <h2>なぜシャドーイング？ 为什么要跟读？</h2>
+    <p style="font-size:13.5px;margin:0">まず台本を見ながら3回聞いて、耳を慣らします。そのあと、自分の声を録音して聞き比べます。録音はこの端末の中だけで、どこにも送りません。<br>先看着台本听3遍，让耳朵习惯。然后录下自己的声音进行对比。录音只保存在本设备中，不会发送到任何地方。</p>
     <button class="btn press" id="introOk">はじめる</button>
   </div>
 </div>
 
 
 <style>
-/* JPSH（2026-12-05）：動画の代わりに台本。行を押すとその文、▶で全部を読み上げ（say.js）。STEP 2 は録音して自分で聞く（送らない） */
+/* 日本語アプリ（2026-12-06 kimi「シャドーイングの UI を study の英語の方と同じに」）：英語版の「音声だけの回」と同じ形＝黒い画面に色の字幕・赤い再生・もう一回・3回聞く。
+   動画が無いので、音は1文ずつ読み上げ（say.js）、字幕はその文が鳴っている間だけ出す。STEP 2 は録音して自分で聞く（送らない）。一覧は回ごとの色と見出しの絵 */
 .jl{display:block;width:100%;text-align:left;padding:12px 2px;border-top:.5px solid var(--line2);background:none}
 .jl b{display:block;font-family:var(--fd);font-weight:700;font-size:19px;line-height:1.5;color:var(--ink)}
 .jl small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .jl.on b{color:var(--accent)}
-.jrec{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 0}
+.jrec{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0}
 .jrec audio{width:100%}
+#jbs span{font-family:var(--fd)}
+.jzh{display:block;margin-top:.6em;font-family:var(--fd);font-weight:700;font-size:clamp(12px,3cqw,18px);color:rgba(255,255,255,.72)}
 </style>
 <script>
-/* JPSH のシャドーイング：jp/data/shadowing.json（[{id, level:"N4", title, lines:[{ja,en}]}]）。進み具合は端末の中だけ（A-PUSH と同じ store） */
-const $ = s => document.querySelector(s), v = $("#v") || {pause() {}};
+/* 日本語のシャドーイング：jp/data/shadowing.json（[{id, level:"N4", title, lines:[{ja,zh}]}]）。進み具合は端末の中だけ（英語版と同じ store） */
+const $ = s => document.querySelector(s), v = {pause() {}};
 const LVS = ["N4", "N3", "N2", "N1"], TIMES = 3;
-let DB, L, step = 0, lv = "", rec = null, chunks = [];
+const BG = ["#0B0B0C", "#7F1D1D", "#3F3F46", "#991B1B", "#27272A", "#52525B"];   // 絵の地の色（回ごと。赤い「つづき」の印が見えるよう、濃い色だけ）
+const SUB = ["#FFFFFF", "#FF5A47", "#FFC9C1"];   // 黒い画面の字幕の色（回ごと）
+let DB, L, step = 0, lv = "", rec = null, chunks = [], PI = -1, playing = false;
 const store = {get() { try { return JSON.parse(localStorage.getItem("jpsh-shadowing:v1")) || {}; } catch (e) { return {}; } },
   set(f) { try { const s = store.get(); f(s); localStorage.setItem("jpsh-shadowing:v1", JSON.stringify(s)); } catch (e) {} }};
 const prog = id => store.get()[id] || {};
 const setProg = (id, k, val) => store.set(s => { s[id] = Object.assign(s[id] || {}, {[k]: val}); });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const idx = x => DB.lessons.indexOf(x);
+const thumb = x => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="${BG[idx(x) % BG.length]}"/><text x="80" y="640" font-family="Archivo,Helvetica,sans-serif" font-weight="900" font-size="64" fill="#FFFFFF" opacity=".75">${x.level}</text><text x="640" y="420" text-anchor="middle" font-family="Zen Kaku Gothic New,Hiragino Sans,sans-serif" font-weight="900" font-size="${x.title.length > 8 ? 104 : 132}" fill="#FFFFFF">${esc(x.title)}</text></svg>`);
 function nextLesson() {
   const all = DB.lessons, p = x => prog(x.id), lastDone = all.reduce((k, x, i) => p(x).done ? i : k, -1);
   return all.find(x => p(x).step && !p(x).done) || all.slice(lastDone + 1).find(x => !p(x).done) || all.find(x => !p(x).done) || all[0];
-}
-/* ElevenLabs の音声（exam-src/bank/tts.py が文ごとに作る：audio/shadowing/<レッスンid>-<文の番号>.mp3 と index.json）。無い文は say.js の読み上げ */
-const AU = "/jp/shadowing/audio/shadowing/", au = new Audio();
-let MP3 = new Set(), tm = null;
-fetch(AU + "index.json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).then(a => { MP3 = new Set(a); }).catch(() => {});
-const mp3 = i => MP3.has(L.id + "-" + (i + 1));
-function line(i, done) {   /* 1文：mp3 があれば mp3、無ければ say.js。終わったら done */
-  const back = () => { if (window.apSay) apSay(L.lines[i].ja, done); else done(); };
-  if (!mp3(i)) return back();
-  au.onended = done; au.onerror = () => { au.onerror = null; back(); };
-  au.src = AU + encodeURIComponent(L.id + "-" + (i + 1)) + ".mp3"; const p = au.play(); if (p && p.catch) p.catch(() => {});
 }
 fetch("/jp/data/shadowing.json").then(r => r.json()).then(a => {
   DB = {lessons: a};
@@ -230,38 +226,50 @@ function home() {
   $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>JLPT</small></button>`).join("");
   $("#lvnote").textContent = "";
   $("#sh-list").innerHTML = DB.lessons.filter(x => x.level === lv).map((x, i) => {
-    const p = prog(x.id), st = p.done ? icon("check") : (p.step || p.heard ? `${(p.step || 0) + 1} / 2` : "") + icon("chev");
-    return `<a class="vid press${p.done ? " done" : x === nx ? " next" : ""}" data-id="${x.id}" href="#${x.id}"><span class="n">${i + 1}</span><span class="t">${esc(x.title)}<small>${x.lines.length}文</small></span><span class="st">${st}</span></a>`;
+    const p = prog(x.id), st = p.done ? icon("check") : (p.step || p.heard ? `${(p.step || 0) + 1} / 2` : "") + icon("chev"), cls = p.done ? " done" : x === nx ? " next" : "";
+    return `<a class="vid th press${cls}" data-id="${x.id}" href="#${x.id}"><span class="ph"><img src="${thumb(x)}" alt="" width="1280" height="720">${cls === " next" ? "<b>つづき 继续</b>" : ""}</span><span class="cap"><span class="n">${i + 1}</span><span class="t">${esc(x.title)}<small>${x.lines.length}文</small></span><span class="st">${st}</span></span></a>`;
   }).join("");
 }
 $("#lvs").onclick = e => { const b = e.target.closest("[data-lv]"); if (b) { lv = b.dataset.lv; home(); } };
 function open(x) { L = x; lv = x.level; $("#home").hidden = true; $("#lesson").hidden = false; go(Math.min(prog(L.id).step || 0, 1)); window.scrollTo(0, 0); }
-function stop() { if (window.apSayStop) apSayStop(); au.onended = au.onerror = null; au.pause(); clearTimeout(tm); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); }
-const script = () => `<div id="jls">${L.lines.map((l, i) => `<button class="jl" data-l="${i}"><b>${esc(l.ja)}</b><small>${esc(l.en)}</small></button>`).join("")}</div>`;
+function stop() { playing = false; if (window.apSayStop) apSayStop(); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); paintPlay(); }
+const script = () => `<div id="jls">${L.lines.map((l, i) => `<button class="jl" data-l="${i}"><b>${esc(l.ja)}</b><small>${esc(l.zh || "")}</small></button>`).join("")}</div>`;
+/* 黒い画面に、今鳴っている文（日本語）と、その下に小さく中国語 */
+function show(i) {
+  const l = L.lines[i], el = $("#jbse"); if (!el) return;
+  PI = i; el.innerHTML = l ? esc(l.ja) + (l.zh ? `<small class="jzh">${esc(l.zh)}</small>` : "") : "▶";
+  $("#jbs").classList.toggle("long", !!l && l.ja.length > 18);
+  if ($("#jtm")) $("#jtm").textContent = (l ? i + 1 : 0) + " / " + L.lines.length;
+  if ($("#jseek")) $("#jseek").value = l ? i + 1 : 0;
+}
+function paintPlay() { const b = $("#jpp"); if (b) { b.innerHTML = icon(playing ? "pause" : "play"); b.setAttribute("aria-label", playing ? "止める 暂停" : "再生 播放"); } }
+function playFrom(i) {
+  if (!window.apSay) return;
+  playing = true; paintPlay(); show(i);
+  apSay(L.lines[i].ja, () => {
+    if (!playing) return;
+    if (i < L.lines.length - 1) setTimeout(() => { if (playing) playFrom(i + 1); }, 300);
+    else { playing = false; paintPlay(); const k = prog(L.id).heard || 0; if (k < TIMES) setProg(L.id, "heard", k + 1); go(0); }   /* 最後まで聞いたら1回に数える（英語版と同じ） */
+  });
+}
 function go(n) {
   stop(); step = n; setProg(L.id, "step", n);
   $("#stitle").textContent = L.title; $("#snum").innerHTML = `${n + 1}<i> / 2</i>`;
-  const heard = Math.min(prog(L.id).heard || 0, TIMES);
+  const heard = Math.min(prog(L.id).heard || 0, TIMES), color = SUB[idx(L) % SUB.length];
   let h;
-  if (n === 0) h = `<h2>台本を見ながら3回聞く</h2><div class="count" id="heard">${[0, 1, 2].map(i => `<button class="press${i < heard ? " on" : ""}" aria-label="${i + 1}回目">${i + 1}</button>`).join("")}</div>
-    <button class="fwd press" id="all"><span>▶ 全部聞く</span>${icon("chev")}</button>${script()}
-    <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く</span>${icon("chev")}</button>`;
-  else h = `<h2>録音して自分で聞く</h2><div class="jrec"><button class="fwd press" id="rec"><span>● 録音する</span>${icon("chev")}</button><audio id="me" controls hidden></audio></div>${script()}
-    ${prog(L.id).done ? fin() : ""}<button class="alt press" id="prev">${icon("back")}もう一度聞く</button>`;
+  if (n === 0) h = `<div class="player"><div class="bigsub" id="jbs" style="color:${color}"><span id="jbse">▶</span></div></div>
+    <div class="pbar"><button class="play press" id="jpp" aria-label="再生 播放">${icon("play")}</button><input id="jseek" type="range" min="0" max="${L.lines.length}" step="1" value="0" disabled aria-label="位置"><span class="tm" id="jtm">0 / ${L.lines.length}</span><button class="again press" id="jagain" aria-label="この文をもう一回 再听一遍">${icon("again")}<span>もう一回</span></button></div>
+    <div id="panel-in" style="margin:30px 0 0"><h2>3回聞く 听3遍</h2><div class="count" id="heard">${[0, 1, 2].map(i => `<button class="press${i < heard ? " on" : ""}" aria-label="${i + 1}回目">${i + 1}</button>`).join("")}</div>
+    <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く 录音并回听</span>${icon("chev")}</button></div>`;
+  else h = `<h2>録音して自分で聞く 录音并回听</h2><div class="jrec"><button class="fwd press" id="rec"><span>● 録音する 录音</span>${icon("chev")}</button><audio id="me" controls hidden></audio></div>${script()}
+    ${prog(L.id).done ? fin() : ""}<button class="alt press" id="prev">${icon("back")}もう一度聞く 再听一遍</button>`;
   $("#panel").innerHTML = h;
-  $("#jls").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { stop(); b.classList.add("on"); line(+b.dataset.l, () => b.classList.remove("on")); } };
   if (n === 0) {
-    const heardOnce = () => { stop(); const k = prog(L.id).heard || 0; if (k < TIMES) setProg(L.id, "heard", k + 1); go(0); };   /* 最後まで聞いたら1回に数える */
-    $("#all").onclick = () => { stop();
-      if (!L.lines.every((_, i) => mp3(i))) { document.querySelectorAll(".jl").forEach(b => b.classList.add("on")); return window.apSay && apSay(L.lines.map(l => l.ja).join(""), heardOnce); }
-      const rows = document.querySelectorAll(".jl"), next = i => {   /* mp3：1文ずつ順に、間は0.4秒。今の文に色 */
-        rows.forEach((b, k) => b.classList.toggle("on", k === i));
-        if (i >= L.lines.length) return heardOnce();
-        line(i, () => { tm = setTimeout(() => next(i + 1), 400); });
-      };
-      next(0); };
+    $("#jpp").onclick = () => { if (playing) stop(); else playFrom(PI >= 0 && PI < L.lines.length - 1 ? PI : 0); };
+    $("#jagain").onclick = () => { const i = Math.max(0, PI); stop(); show(i); window.apSay && apSay(L.lines[i].ja); };
     $("#next").onclick = () => go(1);
   } else {
+    $("#jls").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { stop(); b.classList.add("on"); window.apSay && apSay(L.lines[+b.dataset.l].ja, () => b.classList.remove("on")); } };
     $("#prev").onclick = () => { setProg(L.id, "heard", 0); go(0); };
     $("#rec").onclick = toggleRec;
   }
@@ -269,23 +277,23 @@ function go(n) {
 async function toggleRec() {
   const b = $("#rec");
   if (rec) { rec.stop(); return; }
-  let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { b.querySelector("span").textContent = "マイクが使えませんでした"; return; }
+  let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { b.querySelector("span").textContent = "マイクが使えませんでした 无法使用麦克风"; return; }
   stop(); chunks = []; rec = new MediaRecorder(st); const t0 = Date.now();
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   rec.onstop = () => {
     st.getTracks().forEach(t => t.stop()); const a = $("#me"), type = rec.mimeType || "audio/mp4"; rec = null;
-    a.src = URL.createObjectURL(new Blob(chunks, {type})); a.hidden = false; b.querySelector("span").textContent = "● もう一度録音する";
+    a.src = URL.createObjectURL(new Blob(chunks, {type})); a.hidden = false; b.querySelector("span").textContent = "● もう一度録音する 再录一次";
     if (Date.now() - t0 > 3000 && !prog(L.id).done) {
       setProg(L.id, "done", 1); const td = new Date().toDateString();
       if (prog(L.id).doneOn !== td) { apMark("shadow", 1, L.title); setProg(L.id, "doneOn", td); }
       b.insertAdjacentHTML("afterend", fin());
     }
   };
-  rec.start(); b.querySelector("span").textContent = "■ 止める";
+  rec.start(); b.querySelector("span").textContent = "■ 止める 停止";
 }
 function fin() {
   const all = DB.lessons, nxt = all[all.indexOf(L) + 1];
-  return `<div class="fin"><h2>おつかれさまでした</h2><p>録音を聞いて、お手本と比べましょう。</p>${nxt ? `<a class="fwd press" href="#${nxt.id}"><span>次へ：${esc(nxt.title)}</span>${icon("chev")}</a>` : ""}</div>`;
+  return `<div class="fin"><h2>おつかれさまでした 辛苦了</h2><p>録音を聞いて、お手本と比べましょう。听一听录音，和示范比较一下。</p>${nxt ? `<a class="fwd press" href="#${nxt.id}"><span>次へ 下一课：${esc(nxt.title)}</span>${icon("chev")}</a>` : ""}</div>`;
 }
 </script>
 

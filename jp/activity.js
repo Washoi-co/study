@@ -20,7 +20,7 @@ window.apWords = function (id) {
   /* JPSH（日本語・2026-12-05）：jp/data/words_<id>.json（[{w,r,pos,en}]）をそのまま読む。表＝w、裏＝en（意味）と r（読み。4つ目） */
   if (S.jp) return fetch("/jp/data/words_" + id + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (a) { var c = (S.words.courses || []).filter(function (x) { return x.id === id; })[0] || {};
-      return a.length ? { id: id, title: (c.g ? c.g + " " : "") + (c.t || id), words: a.map(function (x) { return [x.w, [[x.en, ""]], null, x.r]; }) } : null; })
+      return a.length ? { id: id, title: (c.g ? c.g + " " : "") + (c.t || id), words: a.map(function (x) { return [x.w, [[x.zh || x.en, ""]], null, x.r]; }) } : null; })
     .catch(function () { return null; });
   if (S.login) {
     var pk = null; try { pk = JSON.parse(localStorage.getItem("jp_pk") || "null"); } catch (e) {}

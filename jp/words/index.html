@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"Enter a nickname to start. Your company can see when, what and how many minutes you practiced, with your nickname. We do not ask for email or phone numbers. ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。","code":false},"jp":true};</script>
+<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。メールや電話番号は聞きません。输入昵称即可开始。公司负责人可以看到您何时练习了什么、练习了多少分钟（显示昵称）。不会询问邮箱或电话号码。","code":false},"jp":true};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/jp/favicon.png">
@@ -196,7 +196,7 @@ body[data-v="learn"] .screen{min-height:100dvh}
     </div>
     <div id="w-listwrap" class="cin" style="padding:0" hidden>
       <button class="wback press" id="w-mode-card"><svg aria-hidden="true"><use href="#i-back"/></svg>覚えた単語</button>
-      <input class="search" id="w-q" type="search" placeholder="日本語か英語でさがす" aria-label="さがす" enterkeyhint="search" autocapitalize="none" autocorrect="off">
+      <input class="search" id="w-q" type="search" placeholder="日本語か中国語でさがす" aria-label="さがす" enterkeyhint="search" autocapitalize="none" autocorrect="off">
       <div class="list" id="w-list"></div>
     </div>
     <div hidden>  <!-- 2026-10-19：シンプルに（箱の様子・記録の登録・ホーム画面に追加は出さない） -->
@@ -270,7 +270,7 @@ body[data-v="learn"] .screen{min-height:100dvh}
   <!-- 結果 -->
   <section id="v-result" hidden>
     <div class="card"><div class="cin">
-      <p class="eyebrow" style="text-align:center" id="r-head">RESULT</p>
+      <p class="eyebrow" style="text-align:center" id="r-head">結果</p>
       <p class="big"><span id="r-score">0</span><em> / <span id="r-total">0</span></em></p>
       <p class="rmsg" id="r-msg"></p>
       <div class="recap" id="r-recap"></div>
@@ -282,13 +282,13 @@ body[data-v="learn"] .screen{min-height:100dvh}
   <section id="v-howto" hidden>
     <div class="howto">
       
-      <p class="eyebrow">HOW TO MEMORIZE</p>
+      <p class="eyebrow">覚え方</p>
       <h2 class="sect">A-PUSH式 単語の覚え方</h2>
       <div class="hg">
 
         <div class="hc">
           <span class="ht-n">1</span>
-          <div class="hv forget" aria-hidden="true"><span>apple</span><span>appl_</span><span>ap___</span><span>_____</span></div>
+          <div class="hv forget" aria-hidden="true"><span>会議室</span><span>会議＿</span><span>会＿＿</span><span>＿＿＿</span></div>
           <h3>単語は、<em>忘れるもの。</em></h3>
           <p>覚えたばかりの単語は、1日たつと、その多くを忘れてしまいます。</p>
           <ul class="pts"><li>忘れるのは、記憶力のせいではありません</li><li>だから「忘れる前提」で、思い出す回数を組み込みます</li></ul>
@@ -592,7 +592,7 @@ function setMode(m){
 }
 $("w-mode-card").addEventListener("click",function(){ setMode("card"); });
 $("w-mode-list").addEventListener("click",function(){ setMode("list"); });
-/* 一覧：日本語か英語でさがす。覚えた状態は、その単語の意味（カード）から */
+/* 一覧：日本語か中国語でさがす。覚えた状態は、その単語の意味（カード）から */
 /* 読み（J-PUSH の単語の4つ目）。仮名だけの語・読みが同じ語には出さない（もてなす／もてなす。点検 2026-12-05） */
 function yomi(w){ return w[3]&&w[3]!==w[0]&&!/^[\u3040-\u30ffー・ ]+$/.test(w[0])?w[3]:""; }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"Enter a nickname to start. Your company can see when, what and how many minutes you practiced, with your nickname. We do not ask for email or phone numbers. ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。","code":false},"jp":true};</script>
+<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。メールや電話番号は聞きません。输入昵称即可开始。公司负责人可以看到您何时练习了什么、练习了多少分钟（显示昵称）。不会询问邮箱或电话号码。","code":false},"jp":true};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F4F5">
@@ -130,7 +130,7 @@ body.testing .timer #t-name{font-weight:700;color:var(--ink);font-size:14px}
   <!-- 試験の入口：3つのモードとパート一覧（?exam=toeic） -->
   <section id="v-hub" hidden>
     <div class="modes">
-      <a class="mode main" id="h-ten"><span><b>10分トレーニング</b><small id="h-ten-d"></small></span><span class="go">START →</span></a>
+      <a class="mode main" id="h-ten"><span><b>10分トレーニング</b><small id="h-ten-d"></small></span><span class="go">はじめる →</span></a>
       <a class="mode" id="h-ch"><span><b>ショートタイムチャレンジ</b><small id="h-ch-d"></small></span><span class="go">→</span></a>
     </div>
     <div id="h-free"></div>
@@ -268,6 +268,10 @@ function todayWords(){
   });
 }
 function dailyTest(kind,ws){
+  if(SITE.jp&&kind==="speaking")return {daily:true,jp:true,level:jpLevel(),exam:"daily",assess:"jlpt",examName:"スピーキングの添削",scale:SCALE.jlpt,title:"話す：今日のことを話す",minutes:7,
+    note:(ws.length?"今日の単語："+ws.map(w=>w.en).join("・")+"。":"")+"今日のことを日本語で話して録音します。AI が文字に起こして、100点満点の目安と、直した文・直すところ・次に練習する1つを返します。録音は文字にするためだけに送り、保存しません。",
+    sections:[{id:"S",kind:"speaking",title:"今日のことを話す",intro:"今日あったことを日本語で話します。30秒以上、7分まで。"+(ws.length?"下の今日の単語を3つとも使ってください。":""),
+      sets:[[{type:"話す",prompt:"今日あったことと、その時どう思ったかを話してください。",timeSec:420,minSec:30,words:ws}]]}]};   // 話す（2026-12-06 kimi「スピーキングの添削も」）：jpReview の speaking
   if(SITE.jp)return {daily:true,jp:true,level:jpLevel(),exam:"daily",assess:"jlpt",examName:"作文の添削",scale:SCALE.jlpt,title:"作文：今日のことを書く",minutes:15,
     note:(ws.length?"今日の単語："+ws.map(w=>w.en).join("・")+"。":"")+"キーボードで打つか、紙に書いて写真を撮ります。AI が100点満点の目安と、直した文・直すところ・次に練習する1つを返します。",
     sections:[{id:"W",kind:"writing",title:"今日のことを書く",intro:"今日あったことを日本語で書きます。"+(ws.length?"下の今日の単語を3つとも使ってください。":""),
@@ -513,7 +517,7 @@ function paintWriting(S){
   const t=S.task=S.tasks.length===1?S.tasks[0]:pick(S.tasks,I);
   $("sec-body").innerHTML='<p class="tip">'+esc(S.intro||"")+'</p>'+(t.source?'<div class="passage">'+esc(t.source)+'</div>':"")+'<p class="stem" style="'+(X.jp?"":"font-family:var(--en);")+'font-size:16px;line-height:1.5;margin:0"><b>'+esc(t.type||"")+'</b><br>'+esc(t.prompt).replace(/\n/g,"<br>")+'</p>'+
     (t.minWords?'<p class="note">目安 '+t.minWords+'〜'+t.maxWords+' 語。'+esc(t.note||"")+'</p>':"")+(t.minChars?'<p class="note">目安 '+t.minChars+'〜'+t.maxChars+' 字。</p>':"")+
-    '<div id="w-tw">'+wordsHtml(t.words,"")+'</div><textarea class="essay" id="w-text" placeholder="'+(X.jp?"ここに日本語で書く（Write in Japanese）":"Write here in English…")+'" autocapitalize="sentences"></textarea><div class="wc" id="w-wc">'+(X.jp?"0 字":"0 words")+'</div>'+
+    '<div id="w-tw">'+wordsHtml(t.words,"")+'</div><textarea class="essay" id="w-text" placeholder="'+(X.jp?"ここに日本語で書く（请用日语书写）":"Write here in English…")+'" autocapitalize="sentences"></textarea><div class="wc" id="w-wc">'+(X.jp?"0 字":"0 words")+'</div>'+
     (X.jp?'<div class="acts"><label class="ghost" for="w-photo" style="text-align:center;cursor:pointer">紙に書いて写真を撮る</label></div><input type="file" id="w-photo" accept="image/*" capture="environment" hidden><p class="note" id="w-pnote" hidden></p><img id="w-img" alt="" hidden style="display:block;max-width:100%;max-height:50vh;margin:0 auto;border-radius:12px">':"");
   const ta=$("w-text");ta.oninput=()=>{$("w-wc").textContent=X.jp?jchars(ta.value)+" 字":words(ta.value)+" words";A[S.id].text=ta.value;warm();if(t.words&&t.words.length)$("w-tw").innerHTML=wordsHtml(t.words,ta.value);};
   if(X.jp)$("w-photo").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("w-pnote").hidden=false;$("w-pnote").textContent="写真を小さくしています…";
@@ -535,8 +539,8 @@ async function gradeWriting(S){
   busy(X.jp?"添削しています…":"採点しています…");
   if(X.jp){   /* JPSH：kanri の jpReview → 決まった採点の形（assessHtml）に入れる */
     try{const t=S.task,d=(await window.APushSync.call("jpReview",{kind:"writing",level:X.level,prompt:t.prompt,text,image,minChars:t.minChars,maxChars:t.maxChars})).data;
-      R[S.id]={kind:"writing",title:S.title,task:t,text:image?d.transcript:text,read:image?d.transcript:"",overall:d.score,comment:"100点満点の目安（"+X.level+"）",corrected:d.corrected,next:d.next_en,
-        deductions:(d.points||[]).map(x=>({what_ja:x.why_en,where:x.orig+" → "+x.fix}))};}
+      R[S.id]={kind:"writing",title:S.title,task:t,text:image?d.transcript:text,read:image?d.transcript:"",overall:d.score,comment:"100点満点の目安（"+X.level+"）",corrected:d.corrected,next:d.next_zh||d.next_en,
+        deductions:(d.points||[]).map(x=>({what_ja:x.why_zh||x.why_en,where:x.orig+" → "+x.fix}))};}   // 説明は中国語（why_zh・next_zh。配備の前の関数は英語を返すので、その間は英語に戻る）
     catch(e){R[S.id]={kind:"writing",title:S.title,text,task:S.task,err:errJa(e)};}
     return;
   }
@@ -556,8 +560,8 @@ function paintSpeaking(S){
 }
 function paintTask(S){
   const t=S.set[S._k]; if(!t){$("sec-next").hidden=false;$("sec-next").click();return;}
-  $("sp-task").innerHTML='<p class="n" style="font-family:var(--en);color:var(--brand);font-weight:900;font-size:13px;margin:0">TASK '+(S._k+1)+' / '+S.set.length+'　'+esc(t.type||"")+'　'+t.timeSec+'秒</p>'+
-    '<p class="stem" style="font-family:var(--en);font-size:16px;line-height:1.5;margin:6px 0 0">'+esc(t.prompt).replace(/\n/g,"<br>")+'</p>'+(t.readAloud?'<p class="read">'+esc(t.readAloud)+'</p>':"")+wordsHtml(t.words,null)+(t.ja?'<p class="ja">'+esc(t.ja)+'</p>':"")+
+  $("sp-task").innerHTML='<p class="n" style="font-family:var(--en);color:var(--brand);font-weight:900;font-size:13px;margin:0">質問 '+(S._k+1)+' / '+S.set.length+'　'+esc(t.type||"")+'　'+t.timeSec+'秒</p>'+
+    '<p class="stem" style="'+(X.jp?"":"font-family:var(--en);")+'font-size:16px;line-height:1.5;margin:6px 0 0">'+esc(t.prompt).replace(/\n/g,"<br>")+'</p>'+(t.readAloud?'<p class="read">'+esc(t.readAloud)+'</p>':"")+wordsHtml(t.words,null)+(t.ja?'<p class="ja">'+esc(t.ja)+'</p>':"")+
     '<div class="rec"><button class="mic" id="sp-mic" aria-label="録音">🎤</button><small id="sp-note">押すと録音が始まります（'+(t.minSec?t.minSec+'秒以上、':'')+t.timeSec+'秒で自動で止まります）</small></div>';
   $("sp-mic").onclick=()=>{if(!rec)return startRec(S,t);const s=(Date.now()-recT)/1000;if(t.minSec&&s<t.minSec){$("sp-note").textContent="あと "+Math.ceil(t.minSec-s)+" 秒、話し続けてください";return;}stopRec();};
 }
@@ -575,6 +579,9 @@ function stopRec(){if(rec)rec.stop();}
 const b64=blob=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(",")[1]||"");f.readAsDataURL(blob);});
 /* 1問の録音を止めたら、すぐ採点を始める（次の質問を話している間に AI が動く。2026-11-25：前は全部話し終えてから1問ずつ順に待っていた） */
 function gradeClip(c){
+  if(X.jp)return b64(c.blob).then(audio=>window.APushSync.call("jpReview",{kind:"speaking",level:X.level,prompt:c.task.prompt,audio,mime:c.blob.type,sec:Math.round(c.sec)}))
+    .then(res=>{const d=res.data;return {task:c.task,overall:d.score,heard:d.transcript,corrected:d.corrected,next:d.next_zh||d.next_en,comment:"100点満点の目安（"+X.level+"）",
+      deductions:(d.points||[]).map(x=>({what_ja:x.why_zh||x.why_en,where:x.orig+" → "+x.fix}))};},e=>({task:c.task,err:errJa(e)}));
   const task=Object.assign({},c.task); if(task.readAloud)task.prompt=task.prompt+"\nPassage: "+task.readAloud;
   return b64(c.blob).then(audio=>window.APushSync.call("assess",{kind:"speaking",exam:X.assess||X.exam,task,audio,mime:c.blob.type,sec:Math.round(c.sec)}))
     .then(res=>Object.assign({task:c.task},res.data),e=>({task:c.task,err:errJa(e)}));
@@ -660,7 +667,7 @@ function partHtml(p,sc){
     h+=assessHtml(p,assessScale(),p.title);
   }else if(p.kind==="speaking"){
     h+='<div class="res"><div><b>'+(p.overall!=null?fmtBand(p.overall,assessScale()):"–")+'</b><small>'+esc(p.title)+'</small></div><div class="note">'+esc(p.note||"")+'</div></div>';
-    h+=(p.tasks||[]).map((t,i)=>'<details'+(i===0?" open":"")+'><summary class="note">TASK '+(i+1)+'　'+esc((t.task||{}).type||"")+(t.overall!=null?'　目安 '+fmtBand(t.overall,assessScale()):"")+'</summary>'+assessHtml(t,assessScale(),null)+'</details>').join("");
+    h+=(p.tasks||[]).map((t,i)=>'<details'+(i===0?" open":"")+'><summary class="note">質問 '+(i+1)+'　'+esc((t.task||{}).type||"")+(t.overall!=null?'　目安 '+fmtBand(t.overall,assessScale()):"")+'</summary>'+assessHtml(t,assessScale(),null)+'</details>').join("");
   }
   return h+'</div></div>';
 }

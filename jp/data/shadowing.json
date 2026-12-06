@@ -6,31 +6,31 @@
   "lines": [
    {
     "ja": "はじめまして。",
-    "en": "Nice to meet you."
+    "zh": "很高兴认识你。"
    },
    {
     "ja": "ミラーです。",
-    "en": "I'm Miller."
+    "zh": "我是米勒。"
    },
    {
     "ja": "アメリカから来ました。",
-    "en": "I came from America."
+    "zh": "我来自美国。"
    },
    {
     "ja": "会社で営業をしています。",
-    "en": "I work in sales."
+    "zh": "我在公司做销售。"
    },
    {
     "ja": "日本に来て、二年です。",
-    "en": "I've been in Japan for two years."
+    "zh": "我来日本两年了。"
    },
    {
     "ja": "趣味は料理です。",
-    "en": "My hobby is cooking."
+    "zh": "我的爱好是做饭。"
    },
    {
     "ja": "よろしくお願いします。",
-    "en": "Pleased to work with you."
+    "zh": "请多关照。"
    }
   ]
  },
@@ -41,35 +41,35 @@
   "lines": [
    {
     "ja": "すみません、会議室を借りたいです。",
-    "en": "Excuse me, I'd like to use a meeting room."
+    "zh": "不好意思，我想借用一下会议室。"
    },
    {
     "ja": "いつがいいですか。",
-    "en": "When would be good?"
+    "zh": "什么时候方便？"
    },
    {
     "ja": "あした、三時からです。",
-    "en": "Tomorrow, from three."
+    "zh": "明天三点开始。"
    },
    {
     "ja": "何人ですか。",
-    "en": "How many people?"
+    "zh": "几个人？"
    },
    {
     "ja": "六人です。",
-    "en": "Six people."
+    "zh": "六个人。"
    },
    {
     "ja": "三階の会議室が空いています。",
-    "en": "The third-floor room is free."
+    "zh": "三楼的会议室空着。"
    },
    {
     "ja": "では、そこをお願いします。",
-    "en": "Then, that one please."
+    "zh": "那就订那间吧。"
    },
    {
     "ja": "わかりました。予約します。",
-    "en": "Understood. I'll book it."
+    "zh": "好的，我来预订。"
    }
   ]
  },
@@ -80,31 +80,31 @@
   "lines": [
    {
     "ja": "すみません。駅はどこですか。",
-    "en": "Excuse me. Where is the station?"
+    "zh": "不好意思，请问车站在哪儿？"
    },
    {
     "ja": "この道をまっすぐ行ってください。",
-    "en": "Go straight on this road."
+    "zh": "沿着这条路一直往前走。"
    },
    {
     "ja": "コンビニの角を右に曲がります。",
-    "en": "Turn right at the convenience store."
+    "zh": "在便利店的拐角处右转。"
    },
    {
     "ja": "そこから五分ぐらいです。",
-    "en": "It's about five minutes from there."
+    "zh": "从那里走大约五分钟。"
    },
    {
     "ja": "歩いて行けますか。",
-    "en": "Can I walk there?"
+    "zh": "能走过去吗？"
    },
    {
     "ja": "はい、歩いて行けますよ。",
-    "en": "Yes, you can walk."
+    "zh": "能，走着就能到。"
    },
    {
     "ja": "ありがとうございました。",
-    "en": "Thank you very much."
+    "zh": "非常感谢。"
    }
   ]
  },
@@ -115,31 +115,31 @@
   "lines": [
    {
     "ja": "今日はとても暑いですね。",
-    "en": "It's very hot today."
+    "zh": "今天真热啊。"
    },
    {
     "ja": "お昼は何を食べますか。",
-    "en": "What will you eat for lunch?"
+    "zh": "午饭吃什么？"
    },
    {
     "ja": "冷たいそばがいいです。",
-    "en": "Cold soba sounds good."
+    "zh": "来碗冷荞麦面吧。"
    },
    {
     "ja": "駅の近くにおいしい店があります。",
-    "en": "There's a tasty place near the station."
+    "zh": "车站附近有家好吃的店。"
    },
    {
     "ja": "雨が降りそうですよ。",
-    "en": "It looks like rain."
+    "zh": "看样子要下雨了。"
    },
    {
     "ja": "かさを持って行きましょう。",
-    "en": "Let's take an umbrella."
+    "zh": "带把伞去吧。"
    },
    {
     "ja": "十二時に会社の前で会いましょう。",
-    "en": "Let's meet in front of the office at noon."
+    "zh": "十二点在公司门口见吧。"
    }
   ]
  },
@@ -150,31 +150,31 @@
   "lines": [
    {
     "ja": "お疲れさまです。ちょっといいですか。",
-    "en": "Hi, do you have a moment?"
+    "zh": "辛苦了，现在方便吗？"
    },
    {
     "ja": "来週の会議の資料をお願いしたいんです。",
-    "en": "I'd like to ask you to make the materials for next week's meeting."
+    "zh": "想请你准备一下下周开会的资料。"
    },
    {
     "ja": "締め切りはいつですか。",
-    "en": "When is the deadline?"
+    "zh": "什么时候要？"
    },
    {
     "ja": "金曜日までにお願いできますか。",
-    "en": "Could you do it by Friday?"
+    "zh": "周五之前能弄好吗？"
    },
    {
     "ja": "わかりました。今日中に案を作ります。",
-    "en": "Okay. I'll draft it by the end of today."
+    "zh": "好的，我今天先做个初稿。"
    },
    {
     "ja": "できたら、先に見せてください。",
-    "en": "When it's done, please show me first."
+    "zh": "做好了先给我看看。"
    },
    {
     "ja": "はい、確認していただいてから進めます。",
-    "en": "Yes, I'll proceed after you check it."
+    "zh": "好的，等您确认之后我再往下推进。"
    }
   ]
  },
@@ -185,35 +185,35 @@
   "lines": [
    {
     "ja": "来週、大阪へ出張することになりました。",
-    "en": "I'm going on a business trip to Osaka next week."
+    "zh": "下周我要去大阪出差。"
    },
    {
     "ja": "新幹線のチケットはもう取りましたか。",
-    "en": "Have you already got the shinkansen ticket?"
+    "zh": "高铁票已经买好了吗？"
    },
    {
     "ja": "いいえ、まだなので、今日取ります。",
-    "en": "No, not yet, so I'll get it today."
+    "zh": "还没有，我今天买。"
    },
    {
     "ja": "ホテルは会社が予約してくれます。",
-    "en": "The company books the hotel for me."
+    "zh": "酒店由公司帮我订。"
    },
    {
     "ja": "お客様に渡す資料も印刷しておきます。",
-    "en": "I'll also print the materials for the client."
+    "zh": "给客户的资料我也会提前打印好。"
    },
    {
     "ja": "天気予報によると、向こうは雨だそうです。",
-    "en": "The forecast says it will rain there."
+    "zh": "天气预报说那边会下雨。"
    },
    {
     "ja": "かさを忘れないようにします。",
-    "en": "I'll make sure not to forget my umbrella."
+    "zh": "我会记得带伞。"
    },
    {
     "ja": "帰ってきたら、報告書を出します。",
-    "en": "When I return, I'll submit a report."
+    "zh": "回来后我会交出差报告。"
    }
   ]
  },
@@ -224,31 +224,31 @@
   "lines": [
    {
     "ja": "お電話ありがとうございます。",
-    "en": "Thank you for calling."
+    "zh": "感谢您的来电。"
    },
    {
     "ja": "先日買った商品が壊れていたんです。",
-    "en": "The product I bought the other day was broken."
+    "zh": "我前几天买的商品是坏的。"
    },
    {
     "ja": "申し訳ございません。詳しく教えていただけますか。",
-    "en": "I'm very sorry. Could you tell me the details?"
+    "zh": "非常抱歉。能详细说一下情况吗？"
    },
    {
     "ja": "箱を開けたら、画面が割れていました。",
-    "en": "When I opened the box, the screen was cracked."
+    "zh": "打开箱子一看，屏幕裂了。"
    },
    {
     "ja": "すぐに新しい物をお送りします。",
-    "en": "We'll send a new one right away."
+    "zh": "我们马上给您寄一个新的。"
    },
    {
     "ja": "古い物は、どうすればいいですか。",
-    "en": "What should I do with the old one?"
+    "zh": "旧的该怎么处理？"
    },
    {
     "ja": "同じ箱に入れて、送り返してください。",
-    "en": "Please put it in the same box and send it back."
+    "zh": "请装进原来的箱子寄回给我们。"
    }
   ]
  },
@@ -259,27 +259,27 @@
   "lines": [
    {
     "ja": "今朝、都内の主要な駅で混雑が見られました。",
-    "en": "This morning, crowds were seen at major stations in Tokyo."
+    "zh": "今天早上，东京市内的主要车站出现了拥挤。"
    },
    {
     "ja": "信号トラブルの影響で、電車が三十分ほど遅れたためです。",
-    "en": "This was because trains were delayed about 30 minutes due to a signal problem."
+    "zh": "这是因为信号故障，电车晚点了大约三十分钟。"
    },
    {
     "ja": "会社に遅れる人が相次ぎました。",
-    "en": "Many people were late to work."
+    "zh": "上班迟到的人接连不断。"
    },
    {
     "ja": "鉄道会社は、遅延証明書を出しています。",
-    "en": "The railway company is issuing delay certificates."
+    "zh": "铁路公司正在发放晚点证明。"
    },
    {
     "ja": "必要な人は、駅で受け取ることができます。",
-    "en": "Those who need one can get it at the station."
+    "zh": "有需要的人可以在车站领取。"
    },
    {
     "ja": "夕方には、通常どおりに戻る見込みです。",
-    "en": "It is expected to be back to normal by evening."
+    "zh": "预计傍晚前恢复正常。"
    }
   ]
  },
@@ -290,31 +290,31 @@
   "lines": [
    {
     "ja": "現在の進み具合についてご報告します。",
-    "en": "I'll report on current progress."
+    "zh": "下面我汇报一下目前的进度。"
    },
    {
     "ja": "開発は、予定より一週間ほど遅れています。",
-    "en": "Development is about a week behind schedule."
+    "zh": "开发比计划晚了一周左右。"
    },
    {
     "ja": "原因は、仕様の変更が重なったことです。",
-    "en": "The cause is repeated specification changes."
+    "zh": "原因是需求接连变更。"
    },
    {
     "ja": "そのため、テストの期間を短くする予定です。",
-    "en": "So we plan to shorten the testing period."
+    "zh": "因此，我们打算缩短测试周期。"
    },
    {
     "ja": "ただし、品質は落とさないようにします。",
-    "en": "However, we'll make sure quality does not drop."
+    "zh": "不过，我们会确保质量不受影响。"
    },
    {
     "ja": "来週の月曜日までに、改めて日程をお知らせします。",
-    "en": "We'll inform you of the schedule again by next Monday."
+    "zh": "下周一之前，我们会重新通知您日程安排。"
    },
    {
     "ja": "ご迷惑をおかけして、申し訳ありません。",
-    "en": "We apologize for the inconvenience."
+    "zh": "给您添麻烦了，非常抱歉。"
    }
   ]
  },
@@ -325,27 +325,27 @@
   "lines": [
    {
     "ja": "ある企業が、週四日勤務の制度を導入しました。",
-    "en": "A company introduced a four-day work week."
+    "zh": "一家企业推行了每周四天工作制。"
    },
    {
     "ja": "給与は変えずに、勤務日数だけを減らす仕組みです。",
-    "en": "Only the number of workdays is cut, with pay unchanged."
+    "zh": "工资不变，只减少工作天数。"
    },
    {
     "ja": "社員からは、家族と過ごす時間が増えたと好評です。",
-    "en": "Employees welcome having more time with their families."
+    "zh": "员工反映和家人相处的时间多了，评价很好。"
    },
    {
     "ja": "一方で、仕事が終わらないという声も出ています。",
-    "en": "On the other hand, some say work doesn't get finished."
+    "zh": "另一方面，也有人说工作做不完。"
    },
    {
     "ja": "会社は、会議の数を減らして対応しています。",
-    "en": "The company is responding by reducing meetings."
+    "zh": "公司正通过减少会议来应对。"
    },
    {
     "ja": "今後、結果を見て制度を見直すとしています。",
-    "en": "It says it will review the system based on results."
+    "zh": "公司表示，今后会根据效果对制度进行调整。"
    }
   ]
  },
@@ -356,27 +356,27 @@
   "lines": [
    {
     "ja": "日本語の敬語には、大きく三つの種類があります。",
-    "en": "Japanese honorific language has three main types."
+    "zh": "日语的敬语大致分为三种。"
    },
    {
     "ja": "相手を高める尊敬語、自分を低くする謙譲語、",
-    "en": "Respectful speech raising others, humble speech lowering oneself,"
+    "zh": "抬高对方的尊敬语、降低自己的谦让语，"
    },
    {
     "ja": "そして、丁寧に話す丁寧語です。",
-    "en": "and polite speech."
+    "zh": "以及说话礼貌的郑重语。"
    },
    {
     "ja": "たとえば、「行く」は、尊敬語では「いらっしゃる」になります。",
-    "en": "For example, 'go' becomes 'irassharu' in respectful form."
+    "zh": "比如，「行く」在尊敬语里说成「いらっしゃる」。"
    },
    {
     "ja": "謙譲語では、「参る」を使います。",
-    "en": "In humble form, 'mairu' is used."
+    "zh": "谦让语则用「参る」。"
    },
    {
     "ja": "場面に合わせて使い分けることが大切です。",
-    "en": "It's important to use them according to the situation."
+    "zh": "重要的是根据场合区分使用。"
    }
   ]
  },
@@ -387,31 +387,31 @@
   "lines": [
    {
     "ja": "本日はお時間をいただき、ありがとうございます。",
-    "en": "Thank you for your time today."
+    "zh": "今天感谢您抽出时间。"
    },
    {
     "ja": "早速ですが、新しいサービスについてご説明します。",
-    "en": "Let me get right to explaining our new service."
+    "zh": "那我就直接介绍一下我们的新服务。"
    },
    {
     "ja": "このサービスを使うと、作業時間を半分に減らせます。",
-    "en": "With this service, you can cut the time spent on tasks in half."
+    "zh": "使用这项服务，可以把工作时间减少一半。"
    },
    {
     "ja": "費用は、人数に応じて変わります。",
-    "en": "The cost varies according to headcount."
+    "zh": "费用根据使用人数而定。"
    },
    {
     "ja": "まずは、一か月の試用はいかがでしょうか。",
-    "en": "How about a one-month trial first?"
+    "zh": "要不要先试用一个月？"
    },
    {
     "ja": "社内で検討してから、改めてご連絡いたします。",
-    "en": "I'll discuss it internally and contact you again."
+    "zh": "我们内部讨论之后，再和您联系。"
    },
    {
     "ja": "お待ちしております。",
-    "en": "We look forward to hearing from you."
+    "zh": "静候您的回复。"
    }
   ]
  },
@@ -422,27 +422,27 @@
   "lines": [
    {
     "ja": "働き方改革が叫ばれて久しいが、本質的な議論は乏しい。",
-    "en": "Work-style reform has long been touted, but real debate is scarce."
+    "zh": "“工作方式改革”喊了很久，但真正触及本质的讨论却很少。"
    },
    {
     "ja": "労働時間の短縮ばかりが、目標になっていないだろうか。",
-    "en": "Isn't shortening hours becoming the only goal?"
+    "zh": "是不是只有缩短工作时间成了目标？"
    },
    {
     "ja": "時間が減っても、仕事の量が変わらなければ意味がない。",
-    "en": "Cutting hours means little if workload remains."
+    "zh": "就算时间减少了，工作量不变也毫无意义。"
    },
    {
     "ja": "むしろ、何をやめるかを決めることこそが重要だ。",
-    "en": "Rather, deciding what to stop is what matters."
+    "zh": "相反，决定不做什么才是关键。"
    },
    {
     "ja": "そのためには、現場の裁量を広げる必要がある。",
-    "en": "For that, we must widen discretion on the front line."
+    "zh": "为此，需要扩大一线的自主权。"
    },
    {
     "ja": "制度を整えるだけでは、職場は変わらない。",
-    "en": "Merely setting up systems will not change workplaces."
+    "zh": "光是完善制度，职场是不会改变的。"
    }
   ]
  },
@@ -453,27 +453,27 @@
   "lines": [
    {
     "ja": "地方の人口減少は、もはや避けられない現実である。",
-    "en": "Population decline in rural areas is now unavoidable."
+    "zh": "地方人口减少，已经是无法回避的现实。"
    },
    {
     "ja": "問題は、減少そのものよりも、その受け止め方にある。",
-    "en": "The issue lies less in the decline itself than in how we perceive it."
+    "zh": "问题与其说在于减少本身，不如说在于我们如何看待它。"
    },
    {
     "ja": "人口を維持することだけを目標にすれば、無理が生じる。",
-    "en": "Aiming only to hold population will cause strain."
+    "zh": "如果只以维持人口为目标，就会勉为其难。"
    },
    {
     "ja": "小さくなっても豊かな地域を、どう築くかが問われている。",
-    "en": "The question is how to build a fulfilling community, even if it is smaller."
+    "zh": "如何建设一个规模变小却依然富足的地区，才是我们面临的课题。"
    },
    {
     "ja": "そこには、住民自身の主体的な関わりが欠かせない。",
-    "en": "Residents' own active involvement is indispensable."
+    "zh": "这离不开居民自身的主动参与。"
    },
    {
     "ja": "外から人を呼ぶ前に、今いる人を大切にすべきだ。",
-    "en": "Before calling people in, cherish those already there."
+    "zh": "在从外面吸引人之前，应该先珍惜现在的居民。"
    }
   ]
  },
@@ -484,27 +484,27 @@
   "lines": [
    {
     "ja": "言葉の乱れが嘆かれることは、いつの時代にもあった。",
-    "en": "People have lamented the decline of language in every era."
+    "zh": "感叹语言混乱，是每个时代都有的事。"
    },
    {
     "ja": "しかし、変化そのものを悪と決めつけるのは早計だ。",
-    "en": "But it is hasty to label change itself as bad."
+    "zh": "但是，把变化本身一概视为坏事，未免操之过急。"
    },
    {
     "ja": "今は正しいとされる表現も、かつては新しい言い方だった。",
-    "en": "Expressions deemed correct now were once new."
+    "zh": "现在被认为正确的表达，过去也曾是新说法。"
    },
    {
     "ja": "大切なのは、場面に応じて使い分ける感覚である。",
-    "en": "What matters is the sense to use them by situation."
+    "zh": "重要的是根据场合区分使用的语感。"
    },
    {
     "ja": "相手に伝わらなければ、どんな言葉も意味を持たない。",
-    "en": "No words have meaning if they don't reach the listener."
+    "zh": "如果对方理解不了，任何语言都没有意义。"
    },
    {
     "ja": "規範を学びつつ、変化にも寛容でありたい。",
-    "en": "I'd like to learn norms while tolerating change."
+    "zh": "我希望既学习规范，也能包容变化。"
    }
   ]
  },
@@ -515,27 +515,27 @@
   "lines": [
    {
     "ja": "社会人の学び直しが、注目を集めている。",
-    "en": "Reskilling among working adults is attracting attention."
+    "zh": "在职人士的再学习正受到关注。"
    },
    {
     "ja": "技術の進歩が速く、既存の知識は陳腐化しやすいからだ。",
-    "en": "Technology moves fast, so existing knowledge goes stale easily."
+    "zh": "因为技术进步很快，现有的知识很容易过时。"
    },
    {
     "ja": "とはいえ、学ぶ時間の確保は容易ではない。",
-    "en": "Even so, securing time to study isn't easy."
+    "zh": "话虽如此，要挤出学习时间并不容易。"
    },
    {
     "ja": "企業が支援しなければ、個人の努力には限界がある。",
-    "en": "Without company support, personal effort has limits."
+    "zh": "没有企业的支持，个人的努力是有限的。"
    },
    {
     "ja": "学んだ成果を、評価に反映する仕組みも欠かせない。",
-    "en": "A system reflecting results in evaluation is also vital."
+    "zh": "把学习成果反映到考核中的机制也不可或缺。"
    },
    {
     "ja": "学びは、費用ではなく投資として捉えるべきだろう。",
-    "en": "Learning should be seen as an investment, not a cost."
+    "zh": "学习应该被看作一种投资，而不是成本。"
    }
   ]
  }
