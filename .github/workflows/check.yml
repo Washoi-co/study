@@ -1,0 +1,32 @@
+# main に入る前の点検（v5 段6）。club-kit の check.sh を、このサイトだけで動かす。
+# 要る物：リポの Secret「CLUBKIT_READ_TOKEN」（club-kit を読むだけの細かい権限のトークン。kimi が作る）
+# 守りの設定（ルールセット）で、この「点検」が通らないと main に入らないようにする。
+name: 点検
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: study
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Washoi-co/club-kit
+          path: club-kit
+          token: ${{ secrets.CLUBKIT_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install --quiet pillow numpy   # brand.py の絵の色の点検
+      - run: bash club-kit/tools/check/check.sh study

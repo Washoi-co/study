@@ -1,0 +1,3 @@
+# v5 段6：点検（.github/）を変える PR は、金庫の承認が要る。
+# チーム kinko には金庫の GitHub アカウントだけを入れる（kimi が作る）。ユーザー名はここに書かない（公開のリポがあるため）。
+/.github/ @Washoi-co/kinko
