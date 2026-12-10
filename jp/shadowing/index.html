@@ -189,6 +189,15 @@ html,body{background:var(--card)}
 .jrec{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0}
 .jrec audio{width:100%}
 #jbs span{font-family:var(--fd)}
+.jx{margin:34px 0 0}
+.jx h2 small,.jg h3 small{font-family:var(--en);font-weight:800;font-size:12px;color:var(--accent);margin-left:6px}
+.jg{border-top:.5px solid var(--line2);padding:16px 0 6px}
+.jg h3{margin:0 0 6px;font-size:18px}
+.jg mark{background:none;color:var(--accent);font-weight:900}
+.jg p{margin:8px 0;font-size:14px;line-height:1.6}
+.jg .zh,.q .zh{color:var(--mute)}
+.jg .jr{font-size:14px;line-height:1.6;margin:10px 0}
+.jg .jr b{font-family:var(--en)}
 .mihon .tabbar{display:none}   /* 見本は1ページだけ（他のページはログインが要る） */
 .jzh{display:block;margin-top:.6em;font-family:var(--fd);font-weight:700;font-size:clamp(12px,3cqw,18px);color:rgba(255,255,255,.72)}
 </style>
@@ -286,7 +295,7 @@ function go(n) {
   if (n === 0) h = `<div class="player"><div class="bigsub" id="jbs" style="color:${color}"><span id="jbse">▶</span></div></div>
     <div class="pbar"><button class="play press" id="jpp" aria-label="再生 播放">${icon("play")}</button><input id="jseek" type="range" min="0" max="${L.lines.length}" step="1" value="0" disabled aria-label="位置"><span class="tm" id="jtm">0 / ${L.lines.length}</span><button class="again press" id="jagain" aria-label="この文をもう一回 再听一遍">${icon("again")}<span>もう一回</span></button></div>
     <div id="panel-in" style="margin:30px 0 0"><h2>3回聞く 听3遍</h2><div class="count" id="heard">${[0, 1, 2].map(i => `<button class="press${i < heard ? " on" : ""}" aria-label="${i + 1}回目">${i + 1}</button>`).join("")}</div>
-    <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く 录音并回听</span>${icon("chev")}</button></div>`;
+    <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く 录音并回听</span>${icon("chev")}</button></div>${heard >= 1 && L.quiz ? jx() : ""}`;
   else h = `<h2>録音して自分で聞く 录音并回听</h2><div class="jrec"><button class="fwd press" id="rec"><span>● 録音する 录音</span>${icon("chev")}</button><audio id="me" controls hidden></audio></div>${script()}
     ${prog(L.id).done ? fin() : ""}<button class="alt press" id="prev">${icon("back")}もう一度聞く 再听一遍</button>`;
   $("#panel").innerHTML = h;
@@ -295,11 +304,53 @@ function go(n) {
     $("#jpp").onclick = () => { if (playing) stop(); else playFrom(PI >= 0 && PI < L.lines.length - 1 ? PI : 0); };
     $("#jagain").onclick = () => { const i = Math.max(0, PI); stop(); show(i); sayLine(i); };
     $("#next").onclick = () => go(1);
+    if ($("#jx")) $("#jx").onclick = jxClick;
   } else {
     $("#jls").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { stop(); b.classList.add("on"); sayLine(+b.dataset.l, () => b.classList.remove("on")); } };
     $("#prev").onclick = () => { setProg(L.id, "heard", 0); go(0); };
     $("#rec").onclick = toggleRec;
   }
+}
+/* 1回聞いた後（2026-12-11 kimi）：内容のクイズ（4択）と、台本に出てくる文法（N3〜N1）で自分の文を作る→ jpReview（grammar を渡して、その文法を使えたかも見る）。
+   データは shadowing.json の quiz・grammar（台本から先に作って精査した物。毎回 AI で作らない） */
+const hl = (t, u) => { const e = esc(t), m = esc(u || ""); return m && e.includes(m) ? e.replace(m, `<mark>${m}</mark>`) : e; };
+function jx() {
+  const res = prog(L.id).jq || [];
+  const qz = L.quiz.map((q, i) => `<div class="q" data-q="${i}"><p>Q${i + 1}. ${esc(q.q)}</p>${q.choices.map((c, j) => {
+    const cls = res[i] == null ? "" : j === q.answer ? "ok" : j === res[i] ? "ng" : "";
+    return `<button class="${cls}" data-c="${j}" ${res[i] != null ? "disabled" : ""}>${esc(c)}</button>`;
+  }).join("")}${res[i] != null ? `<div class="ex">${res[i] === q.answer ? "⭕ 正解 正确。" : "✕ "}${esc(q.why)}<br><span class="zh">${esc(q.why_zh)}</span></div>` : ""}</div>`).join("");
+  const gr = (L.grammar || []).map((g, i) => `<div class="jg" data-g="${i}"><h3>${esc(g.g)}<small>${esc(g.lv)}</small></h3>
+    <button class="jl" data-l="${g.line}"><b>${hl(L.lines[g.line].ja, g.used)}</b><small>▶ ${esc(L.lines[g.line].zh || "")}</small></button>
+    <p>${esc(g.mean)}<br><span class="zh">${esc(g.mean_zh)}</span></p><p>例 例句：${esc(g.ex)}</p>
+    <p>「${esc(g.g)}」を使って、自分のことを話してください。用这个语法说一说你自己。</p>
+    <button class="fwd press" data-rec><span>● 話す 说</span>${icon("chev")}</button><div class="jr" role="status"></div></div>`).join("");
+  return `<div id="jx"><div class="jx"><h2>内容のクイズ 内容测验</h2>${qz}</div>${gr ? `<div class="jx"><h2>文法 语法</h2>${gr}</div>` : ""}</div>`;
+}
+const apCall = (name, data) => new Promise((ok, ng) => { let n = 0; const t = setInterval(() => { if (window.APushSync) { clearInterval(t); window.APushSync.call(name, data).then(ok, ng); } else if (++n > 100) { clearInterval(t); ng(new Error("no sync")); } }, 100); });
+const b64 = blob => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1] || ""); f.readAsDataURL(blob); });
+let grec = null;   /* 文法の「自分の文」は話す（2026-12-11 kimi「全て speak to text で」）：押して話す→もう一度押すと止めて jpReview（speaking・grammar つき） */
+async function jxClick(e) {
+  const c = e.target.closest(".q button[data-c]"), l = e.target.closest(".jg [data-l]"), s = e.target.closest(".jg [data-rec]");
+  if (c && !c.disabled) { const r = prog(L.id).jq || []; r[+c.closest(".q").dataset.q] = +c.dataset.c; setProg(L.id, "jq", r); const y = window.scrollY; go(0); window.scrollTo(0, y); return; }
+  if (l) { stop(); sayLine(+l.dataset.l); return; }
+  if (!s || s.disabled) return;
+  if (grec) { if (grec.btn === s) grec.r.stop(); return; }   /* 録音中：同じボタンで止める（他のカードは待つ） */
+  const box = s.closest(".jg"), g = L.grammar[+box.dataset.g], out = box.querySelector(".jr"), lab = s.querySelector("span");
+  let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (err) { out.textContent = "マイクが使えませんでした。无法使用麦克风。"; return; }
+  stop(); const chunks = [], r = new MediaRecorder(st), t0 = Date.now(); grec = {r, btn: s};
+  r.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+  r.onstop = async () => {
+    st.getTracks().forEach(x => x.stop()); grec = null; lab.textContent = "● もう一度話す 再说一次";
+    const sec = (Date.now() - t0) / 1000; if (sec < 1.5) { out.textContent = "短すぎました。もう一度話してください。太短了，请再说一次。"; return; }
+    const blob = new Blob(chunks, {type: r.mimeType || "audio/mp4"}); s.disabled = true; out.textContent = "添削しています… 正在批改…";
+    try {
+      const d = (await apCall("jpReview", {kind: "speaking", level: g.lv, prompt: `「${g.g}」を使って、自分のことを1〜2文で話す`, grammar: `${g.g}（${g.mean}）`, audio: await b64(blob), mime: blob.type, sec: Math.round(sec)})).data;
+      out.innerHTML = `<p class="zh">${esc(d.transcript)}</p><p><b>${d.score}</b> / 100</p><p>${esc(d.corrected)}</p>` + (d.points || []).map(p => `<p>${esc(p.orig)} → <b>${esc(p.fix)}</b><br><span class="zh">${esc(p.why_zh)}</span></p>`).join("") + (d.next_zh ? `<p class="zh">${esc(d.next_zh)}</p>` : "");
+    } catch (err) { out.textContent = err && err.message || "添削できませんでした。もう一度話してください。批改失败，请再说一次。"; }
+    s.disabled = false;
+  };
+  r.start(); lab.textContent = "■ 止めて添削 停止并批改"; out.textContent = "";
 }
 async function toggleRec() {
   const b = $("#rec");
