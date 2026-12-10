@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/jp/apple-touch-icon.png">
 <title>シャドーイング｜A-PUSH</title>
 <script src="/jp/activity.js"></script>
-<script>/* 生徒用：ログインしていなければトップへ */try{if(!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))location.replace("/jp/");}catch(e){location.replace("/jp/");}</script>
+<script>/* 生徒用：ログインしていなければトップへ。日本語アプリの見本（?mihon=1・2026-12-11 kimi）だけは通す＝読み上げの回だけ出す */try{if(!((window.SITE||{}).jp&&/[?&]mihon=1/.test(location.search))&&!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))location.replace("/jp/");}catch(e){location.replace("/jp/");}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
@@ -189,6 +189,7 @@ html,body{background:var(--card)}
 .jrec{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0}
 .jrec audio{width:100%}
 #jbs span{font-family:var(--fd)}
+.mihon .tabbar{display:none}   /* 見本は1ページだけ（他のページはログインが要る） */
 .jzh{display:block;margin-top:.6em;font-family:var(--fd);font-weight:700;font-size:clamp(12px,3cqw,18px);color:rgba(255,255,255,.72)}
 </style>
 <script>
@@ -229,8 +230,11 @@ function nextLesson() {
   const all = DB.lessons, p = x => prog(x.id), lastDone = all.reduce((k, x, i) => p(x).done ? i : k, -1);
   return all.find(x => p(x).step && !p(x).done) || all.slice(lastDone + 1).find(x => !p(x).done) || all.find(x => !p(x).done) || all[0];
 }
+/* 見本（?mihon=1）：許可のお願いを送った方に見せる。ログイン不要なので、許可をもらった方の音声（Podcast）は出さない（約束は「ログインした受講生だけ」） */
+const MIHON = /[?&]mihon=1/.test(location.search);
+if (MIHON) document.documentElement.classList.add("mihon");
 fetch("/jp/data/shadowing.json").then(r => r.json()).then(a => {
-  DB = {lessons: a};
+  DB = {lessons: MIHON ? a.filter(x => !x.audio) : a};
   if (/[?&]today=1/.test(location.search)) { const x = nextLesson(); history.replaceState(null, "", location.pathname + (x ? "#" + x.id : "")); }
   route(); window.onhashchange = route;
   function route() { const x = DB.lessons.find(l => l.id === location.hash.slice(1)); x ? open(x) : home(); }
@@ -243,7 +247,7 @@ function home() {
   const nx = nextLesson(), lvs = LVS.filter(k => DB.lessons.some(x => x.level === k));
   if (!lvs.includes(lv)) lv = nx ? nx.level : lvs[0];
   $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>${k[0] === "N" ? "JLPT" : "本物 真实"}</small></button>`).join("");
-  $("#lvnote").textContent = lv[0] === "N" ? "" : "本物の日本語（N2〜N1）。话者本人许可使用的真实日语。";
+  $("#lvnote").textContent = MIHON ? "見本です。実際の教材では、ご本人の音声に日本語の字幕と中国語の訳を付け、お名前と番組へのリンクを出します。見られるのはログインした受講生だけです。" : lv[0] === "N" ? "" : "本物の日本語（N2〜N1）。话者本人许可使用的真实日语。";
   $("#credits").textContent = [...new Set(DB.lessons.filter(x => x.level === lv && x.credit).map(x => x.credit))].join(" / ");
   $("#sh-list").innerHTML = DB.lessons.filter(x => x.level === lv).map((x, i) => {
     const p = prog(x.id), st = p.done ? icon("check") : (p.step || p.heard ? `${(p.step || 0) + 1} / 2` : "") + icon("chev"), cls = p.done ? " done" : x === nx ? " next" : "";
