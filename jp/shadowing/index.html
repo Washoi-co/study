@@ -194,7 +194,26 @@ html,body{background:var(--card)}
 <script>
 /* 日本語のシャドーイング：jp/data/shadowing.json（[{id, level:"N4", title, lines:[{ja,zh}]}]）。進み具合は端末の中だけ（英語版と同じ store） */
 const $ = s => document.querySelector(s), v = {pause() {}};
-const LVS = ["N4", "N3", "N2", "N1"], TIMES = 3;
+const LVS = ["N4", "N3", "N2", "N1", "Podcast"], TIMES = 3;
+/* 本物の音声の回（2026-12-10 kimi：許可のメールで OK をくれた人の物だけ）：lesson に audio（data/audio/ のファイル名）・lines に s/e（秒）・credit・link。
+   通して聞く＝音声をそのまま流して字幕を時刻で替える。1文だけ＝その文の s〜e。音声の無い回は今までどおり読み上げ（say.js） */
+const AUD = "/jp/data/audio/", au = new Audio();
+let endAt = 0, onEnd = null;
+au.preload = "metadata";   /* "none" だと、範囲の読み込みに答えないサーバーで途中へ飛べない（2026-12-10 手元で確認） */
+setInterval(() => {
+  if (au.paused || au.seeking || !L || !L.audio) return;
+  const t = au.currentTime;
+  if (endAt && t >= endAt) { au.pause(); endAt = 0; const f = onEnd; onEnd = null; if (f) f(); return; }
+  if (playing) { const i = L.lines.findIndex(l => t >= l.s && t < l.e); if (i >= 0 && i !== PI) show(i); }
+}, 50);
+function clip(s, e, cb) {
+  if (au.getAttribute("src") !== AUD + L.audio) au.src = AUD + L.audio;
+  endAt = e; onEnd = cb || null;
+  const go = () => { au.currentTime = s; au.play().catch(() => {}); };
+  if (au.readyState >= 1) go(); else { au.addEventListener("loadedmetadata", go, {once: true}); au.load(); }   /* 長さが分かる前の currentTime は効かない（途中の文から始める時） */
+}
+function sayLine(i, cb) { if (L.audio) clip(L.lines[i].s, L.lines[i].e, cb); else if (window.apSay) apSay(L.lines[i].ja, cb); }
+function sayStop() { if (window.apSayStop) apSayStop(); au.pause(); endAt = 0; onEnd = null; }
 const BG = ["#0B0B0C", "#7F1D1D", "#3F3F46", "#991B1B", "#27272A", "#52525B"];   // 絵の地の色（回ごと。赤い「つづき」の印が見えるよう、濃い色だけ）
 const SUB = ["#FFFFFF", "#FF5A47", "#FFC9C1"];   // 黒い画面の字幕の色（回ごと）
 let DB, L, step = 0, lv = "", rec = null, chunks = [], PI = -1, playing = false;
@@ -223,8 +242,9 @@ function home() {
   stop(); $("#lesson").hidden = true; $("#home").hidden = false;
   const nx = nextLesson(), lvs = LVS.filter(k => DB.lessons.some(x => x.level === k));
   if (!lvs.includes(lv)) lv = nx ? nx.level : lvs[0];
-  $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>JLPT</small></button>`).join("");
-  $("#lvnote").textContent = "";
+  $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>${k[0] === "N" ? "JLPT" : "本物 真实"}</small></button>`).join("");
+  $("#lvnote").textContent = lv[0] === "N" ? "" : "本物の日本語（N2〜N1）。话者本人许可使用的真实日语。";
+  $("#credits").textContent = [...new Set(DB.lessons.filter(x => x.level === lv && x.credit).map(x => x.credit))].join(" / ");
   $("#sh-list").innerHTML = DB.lessons.filter(x => x.level === lv).map((x, i) => {
     const p = prog(x.id), st = p.done ? icon("check") : (p.step || p.heard ? `${(p.step || 0) + 1} / 2` : "") + icon("chev"), cls = p.done ? " done" : x === nx ? " next" : "";
     return `<a class="vid th press${cls}" data-id="${x.id}" href="#${x.id}"><span class="ph"><img src="${thumb(x)}" alt="" width="1280" height="720">${cls === " next" ? "<b>つづき 继续</b>" : ""}</span><span class="cap"><span class="n">${i + 1}</span><span class="t">${esc(x.title)}<small>${x.lines.length}文</small></span><span class="st">${st}</span></span></a>`;
@@ -232,7 +252,7 @@ function home() {
 }
 $("#lvs").onclick = e => { const b = e.target.closest("[data-lv]"); if (b) { lv = b.dataset.lv; home(); } };
 function open(x) { L = x; lv = x.level; $("#home").hidden = true; $("#lesson").hidden = false; go(Math.min(prog(L.id).step || 0, 1)); window.scrollTo(0, 0); }
-function stop() { playing = false; if (window.apSayStop) apSayStop(); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); paintPlay(); }
+function stop() { playing = false; sayStop(); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); paintPlay(); }
 const script = () => `<div id="jls">${L.lines.map((l, i) => `<button class="jl" data-l="${i}"><b>${esc(l.ja)}</b><small>${esc(l.zh || "")}</small></button>`).join("")}</div>`;
 /* 黒い画面に、今鳴っている文（日本語）と、その下に小さく中国語 */
 function show(i) {
@@ -243,13 +263,15 @@ function show(i) {
   if ($("#jseek")) $("#jseek").value = l ? i + 1 : 0;
 }
 function paintPlay() { const b = $("#jpp"); if (b) { b.innerHTML = icon(playing ? "pause" : "play"); b.setAttribute("aria-label", playing ? "止める 暂停" : "再生 播放"); } }
+function heardAll() { playing = false; paintPlay(); const k = prog(L.id).heard || 0; if (k < TIMES) setProg(L.id, "heard", k + 1); go(0); }   /* 最後まで聞いたら1回に数える（英語版と同じ） */
 function playFrom(i) {
+  if (L.audio) { playing = true; paintPlay(); show(i); clip(L.lines[i].s, L.lines[L.lines.length - 1].e, heardAll); return; }   /* 本物の音声は止めずに通す */
   if (!window.apSay) return;
   playing = true; paintPlay(); show(i);
   apSay(L.lines[i].ja, () => {
     if (!playing) return;
     if (i < L.lines.length - 1) setTimeout(() => { if (playing) playFrom(i + 1); }, 300);
-    else { playing = false; paintPlay(); const k = prog(L.id).heard || 0; if (k < TIMES) setProg(L.id, "heard", k + 1); go(0); }   /* 最後まで聞いたら1回に数える（英語版と同じ） */
+    else heardAll();
   });
 }
 function go(n) {
@@ -264,12 +286,13 @@ function go(n) {
   else h = `<h2>録音して自分で聞く 录音并回听</h2><div class="jrec"><button class="fwd press" id="rec"><span>● 録音する 录音</span>${icon("chev")}</button><audio id="me" controls hidden></audio></div>${script()}
     ${prog(L.id).done ? fin() : ""}<button class="alt press" id="prev">${icon("back")}もう一度聞く 再听一遍</button>`;
   $("#panel").innerHTML = h;
+  $("#credit").innerHTML = L.credit ? (L.link ? `<a href="${esc(L.link)}" target="_blank" rel="noopener">${esc(L.credit)}</a>` : esc(L.credit)) : "";
   if (n === 0) {
     $("#jpp").onclick = () => { if (playing) stop(); else playFrom(PI >= 0 && PI < L.lines.length - 1 ? PI : 0); };
-    $("#jagain").onclick = () => { const i = Math.max(0, PI); stop(); show(i); window.apSay && apSay(L.lines[i].ja); };
+    $("#jagain").onclick = () => { const i = Math.max(0, PI); stop(); show(i); sayLine(i); };
     $("#next").onclick = () => go(1);
   } else {
-    $("#jls").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { stop(); b.classList.add("on"); window.apSay && apSay(L.lines[+b.dataset.l].ja, () => b.classList.remove("on")); } };
+    $("#jls").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { stop(); b.classList.add("on"); sayLine(+b.dataset.l, () => b.classList.remove("on")); } };
     $("#prev").onclick = () => { setProg(L.id, "heard", 0); go(0); };
     $("#rec").onclick = toggleRec;
   }
