@@ -207,9 +207,9 @@ function paintTday(){
   const el=$("tday");if(!el)return;
   const t=spT();
   if(!t){el.innerHTML='<div class="tday"><p>今日の分はありません。次の授業のあとに、ここに出ます。</p><a class="tmore" href="/">章を選んで振り返る ›</a></div>';return;}
-  const tr=get("ap_track",null)||{},biz=t.lv==="z"&&tr.words==="Business";
+  const tr=get("ap_track",null)||{},biz=t.lv==="z"&&tr.words==="Business"||t.lv==="s";   /* s＝Business S（STU005 だけの追加コース。STEP 3 あり。2026-11-30） */
   const st=get("ap_steps",null),done=st&&st.day===TODAY&&st.d||{};
-  const NAME={b:"Beginner",i:"Intermediate",z:tr.words||"Business"};
+  const NAME={b:"Beginner",i:"Intermediate",z:tr.words||"Business",s:"Business S"};
   const S=[[1,"教材を見ながら 文1〜6を3回"],[2,"アドリブ＋AI添削"]].concat(biz?[[3,"状況で言う"]]:[]);
   el.innerHTML=t.ch.map(c=>{
     const d=done[t.lv+":"+c]||[],all=S.every(([n])=>d.includes(n));
