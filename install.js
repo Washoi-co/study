@@ -129,7 +129,11 @@
 
   /* ---------- 4) 引き継ぎコード（この端末のこのサイトの記録を、まるごと文字にする） ---------- */
   /* パスワード・生徒IDはコードに入れない（コードがLINE等で人に渡っても、なりすませないように。新しい端末で1回入れてもらう） */
-  function carry(k) { return k.indexOf("apinst-") !== 0 && k !== "ap_sid" && !/pass/i.test(k); }
+  function carry(k) {
+    var jp = /^(jp_|jpsh-|jps-|jpinst-|jp-ui)/.test(k);   /* 同じ study.apush.jp の J-PUSH（/jp/）と A-PUSH の記録は、互いに運ばない（2026-12-05） */
+    if ((window.SITE || {}).jp ? !jp : jp) return false;
+    return k.indexOf("apinst-") !== 0 && k !== "ap_sid" && !/pass/i.test(k);
+  }
   function pack() {
     var o = {};
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (carry(k)) o[k] = localStorage.getItem(k); } } catch (e) {}

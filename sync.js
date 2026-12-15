@@ -25,7 +25,9 @@
   var KIND = { rec: ["sp"], chunk: ["sp"], sp: ["sp"], speak: ["sp"], words: ["wd", "wn"], wordsTest: ["wd"], wd: ["wd"], mix: ["wd"], shadow: ["sh"], sh: ["sh"] };
 
   /* 何の画面か → 練習の名前（時間を分けて数える。団体のサイト engine.js と同じ wd/sp/sh/ad） */
-  var LASTK = { rec: "sp", chunk: "sp", words: "wd", wordsTest: "wd", shadow: "sh", adlib: "ad" };
+  var LASTK = { rec: "sp", chunk: "sp", words: "wd", wordsTest: "wd", shadow: "sh", adlib: "ad", exam: "sp" };
+  /* 時間と「どこまで」を送る場所：本コースと J-PUSH（jpsh。2026-12-05：会社の人事が「いつ・何を・何分」を見る。ログインの画面にそう書いた） */
+  function timed() { return !!O && (O.org === "honka" || O.org === "jpsh"); }
 
   var O = null, S = null, KEY = "", fb = null, db = null, uid = null, ready = false, timer = null, asked = false, MSGS = [], unsub = null;
 
@@ -52,7 +54,7 @@
     (window.FB_CONFIG ? Promise.resolve() : js(BASE + "config.js")).then(function () {
       if (cfg() && S.consent === true && S.sid) connect();
     }).catch(function () {});
-    if (o.org === "honka") setInterval(tick, 5000);   /* 時間は本コースだけ（無料版の同意の文は「練習した日・回数だけ」なので送らない） */
+    if (timed()) setInterval(tick, 5000);   /* 時間は本コースだけ（無料版の同意の文は「練習した日・回数だけ」なので送らない） */
   }
 
   /* ---------- 練習の時間（本コース・2026-11-05 kimi。団体のサイト engine.js と同じ形）----------
@@ -66,6 +68,7 @@
     var p = location.pathname, v = function (id) { var e = document.getElementById(id); return e && !e.hidden; };
     if (/^\/words\//.test(p)) return "wd";
     if (/^\/shadowing\//.test(p)) return "sh";
+    if (O.org === "jpsh" && /^\/exam\//.test(p)) return /daily=writing/.test(location.search) ? "ad" : "sp";   /* J-PUSH：テスト＝sp・作文の添削＝ad */
     if (/^\/(index\.html)?$/.test(p)) return v("v-adlib") || v("v-fix") ? "ad" : "sp";
     return "";   /* 今日＆計画・試験など：滞在にだけ入る */
   }
@@ -98,8 +101,8 @@
   function mark(k, n, what) {
     if (!O) return;
     var d = today();
-    if (what && LASTK[k] && O.org === "honka") { var x0 = S.days[d] = S.days[d] || { sp: 0, wd: 0, sh: 0, wn: 0 }; (x0.last = x0.last || {})[LASTK[k]] = String(what).slice(0, 40); save(); }   /* その練習で、今日最後にやった所 */
-    var ks = KIND[k]; if (!ks) return;
+    if (what && LASTK[k] && timed()) { var x0 = S.days[d] = S.days[d] || { sp: 0, wd: 0, sh: 0, wn: 0 }; (x0.last = x0.last || {})[LASTK[k]] = String(what).slice(0, 40); save(); }   /* その練習で、今日最後にやった所 */
+    var ks = KIND[k] || (k === "exam" && O.org === "jpsh" ? ["sp"] : null); if (!ks) return;   /* J-PUSH のテストは sp（管理画面の「テスト」） */
     n = Math.max(0, Math.min(500, Number(n) || 1));
     var x = S.days[d] = S.days[d] || { sp: 0, wd: 0, sh: 0, wn: 0 };
     ks.forEach(function (key) { x[key] = (x[key] || 0) + n; });
@@ -218,7 +221,7 @@
     return Promise.all(ds.map(function (d) {
       var x = S.days[d] || {};
       var doc = { sp: x.sp | 0, wd: x.wd | 0, sh: x.sh | 0, wn: x.wn | 0, at: TS() };
-      if (O.org === "honka") timeDoc(x, doc);
+      if (timed()) timeDoc(x, doc);
       if (S.ww && S.ww[d] && S.ww[d].length) doc.ww = S.ww[d];
       return me().collection("days").doc(d).set(doc)
         .then(function () { delete S.q[d]; }).catch(warn);
@@ -231,7 +234,7 @@
   window.addEventListener("online", function () { if (ready) push(); });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "hidden") { lastTick = lastAct = Date.now(); return; }
-    if (O && O.org === "honka") { tick(); sendTime(); }   /* ページを離れる：今日の時間も入れて送る（間に合わなければ次のページで送る） */
+    if (timed()) { tick(); sendTime(); }   /* ページを離れる：今日の時間も入れて送る（間に合わなければ次のページで送る） */
     if (ready) push();
   });
 
@@ -429,7 +432,11 @@
      「ログインしてから」（permission-denied）が返ったら、名簿の uids が消えていた＝つなぎ直して1回だけやり直す（2026-10-30） */
   function call(name, data) {
     var mustLink = function () { return O && O.org === "honka" && O.tok && S.sid && S.name; };
-    var go = function () { return fb.functions(REGION).httpsCallable(name, name === "assess" ? { timeout: 300000 } : undefined)(data); };   /* assess は7分の話で長い。SDK の既定70秒で切らない（サーバーは300秒） */
+    /* 団体（2026-12-15）：study に団体の生徒も来るので、kanri に「どの名簿の生徒か」を送る（kanri が名簿の uids で確かめる。送らなければ今まで通りサイトの住所で決める）。画面が org を渡した時はそちら */
+    var go = function () {
+      var org = (S && S.org) || (O && O.org);   /* つないだ後の名簿の場所（S.org）を使うので、呼ぶ時に決める */
+      return fb.functions(REGION).httpsCallable(name, name === "assess" ? { timeout: 300000 } : undefined)(org ? Object.assign({ org: org }, data) : data);
+    };   /* assess は7分の話で長い。SDK の既定70秒で切らない（サーバーは300秒） */
     return (window.FB_CONFIG ? Promise.resolve() : js(BASE + "config.js")).then(function () {
       if (!cfg()) throw new Error("no firebase config");
       return signIn();
