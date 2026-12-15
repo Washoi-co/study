@@ -17,6 +17,11 @@ window.apMark = function (k, n) {
 window.apWords = function (id) {
   var S = window.SITE || {}, base = "/words/" + ((S.words || {}).dir || "") + id;
   if (!/^[a-z0-9_]+$/.test(id || "")) return Promise.resolve(null);
+  /* JPSH（日本語・2026-12-05）：jp/data/words_<id>.json（[{w,r,pos,en}]）をそのまま読む。表＝w、裏＝en（意味）と r（読み。4つ目） */
+  if (S.jp) return fetch("/data/words_" + id + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (a) { var c = (S.words.courses || []).filter(function (x) { return x.id === id; })[0] || {};
+      return a.length ? { id: id, title: (c.g ? c.g + " " : "") + (c.t || id), words: a.map(function (x) { return [x.w, [[x.zh || x.en, ""]], null, x.r]; }) } : null; })
+    .catch(function () { return null; });
   if (S.login) {
     var pk = null; try { pk = JSON.parse(localStorage.getItem("ap_pk") || "null"); } catch (e) {}
     if (!pk) return Promise.resolve(null);
@@ -57,7 +62,9 @@ window.apWords = function (id) {
       /* 体験・団体の期限（2026-11-19 kimi「2週間切れるとほとんど全てにアクセス制限」）：過ぎていたらトップへ＝トップが kanri に聞き直し、終わりの画面を出す */
       var un = JSON.parse(localStorage.getItem("ap_until") || "null"), d0 = new Date(), p0 = function (x) { return (x < 10 ? "0" : "") + x; };
       if (un && JSON.parse(localStorage.getItem("ap_tcode") || "null") && un < d0.getFullYear() + "-" + p0(d0.getMonth() + 1) + "-" + p0(d0.getDate()) && location.pathname !== "/") { location.replace("/"); return; }
-      if (sid && nm && inok && !g0.why && !/^\/(start\/|words\/check)/.test(location.pathname)) location.replace("/start/");
+      /* 日本語アプリ（2026-12-06 kimi）：入会して、まだ単語のレベルテストをしていない人は、どのページからもテストへ（英語版の /start/ と同じ半強制） */
+      if (S0.jp && S0.vocabTest && sid && nm && inok && !JSON.parse(localStorage.getItem("ap_vocab") || "null") && !/^\/words\/check/.test(location.pathname)) { location.replace("/words/check.html?full=1"); return; }
+      if (sid && nm && inok && !g0.why && !S0.jp && !/^\/(start\/|words\/check)/.test(location.pathname)) location.replace("/start/");
     } catch (e) {}
   }
   /* スマホを替えて生徒IDで入り直した時：前の記録を、このページの記録（ap_activity）に戻す。数は大きい方。

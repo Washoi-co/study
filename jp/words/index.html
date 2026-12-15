@@ -376,7 +376,7 @@ body[data-v="learn"] .screen{min-height:100dvh}
       <label class="fld">昼（テスト・復習）<input type="time" id="s-noon"></label>
       <label class="fld">夜（もう一度）<input type="time" id="s-pm"></label>
       </div>
-      
+      <button class="wrow press" id="s-sync" hidden>別の端末でも続ける<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>   <!-- J-PUSH は隠す（消すと点検が「部品が無い」になる。2026-12-15） -->
       <button class="wrow press" id="btn-howto">やり方<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <button class="wrow press" id="s-reset">記録を消す<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
@@ -785,7 +785,7 @@ function syTab(m){ syMode=m; $("sy-tab-new").setAttribute("aria-pressed",m==="ne
 function syMsg(t){ $("sy-msg").hidden=!t; $("sy-msg").textContent=t||""; }
 function openSync(){ syTab("new"); $("sy-leave-row").hidden=!(S.sync&&S.sync.id); view("sync"); }
 $("sync-open").addEventListener("click",openSync);
-if($("s-sync"))$("s-sync").addEventListener("click",openSync);   // J-PUSH は出さない（団体で入っている・記録をほかの事業のシートに送らない。点検 2026-12-05 ❌3）
+$("s-sync").addEventListener("click",openSync);   // J-PUSH は出さない（団体で入っている・記録をほかの事業のシートに送らない。点検 2026-12-05 ❌3）
 $("sy-tab-new").addEventListener("click",function(){ syTab("new"); });
 $("sy-tab-old").addEventListener("click",function(){ syTab("old"); });
 $("sy-cancel").addEventListener("click",renderHome);
