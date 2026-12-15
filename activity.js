@@ -45,7 +45,8 @@ window.apWords = function (id) {
   if (S0.free) {
     try { if (/[?&]from=study\b/.test(location.search)) localStorage.setItem("ap_free", "1"); if (!localStorage.getItem("ap_free")) { location.replace("https://study.apush.jp/"); return; } } catch (e) {}
   }
-  var o = { org: S0.org || (honka ? "honka" : "free"), site: S0.domain || location.hostname, to: "A-PUSHの講師" };   /* org：団体の本コース版は団体の名簿（doboku）。2026-11-18 */
+  var o0 = null; try { o0 = honka && JSON.parse(localStorage.getItem("ap_org") || "null"); } catch (e) {}   /* 団体（study の ?org=。org.js が覚える。2026-12-15）：トップ以外のページも団体の名簿へ */
+  var o = { org: S0.org || o0 || (honka ? "honka" : "free"), site: S0.domain || location.hostname, to: "A-PUSHの講師" };   /* org：団体の本コース版は団体の名簿（doboku）。2026-11-18 */
   if (honka) {
     try {
       var sid = JSON.parse(localStorage.getItem("ap_sid") || "null"), nm = JSON.parse(localStorage.getItem("ap_name") || "null");
