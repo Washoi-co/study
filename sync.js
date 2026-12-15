@@ -432,7 +432,11 @@
      「ログインしてから」（permission-denied）が返ったら、名簿の uids が消えていた＝つなぎ直して1回だけやり直す（2026-10-30） */
   function call(name, data) {
     var mustLink = function () { return O && O.org === "honka" && O.tok && S.sid && S.name; };
-    var go = function () { return fb.functions(REGION).httpsCallable(name, name === "assess" ? { timeout: 300000 } : undefined)(data); };   /* assess は7分の話で長い。SDK の既定70秒で切らない（サーバーは300秒） */
+    /* 団体（2026-12-15）：study に団体の生徒も来るので、kanri に「どの名簿の生徒か」を送る（kanri が名簿の uids で確かめる。送らなければ今まで通りサイトの住所で決める）。画面が org を渡した時はそちら */
+    var go = function () {
+      var org = (S && S.org) || (O && O.org);   /* つないだ後の名簿の場所（S.org）を使うので、呼ぶ時に決める */
+      return fb.functions(REGION).httpsCallable(name, name === "assess" ? { timeout: 300000 } : undefined)(org ? Object.assign({ org: org }, data) : data);
+    };   /* assess は7分の話で長い。SDK の既定70秒で切らない（サーバーは300秒） */
     return (window.FB_CONFIG ? Promise.resolve() : js(BASE + "config.js")).then(function () {
       if (!cfg()) throw new Error("no firebase config");
       return signIn();
