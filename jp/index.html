@@ -54,7 +54,8 @@ html,body{background:var(--card)}
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("jp_"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
              set(k,v){try{localStorage.setItem("jp_"+k,JSON.stringify(v));}catch(e){}}};
-const go=()=>location.replace((SITE.vocabTest&&!store.get("vocab",null)?"/jp/words/check.html?full=1":"/jp/plan/")+location.search);   /* 入会して最初に単語のレベルテスト：groups/jpsh.json の vocabTest が true の時だけ（2026-12-07 kimi「今はデモ版なので出さない」） */
+const key=()=>{try{return sessionStorage.getItem("jp_shadowkey")}catch(e){return ""}};   /* シャドーイングの専用リンクで来た人は、名前を入れたらシャドーイングへ */
+const go=()=>location.replace(key()?"/jp/shadowing/":(SITE.vocabTest&&!store.get("vocab",null)?"/jp/words/check.html?full=1":"/jp/plan/")+location.search);   /* 入会して最初に単語のレベルテスト：groups/jpsh.json の vocabTest が true の時だけ（2026-12-07 kimi「今はデモ版なので出さない」） */
 const j0=store.get("join",null);
 if(j0&&j0.sid&&store.get("tcode",null))go();   /* 入っている：計画へ（名簿とのひも付けは sync.js が開くたびに確かめる） */
 else $("lock").hidden=false;

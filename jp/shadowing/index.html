@@ -15,6 +15,8 @@
 <link rel="icon" href="/jp/favicon.png">
 <link rel="apple-touch-icon" href="/jp/apple-touch-icon.png">
 <title>シャドーイング｜A-PUSH</title>
+<script>/* 専用リンク（#k=コード・2026-12-27 kimi「コードなしで開けるように」）：# の後ろはサーバーにも外のサイトにも渡らない。ほかを読む前に受け取って、アドレス欄から消す。このタブを閉じるまでだけ覚える */
+window.jpKey=function(){try{var m=/^#k=([\w-]{4,40})$/.exec(location.hash);if(!m)return false;history.replaceState(null,"",location.pathname+location.search);sessionStorage.setItem("jp_shadowkey",m[1]);return true;}catch(e){return false;}};jpKey();</script>
 <script src="/jp/activity.js"></script>
 <script>/* 生徒用：ログインしていなければトップへ。日本語アプリの見本（?mihon=1・2026-12-11 kimi）だけは通す＝読み上げの回だけ出す */try{if(!((window.SITE||{}).jp&&/[?&]mihon=1/.test(location.search))&&!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))location.replace("/jp/");}catch(e){location.replace("/jp/");}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,6 +287,14 @@ function addReal(p) {
   if (!p.length) return;
   const at = x => LVS.indexOf(x.level); DB.lessons = DB.lessons.filter(x => !real(x)).concat(p).sort((x, y) => at(x) - at(y));
 }
+/* 専用リンクで来た人：コードを打たずに開く。通ったか、だめだと分かったら忘れる（つながらない時だけ残して、次に開いた時にもう一度） */
+async function useKey() {
+  let k = ""; try { k = sessionStorage.getItem("jp_shadowkey") || ""; } catch (e) {}
+  if (!k) return false;
+  const drop = () => { try { sessionStorage.removeItem("jp_shadowkey"); } catch (e) {} };
+  try { const p = (await apCall("jpShadow", {kind: "unlock", code: k})).data.lessons || []; drop(); $("#jcode").hidden = true; addReal(p); lv = (p[0] || {}).level || lv; return true; }
+  catch (err) { const no = /not-found/.test(err && err.code); if (no) drop(); $("#jcode").hidden = false; $("#jcodeMsg").textContent = no ? "この専用リンクは、もう使えません。新しいリンクをもらってください。此专用链接已失效，请索取新的链接。" : "専用リンクを確かめられませんでした。少し待って、開き直してください。暂时无法确认专用链接，请稍后重新打开。"; return false; }
+}
 $("#jcode").onsubmit = async e => {
   e.preventDefault(); const b = $("#jcode button"), m = $("#jcodeMsg"); b.disabled = true; m.textContent = "確かめています… 正在确认…";
   try { const p = (await apCall("jpShadow", {kind: "unlock", code: $("#jcodeIn").value.trim()})).data.lessons || []; m.textContent = ""; $("#jcode").hidden = true; addReal(p); lv = (p[0] || {}).level || lv; home(); }
@@ -316,11 +326,13 @@ fetch("/jp/data/shadowing.json").then(r => r.json()).then(a => {
   DB = {lessons: a.filter(x => !real(x))};
   route = () => { const x = DB.lessons.find(l => l.id === location.hash.slice(1)); x ? open(x) : home(); };
   const today = /[?&]today=1/.test(location.search), go1 = () => { if (today) { const x = nextLesson(); history.replaceState(null, "", location.pathname + (x ? "#" + x.id : "")); } route(); };
-  window.onhashchange = () => route();
+  window.onhashchange = () => { if (jpKey() && !MIHON) { useKey().then(() => home()); return; } route(); };   // 開いたままの画面で、専用リンクを押した時
   if (!store.get().intro) $("#intro").hidden = false;
   go1(); if (MIHON) return;
-  apCall("jpShadow", {kind: "list"}).then(r => {   // コードを入れた人だけ、本物の音声の回が増える
-    const d = r.data || {}; $("#jcode").hidden = !!d.ok; addReal(d.lessons || []);
+  apCall("jpShadow", {kind: "list"}).then(async r => {   // コードを入れた人だけ、本物の音声の回が増える
+    const d = r.data || {};
+    if (d.ok) { try { sessionStorage.removeItem("jp_shadowkey"); } catch (e) {} }
+    if (d.ok || !(await useKey()) && !DB.lessons.some(real)) { $("#jcode").hidden = !!d.ok; addReal(d.lessons || []); }
     if (!L || $("#lesson").hidden) route();   // 練習の途中なら、画面は変えない
   }).catch(() => {});   // 入口につながらない時は、自作の回だけ
 });
