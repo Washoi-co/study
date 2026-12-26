@@ -355,8 +355,8 @@ function home() {
   $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>${k[0] === "N" ? "JLPT" : "本物 真实"}</small></button>`).join("");
   $("#lvnote").textContent = MIHON ? "見本です。実際の教材では、ご本人の音声に日本語の字幕と中国語の訳を付け、お名前と番組へのリンクを出します。見られるのはログインした受講生だけです。" : DB.lessons.some(x => x.level === lv && real(x)) ? "「本物」「動画」は、作った人の許可をもらって使っています。外に出さないでください。标有「本物」「動画」的内容已获得作者许可，请勿外传。" : "";
   $("#lvs").hidden = !lvs.length;
-  const say = !lvs.length ? {wait: "読み込んでいます… 正在加载…", lock: "スクールから届いた専用リンクを開くか、下にコードを入れてください。<br>请打开学校发来的专用链接，或在下方输入验证码。", fail: "つながりませんでした。少し待って、開き直してください。<br>连接失败，请稍后重新打开。"}[net] || ""
-    : lv === LOW ? "N5・N4の回は、まだありません。先に、N3の短い昔話を、ゆっくり聞いてみましょう。<br>目前还没有N5、N4的内容。可以先慢慢听N3的短篇故事。" : "";
+  const say = !lvs.length ? {wait: "読み込んでいます… 正在加载…", lock: "スクールから届いた専用リンクを開くか、下にコードを入れてください。请打开学校发来的专用链接，或在下方输入验证码。", fail: "つながりませんでした。少し待って、開き直してください。连接失败，请稍后重新打开。"}[net] || ""
+    : lv === LOW ? "N5・N4の回は、まだありません。先に、N3の短い昔話を、ゆっくり聞いてみましょう。目前还没有N5、N4的内容。可以先慢慢听N3的短篇故事。" : "";
   $("#credits").textContent = [...new Set(DB.lessons.filter(x => x.level === lv && x.credit).map(x => x.credit))].join(" / ");
   $("#sh-list").innerHTML = say ? `<p class="say" role="status">${say}</p>${lv === LOW && lvs.length ? `<button class="fwd press" data-lv="N3"><span>N3を見る 查看N3</span>${icon("chev")}</button>` : ""}` : DB.lessons.filter(x => x.level === lv).map((x, i) => {
     const p = prog(x.id), st = p.done ? icon("check") : (p.step || p.heard ? `${(p.step || 0) + 1} / 2` : "") + icon("chev"), cls = p.done ? " done" : x === nx ? " next" : "";
