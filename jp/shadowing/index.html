@@ -243,7 +243,8 @@ function nextLesson() {
 const MIHON = /[?&]mihon=1/.test(location.search);
 if (MIHON) document.documentElement.classList.add("mihon");
 fetch("/jp/data/shadowing.json").then(r => r.json()).then(a => {
-  DB = {lessons: MIHON ? a.filter(x => !x.audio) : a};
+  /* 2026-12-12 kimi「N4-N1 のシャドーイングを無くして」：アプリは本物の音声の回（Podcast）だけ。自作の台本24本は shadowing.json に残し、見本（?mihon=1）だけで使う */
+  DB = {lessons: a.filter(x => MIHON ? !x.audio : !!x.audio)};
   if (/[?&]today=1/.test(location.search)) { const x = nextLesson(); history.replaceState(null, "", location.pathname + (x ? "#" + x.id : "")); }
   route(); window.onhashchange = route;
   function route() { const x = DB.lessons.find(l => l.id === location.hash.slice(1)); x ? open(x) : home(); }
