@@ -40,7 +40,7 @@
     blur: ["写真がぼけているようです。撮り直すと、正しく読めます。", "The photo looks blurred. Please retake it.", "照片好像模糊了，请重拍。", "사진이 흐린 것 같습니다. 다시 찍어 주세요."],
     small: ["写真が小さいです。紙に近づいて撮ってください。", "The photo is small. Move closer to the paper.", "照片太小，请靠近纸再拍。", "사진이 작습니다. 종이에 가까이 대고 찍어 주세요."],
     wait: ["読んでいます。そのままお待ちください。", "Reading your paper. Please wait.", "正在看，请稍等。", "읽고 있습니다. 잠시 기다려 주세요."], stop: ["やめる", "Stop", "停止", "그만두기"],
-    keep: ["写真は、添削のために AI に送ります。A-PUSH には残りません。", "Your photo is sent to AI for correction. A-PUSH does not keep it.", "照片会发送给AI用于批改，A-PUSH不保存。", "사진은 첨삭을 위해 AI에 보냅니다. A-PUSH에는 남지 않습니다."],
+    keep: ["写真は、添削のために AI に送ります。A-PUSH には残りません。直した所の言葉は、先生とコーチも見ます。", "Your photo is sent to AI for correction. A-PUSH does not keep it. Your teacher and coach also see the corrected words.", "照片会发送给AI用于批改，A-PUSH不保存。老师和教练也会看到修改的地方。", "사진은 첨삭을 위해 AI에 보냅니다. A-PUSH에는 남지 않습니다. 고친 부분은 선생님과 코치도 봅니다."],
     points: ["直す所", "What to fix", "要改的地方", "고칠 곳"], none: ["直す所は、ありません。", "Nothing to fix.", "没有要改的地方。", "고칠 곳이 없습니다."], yours: ["あなたの文", "What you wrote", "你写的文章", "내가 쓴 글"], fixed: ["直した文", "Corrected", "改好的文章", "고친 글"],
     unsure: ["よく読めなかった所", "Hard to read", "看不太清的地方", "잘 읽지 못한 곳"], shapes: ["字の形", "Character shapes", "字形", "글자 모양"], modelt: ["お手本を見る", "See a model answer", "看范文", "모범 답안 보기"],
     aimiss: ["AI の読みまちがい", "AI misread this", "AI看错了", "AI가 잘못 읽음"], pt: ["点", "points", "分", "점"], guide: ["点は目安です。", "The score is only a guide.", "分数仅供参考。", "점수는 참고용입니다."],

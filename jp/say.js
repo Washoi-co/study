@@ -19,9 +19,9 @@
     try { speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch (e) {}   // iPhone の端末の読み上げも、最初はタップの中で1回鳴らす
   }
   ["click", "keydown"].forEach(function (k) { document.addEventListener(k, unlock, true); });
-  /* 先に作った声（日本語アプリ。ElevenLabs・tools/jp_voice.py）：一覧に無い文は、今までどおり下の声。key は jp_voice.py と同じ（cyrb53） */
-  var VO = null;
-  if ((window.SITE || {}).jp) fetch("/jp/data/voice/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (a) VO = new Set(a); }).catch(function () {});
+  /* 先に作った声（日本語アプリ。ElevenLabs・tools/jp_voice.py）：音は study（1GB の上限に近い）でなく別の置き場 VB。一覧に無い文・置き場がまだ無い時は、今までどおり下の声。key は jp_voice.py と同じ（cyrb53） */
+  var VO = null, VB = "https://apush-jp-voice.web.app/voice/";
+  if ((window.SITE || {}).jp) fetch(VB + "index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (a) VO = new Set(a); }).catch(function () {});
   function key(t, b) {
     t = (b ? "b|" : "a|") + t; var x = 0xdeadbeef ^ 7, y = 0x41c6ce57 ^ 7, m = Math.imul;
     for (var i = 0, c; i < t.length; i++) { c = t.charCodeAt(i); x = m(x ^ c, 2654435761); y = m(y ^ c, 1597334677); }
@@ -37,7 +37,7 @@
     var back = function (e) { if (fell || n !== seq || (e && e.name === "AbortError")) return; fell = true; device(t); };   // AbortError＝次の文に替わった
     el.onerror = back;
     var k = VO && JA.test(t) ? key(t, b) : "";   // 先に作った声があれば、それ（日本語アプリだけ）
-    el.src = k && VO.has(k) ? "/jp/data/voice/" + k + ".mp3" : FN + "?v=3&t=" + encodeURIComponent(t) + (b && JA.test(t) ? "&b=1" : "");
+    el.src = k && VO.has(k) ? VB + k + ".mp3" : FN + "?v=3&t=" + encodeURIComponent(t) + (b && JA.test(t) ? "&b=1" : "");
     el.defaultPlaybackRate = el.playbackRate = window.apRate || 1;
     var p = el.play(); if (p && p.catch) p.catch(back);
   };
