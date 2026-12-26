@@ -52,7 +52,7 @@
   var D = {
     rev: ["前の授業の振り返り", "Review of an earlier lesson", "复习前面的课", "지난 수업 복습"], re: ["もう一度（反射テスト）", "Again, from the reflex test", "再练一次（反射测试）", "한 번 더 (반사 테스트)"], ls: ["今日の章", "Today's chapter", "今天的章", "오늘의 장"], rf: ["前の章から、ランダム", "Random, from earlier chapters", "从前面的章随机出题", "앞 장에서 무작위"],
     rfh: ["反射テスト", "Reflex test", "反射测试", "반사 테스트"], rfs: ["聞いたら、すぐ声で答える", "Hear it, answer aloud at once", "听到后，马上开口回答", "듣자마자 소리 내어 대답하기"],
-    1: ["教科書を見ながら 会話を3回", "Textbook open: each line 3 times", "看着教科书，每句3遍", "교과서를 보며 대화 3번씩"], 2: ["アドリブ＋AI添削", "Answer freely, AI corrects", "自由回答＋AI批改", "자유 대답＋AI 첨삭"],
+    1: ["教科書を見ながら 会話を3回", "Textbook open: each line 3 times", "看着教科书，每句3遍", "교과서를 보며 대화 3번씩"], "1d": ["1か所だけ変えて、言う", "Change one thing and say it", "只换一处，大声说", "한 군데만 바꿔 말하기"], 2: ["アドリブ＋AI添削", "Answer freely, AI corrects", "自由回答＋AI批改", "자유 대답＋AI 첨삭"],
     words: ["言葉と文法", "Words and grammar", "单词和语法", "단어와 문법"], kanji: ["漢字を紙に書く", "Write kanji on paper", "在纸上写汉字", "한자를 종이에 쓰기"], read: ["読む", "Read", "阅读", "읽기"], listen: ["聞く", "Listen", "听", "듣기"], write: ["作文を紙に書く＋AI添削", "Write on paper, AI corrects", "在纸上写作文＋AI批改", "종이에 작문＋AI 첨삭"], speak: ["同じことを話す＋AI添削", "Say it aloud, AI corrects", "把同样的内容说出来＋AI批改", "같은 내용 말하기＋AI 첨삭"], fix: ["作文で直した文を言う", "Say your corrected sentences", "说作文里改好的句子", "작문에서 고친 문장 말하기"],
     ok: ["できた", "Done", "完成", "완료"], pick: ["章を選ぶ", "Choose a chapter", "选择章", "장 고르기"], nx: ["次の章へ進む", "Go to the next chapter", "进入下一章", "다음 장으로"]
   }, LI = { en: 1, zh: 2, ko: 3 };
@@ -67,10 +67,10 @@
     el.innerHTML = G.map(function (g) {
       var all = g.r.every(function (x) { return x.done; }), m = g.id && meta(g.id);
       return '<div class="tday"><small>' + D[g.kind][0] + tr(g.kind) + "</small><h3>" + esc(m ? name(m) : D.rfh[0]) + (all ? "<span>✓ " + D.ok[0] + "</span>" : "") + "</h3>" + (m ? '<p class="tt">' + esc(m.t) + "</p>" : "") +
-        g.r.map(function (x) { var k = x.kind === "rf" ? "rfs" : x.n; return '<a class="tst' + (x.done ? " done" : "") + '" href="/jp/jishu/?' + x.href.replace(/&/g, "&amp;") + '"><span class="stn">' + (x.kind === "rf" ? "STEP 3" : x.n > 0 ? "STEP " + x.n : "自習") + "</span><span>" + D[k][0] + tr(k) + "</span><i>" + (x.done ? "✓" : "›") + "</i></a>"; }).join("") +
+        g.r.map(function (x) { var k = x.kind === "rf" ? "rfs" : +x.n === 1 && m && m.d ? "1d" : x.n; return '<a class="tst' + (x.done ? " done" : "") + '" href="/jp/jishu/?' + x.href.replace(/&/g, "&amp;") + '"><span class="stn">' + (x.kind === "rf" ? "STEP 3" : x.n > 0 ? "STEP " + x.n : "自習") + "</span><span>" + D[k][0] + tr(k) + "</span><i>" + (x.done ? "✓" : "›") + "</i></a>"; }).join("") +
         (g.kind === "ls" ? '<div class="tl2">' + (all && meta(id3(c.n + 1)) ? '<button type="button" class="tmore" id="t-nx">' + D.nx[0] + " ›" + tr("nx") + "</button>" : "") + '<a class="tmore" href="/jp/jishu/?pick=1">' + D.pick[0] + " ›" + tr("pick") + "</a></div>" : "") + "</div>";
     }).join("");
     var b = document.getElementById("t-nx"); if (b) b.onclick = function () { setCur(id3(c.n + 1)); paint(el); };
   }
-  var api = window.apJp = { ready: ready, set: SET, list: list, next: next, mark: mark, cur: cur, setCur: setCur, meta: meta, all: function () { return CH; }, keys: keys, isDone: isDone, did: did, name: name, paint: paint, label: function (x) { return D[x.kind === "rf" ? "rfh" : x.n]; } };
+  var api = window.apJp = { ready: ready, set: SET, list: list, next: next, mark: mark, cur: cur, setCur: setCur, meta: meta, all: function () { return CH; }, keys: keys, isDone: isDone, did: did, name: name, paint: paint, label: function (x) { return D[x.kind === "rf" ? "rfh" : +x.n === 1 && x.id && meta(x.id).d ? "1d" : x.n]; } };
 })();

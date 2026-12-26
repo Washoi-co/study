@@ -126,3 +126,7 @@ del{text-decoration-color:var(--ng);text-decoration-thickness:2px}.said ins{text
 .rfr p{margin:0}.rq{font-weight:700;line-height:1.7}.ra{font-weight:700;margin-top:4px!important}.rfr .m1lk{padding:0;text-align:left}
 @media (min-width:1024px){#app{width:100%}.jishu .screen{max-width:none}.jishu .screen>*{max-width:560px}.jishu.wide .screen>*{max-width:980px}.jishu .nav{max-width:none!important}.jishu.wide .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.wide .read{font-size:18px}.wide .foot{max-width:560px}}
 @media (prefers-reduced-motion:reduce){.jishu *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* STEP 1 の新しい型：変わる所だけ赤。言う前は、赤い所をかくす */
+.drq{margin:6px 0 0;font-family:var(--fd);font-size:clamp(17px,4.8vw,20px);font-weight:900;line-height:1.5}
+.dr u{text-decoration:none;color:var(--accent2)}
+.dr.hid{cursor:default}.dr.hid u{color:transparent;border-bottom:3px solid var(--accent2);user-select:none}.dr.hid u rt{color:transparent}

@@ -19,6 +19,15 @@
     try { speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch (e) {}   // iPhone の端末の読み上げも、最初はタップの中で1回鳴らす
   }
   ["click", "keydown"].forEach(function (k) { document.addEventListener(k, unlock, true); });
+  /* 先に作った声（日本語アプリ。ElevenLabs・tools/jp_voice.py）：一覧に無い文は、今までどおり下の声。key は jp_voice.py と同じ（cyrb53） */
+  var VO = null;
+  if ((window.SITE || {}).jp) fetch("/jp/data/voice/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (a) VO = new Set(a); }).catch(function () {});
+  function key(t, b) {
+    t = (b ? "b|" : "a|") + t; var x = 0xdeadbeef ^ 7, y = 0x41c6ce57 ^ 7, m = Math.imul;
+    for (var i = 0, c; i < t.length; i++) { c = t.charCodeAt(i); x = m(x ^ c, 2654435761); y = m(y ^ c, 1597334677); }
+    x = m(x ^ x >>> 16, 2246822507) ^ m(y ^ y >>> 13, 3266489909); y = m(y ^ y >>> 16, 2246822507) ^ m(x ^ x >>> 13, 3266489909);
+    return (4294967296 * (2097151 & y) + (x >>> 0)).toString(16).padStart(11, "0");
+  }
   window.apSayStop = function () { seq++; done = null; try { speechSynthesis.cancel(); } catch (e) {} el.pause(); };
   window.apSay = function (t, onEnd, b) {   // b＝2人目の声（日本語の会話の B）。window.apRate＝速さ（日本語のシャドーイング）
     t = String(t || "").replace(/\s+/g, " ").trim().slice(0, 300);
@@ -27,7 +36,8 @@
     var n = seq, fell = false;
     var back = function (e) { if (fell || n !== seq || (e && e.name === "AbortError")) return; fell = true; device(t); };   // AbortError＝次の文に替わった
     el.onerror = back;
-    el.src = FN + "?v=3&t=" + encodeURIComponent(t) + (b && JA.test(t) ? "&b=1" : "");
+    var k = VO && JA.test(t) ? key(t, b) : "";   // 先に作った声があれば、それ（日本語アプリだけ）
+    el.src = k && VO.has(k) ? "/jp/data/voice/" + k + ".mp3" : FN + "?v=3&t=" + encodeURIComponent(t) + (b && JA.test(t) ? "&b=1" : "");
     el.defaultPlaybackRate = el.playbackRate = window.apRate || 1;
     var p = el.play(); if (p && p.catch) p.catch(back);
   };
