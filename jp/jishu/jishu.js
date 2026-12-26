@@ -364,7 +364,7 @@
     F.add(W.map(function (w) { return { id: "w:" + w.w, k: "word", w: w.w, src: LES.id, soft: 1 }; }));
     (function card() {
       if (i >= W.length) return gram();
-      var w = W[i], m = h("p", { c: "m", lang: G.get(), hidden: true }, mt(w.m)), r = h("p", { c: "r", hidden: true }, w.r), b = go("see", function () { if (m.hidden) { m.hidden = r.hidden = false; speak(w.r); b.replaceWith(go("cont", function () { i++; card(); })); } else { i++; card(); } });
+      var w = W[i], m = h("p", { c: "m", lang: G.get(), hidden: true }, mt(w.m)), r = h("p", { c: "r", hidden: true }, w.r), b = go("see", function () { if (m.hidden) { m.hidden = r.hidden = false; speak(window.apHas && apHas(w.w) ? w.w : w.r); b.replaceWith(go("cont", function () { i++; card(); })); } else { i++; card(); } });
       show(prog(i, W.length * 2), h("div", { c: "wcard" }, h("div", { c: "big" }, w.w), r, m), h("div", { c: "foot" }, b));
     })();
     function gram() {
