@@ -17,7 +17,7 @@
             cont: ["次へ", "Next", "下一步", "다음"], home: ["もどる", "Back", "返回", "돌아가기"],
                         /* 段 */
         dr_verb: ["動詞を変える", "Change the verb", "换动词", "동사를 바꾸기"], dr_noun: ["名詞を変える", "Change the noun", "换名词", "명사를 바꾸기"], dr_adj: ["形容詞を変える", "Change the adjective", "换形容词", "형용사를 바꾸기"], dr_ending: ["文の終わりを変える", "Change the ending", "换句尾", "문장 끝을 바꾸기"], dr_question: ["質問の言葉を変える", "Change the question word", "换疑问词", "의문사를 바꾸기"], dr_person: ["人を変える", "Change the person", "换人", "사람을 바꾸기"],
-    dr_do: ["赤い所に、上の言葉を入れて、声に出します。", "Put the word above into the red part. Say it aloud.", "把上面的词放进红色部分，大声说出来。", "위의 말을 빨간 부분에 넣어 소리 내어 말하세요."], dr_say: ["会話を、声に出します。", "Say the conversation aloud.", "把对话大声说出来。", "대화를 소리 내어 말하세요."], dr_see: ["言ったら、答えを見る", "Say it, then check", "说完再看答案", "말한 뒤 답 보기"],
+    dr_part: ["1か所を変える", "Change one part", "换一处", "한 군데 바꾸기"], dr_do: ["赤い所に、上の言葉を入れて、声に出します。", "Put the word above into the red part. Say it aloud.", "把上面的词放进红色部分，大声说出来。", "위의 말을 빨간 부분에 넣어 소리 내어 말하세요."], dr_say: ["会話を、声に出します。", "Say the conversation aloud.", "把对话大声说出来。", "대화를 소리 내어 말하세요."], dr_see: ["言ったら、答えを見る", "Say it, then check", "说完再看答案", "말한 뒤 답 보기"],
         step1: ["教科書を開いて、3回ずつ復唱", "Open your textbook. Say each line three times.", "打开教科书，每句跟读三遍。", "교과서를 펴고 세 번씩 따라 말하세요."], sec30: ["短いです。30秒以上で、もう一度", "Too short. Speak for 30 seconds or more.", "太短了。请说30秒以上。", "짧아요. 30초 이상 말하세요."], seetalk: ["教科書をなくした場合はこちら", "No textbook with you? See the lines here", "没带教科书的话，点这里看对话", "교과서가 없으면 여기를 누르세요"],     step2: ["この文法で、自分のことを答えてください。", "Answer about yourself, using this grammar.", "用这个语法，回答自己的情况。", "이 문법으로 자신의 이야기를 대답하세요."], ex: ["例を見る", "See an example", "看例句", "예문 보기"],
     skip: ["言えない", "I can't say it", "说不出来", "말할 수 없다"], heard: ["聞いています", "Listening", "正在听", "듣고 있습니다"], gwait: ["文を直しています。", "Correcting your sentences.", "正在批改你的句子。", "문장을 고치고 있습니다."],
     say3: ["この文を、3回、声に出してください。1回言ったら、丸を1つ押します。", "Say this sentence three times. Press a circle each time.", "把这句话大声说三遍。每说一遍，按一个圆。", "이 문장을 세 번 소리 내어 말하세요. 한 번 말할 때마다 동그라미를 누르세요."], yousaid: ["あなたの文", "You said", "你说的", "내가 한 말"], nosaid: ["言えなかった文法です。例を言いましょう。", "You could not say this one. Say the example.", "这个没说出来。来说例句吧。", "말하지 못한 문법입니다. 예문을 말해 봅시다."], g_same: ["例と同じ文です。次は、自分の文で。", "This is the example. Next time, use your own sentence.", "和例句一样。下次用自己的句子。", "예문과 같습니다. 다음에는 자기 문장으로."], g_self: ["直せませんでした。例を言いましょう。", "Could not correct it. Say the example instead.", "没能批改。来说例句吧。", "고치지 못했습니다. 예문을 말해 봅시다."], g_ok: ["そのままで正しいです。", "Your sentence is right.", "你的句子是对的。", "문장이 맞습니다."],
@@ -199,7 +199,7 @@
   /* ---------- STEP 1：教科書を開いて、会話を3回ずつ（30秒以上。声は録らない・送らない） ---------- */
   STEP[1] = function () {
     if (LES.drill) return drill();
-    var t0 = 0, tm = null, msg = h("p", { c: "m1s", role: "status" }), foot = h("div", { c: "foot" }), items = h("div", { hidden: true }, LES.talk.map(function (l) { return h("div", { c: "it" }, h("div", { c: "tq" }, h("span", { c: "who-t" }, "T"), h("p", { on: function () { speak(l.t); } }, rt(l.t))), h("p", { c: "tj", lang: G.get() }, mt(l.tm)), h("div", { c: "tq s" }, h("span", { c: "who-t" }, "S"), h("p", { on: function () { speak(l.s); } }, rt(l.s))), h("p", { c: "tj", lang: G.get() }, mt(l.sm))); }));
+    var t0 = 0, tm = null, msg = h("p", { c: "m1s", role: "status" }), foot = h("div", { c: "foot" }), items = h("div", { hidden: true }, LES.talk.map(function (l) { return h("div", { c: "it" }, h("div", { c: "tq" }, h("span", { c: "who-t" }, "T"), h("p", { on: function () { speak(l.t, null, true); } }, rt(l.t))), h("p", { c: "tj", lang: G.get() }, mt(l.tm)), h("div", { c: "tq s" }, h("span", { c: "who-t" }, "S"), h("p", { on: function () { speak(l.s); } }, rt(l.s))), h("p", { c: "tj", lang: G.get() }, mt(l.sm))); }));
     var link = lk("seetalk", function () { items.hidden = false; link.hidden = true; });
     function put(b) { foot.replaceChildren(msg, b, link); }
     function begin() { t0 = Date.now(); tm = setInterval(tick, 500); tick(); put(go("recstop", end, { c: "m1go go on" })); }
@@ -210,12 +210,13 @@
     stops.push(function () { clearInterval(tm); });
   };
 
-  /* 新しい型（1冊目。2026-12-26 kimi「全部の章の型を変える」）：文法ごとに、会話 → A（言葉を変える）→ B（終わりなどを変える）。
+  /* 【今は使っていない】「1か所だけ変える」型（2026-12-26 kimi が最初の形にもどした。jp_lessons.py --v2 の時だけデータに drill が入る）：文法ごとに、会話 → A（言葉を変える）→ B（終わりなどを変える）。
      赤い所だけが変わる。言ってから答えを見る＝教科書で先生が左の言葉を言うのと同じ。声は録らない・送らない */
   function drill() {
     var P = [];
     LES.drill.forEach(function (g, i) { P.push({ g: i }); g.forEach(function (x, k) { x.r.forEach(function (r, n) { P.push({ g: i, k: k, c: x.c, r: r, first: !n }); }); }); });
-    function hd2(p) { return h("p", { c: "qa-h" }, LES.grammar[p.g].g, p.r ? "　" + "AB"[p.k] + "　" + ja("dr_" + p.c) : "", sub(p.r ? L("dr_" + p.c) : mt(LES.grammar[p.g].m))); }
+    function lb(c) { return D["dr_" + c] ? "dr_" + c : "dr_part"; }   // 知らない種類が来ても止まらない
+    function hd2(p) { return h("p", { c: "qa-h" }, LES.grammar[p.g].g, p.r ? "　" + "AB"[p.k] + "　" + ja(lb(p.c)) : "", sub(p.r ? L(lb(p.c)) : mt(LES.grammar[p.g].m))); }
     function one(n) {
       if (n >= P.length) return finish("rec", 1);
       var p = P[n], x = LES.talk[p.g], nx = function () { one(n + 1); }, foot = h("div", { c: "foot" });
