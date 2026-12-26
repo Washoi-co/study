@@ -76,6 +76,8 @@ html,body{background:var(--card)}
 .player{position:relative;margin:18px 0 0;aspect-ratio:16/9;background:var(--ink);border-radius:6px;overflow:hidden}
 .player video{display:block;width:100%;height:100%}
 .player{container-type:inline-size}
+.player.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.player.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .bigsub{position:absolute;inset:0;display:grid;place-items:center;padding:0 8%;text-align:center;color:#fff;pointer-events:none}   /* 音だけの動画（screen:"black"）：字幕を黒い画面の真ん中に大きく。色は sub_color（data）を style で */
 .bigsub span{font-family:var(--en);font-weight:900;font-size:clamp(20px,6cqw,44px);line-height:1.25}
 .bigsub.long span{font-size:clamp(16px,4.6cqw,34px)}   /* 長い文は字を小さくして2行ほどに（切らない） */
@@ -320,7 +322,9 @@ const setProg = (id, k, val) => store.set(s => { s[id] = Object.assign(s[id] || 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const idx = x => DB.lessons.indexOf(x);
-const thumb = x => card(x);
+/* 番組の回の絵（2026-12-27 kimi）：英会話と同じ形。言葉ごとに文字を変えた物（ja・zh・ko）。選んだ言葉（lang.js の jp_lang）→ 無ければ端末の言葉。ほかは日本語。絵が無い時は card */
+const TL = (() => { let l = ""; try { l = localStorage.getItem("jp_lang") || ""; } catch (e) {} l = (l || navigator.language || "").slice(0, 2); return l === "zh" || l === "ko" ? l : "ja"; })();
+const thumb = x => real(x) ? "/jp/shadowing/thumbs/" + TL + "/" + x.id + ".webp" : card(x);
 const card = x => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="${BG[idx(x) % BG.length]}"/><text x="80" y="640" font-family="Archivo,Helvetica,sans-serif" font-weight="900" font-size="64" fill="#FFFFFF" opacity=".75">${x.level}</text><text x="640" y="420" text-anchor="middle" font-family="Zen Kaku Gothic New,Hiragino Sans,sans-serif" font-weight="900" font-size="${x.title.length > 8 ? 104 : 132}" fill="#FFFFFF">${esc(x.title)}</text></svg>`);
 function nextLesson() {
   const all = DB.lessons, p = x => prog(x.id), lastDone = all.reduce((k, x, i) => p(x).done ? i : k, -1);
@@ -377,6 +381,8 @@ function show(i) {
   if ($("#jtm")) $("#jtm").textContent = (l ? i + 1 : 0) + " / " + L.lines.length;
   if ($("#jseek")) $("#jseek").value = l ? i + 1 : 0;
 }
+/* 再生の画面（黒い所・動画）を押しても、Enter・スペースでも、下の再生ボタンと同じ（2026-12-27 kimi） */
+const tapPlay = (box, btn) => { box.onclick = () => btn.click(); box.onkeydown = e => { if (e.target === box && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (!e.repeat) btn.click(); } }; };
 function paintPlay() { const b = $("#jpp"); if (b) { b.innerHTML = icon(playing ? "pause" : "play"); b.setAttribute("aria-label", playing ? "止める 暂停" : "再生 播放"); } }
 function heardAll() { playing = false; paintPlay(); const k = prog(L.id).heard || 0; if (k < TIMES) setProg(L.id, "heard", k + 1); go(0); }   /* 最後まで聞いたら1回に数える（英語版と同じ） */
 function playFrom(i) {
@@ -394,7 +400,7 @@ function go(n) {
   $("#stitle").textContent = L.title; $("#snum").innerHTML = `${n + 1}<i> / 2</i>`;
   const heard = Math.min(prog(L.id).heard || 0, TIMES), color = SUB[idx(L) % SUB.length];
   let h;
-  if (n === 0) h = `<div class="player"><div class="bigsub" id="jbs" style="color:${color}"><span id="jbse">▶</span></div></div>
+  if (n === 0) h = `<div class="player tap" id="jpl" role="button" tabindex="0" aria-label="再生・一時停止 播放・暂停"><div class="bigsub" id="jbs" style="color:${color}"><span id="jbse">▶</span></div></div>
     <div class="pbar"><button class="play press" id="jpp" aria-label="再生 播放">${icon("play")}</button><input id="jseek" type="range" min="0" max="${L.lines.length}" step="1" value="0" disabled aria-label="位置"><span class="tm" id="jtm">0 / ${L.lines.length}</span><button class="again press" id="jagain" aria-label="この文をもう一回 再听一遍">${icon("again")}<span>もう一回</span></button></div>
     <p class="jwait" id="jwait" role="status"></p><div id="panel-in" style="margin:30px 0 0"><h2>3回聞く 听3遍</h2><div class="count" id="heard">${[0, 1, 2].map(i => `<button class="press${i < heard ? " on" : ""}" aria-label="${i + 1}回目">${i + 1}</button>`).join("")}</div>
     <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く 录音并回听</span>${icon("chev")}</button></div>${heard >= 1 && L.quiz ? jx() : ""}`;
@@ -405,6 +411,7 @@ function go(n) {
   if (n === 0) {
     wait(msg);
     $("#jpp").onclick = () => { if (playing) stop(); else playFrom(PI >= 0 && PI < L.lines.length - 1 ? PI : 0); };
+    tapPlay($("#jpl"), $("#jpp"));
     $("#jagain").onclick = () => { const i = Math.max(0, PI); stop(); show(i); sayLine(i); };
     $("#next").onclick = () => go(1);
     if ($("#jx")) $("#jx").onclick = jxClick;

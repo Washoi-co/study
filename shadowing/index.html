@@ -74,6 +74,9 @@ html,body{background:var(--card)}
 .player{position:relative;margin:18px 0 0;aspect-ratio:16/9;background:var(--ink);border-radius:6px;overflow:hidden}
 .player video{display:block;width:100%;height:100%}
 .player{container-type:inline-size}
+.player.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.player.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.player.tap.idle::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,11,12,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/34px no-repeat;pointer-events:none}   /* まだ始めていない時だけ、押せる印 */
 .bigsub{position:absolute;inset:0;display:grid;place-items:center;padding:0 8%;text-align:center;color:#fff;pointer-events:none}   /* 音だけの動画（screen:"black"）：字幕を黒い画面の真ん中に大きく。色は sub_color（data）を style で */
 .bigsub span{font-family:var(--en);font-weight:900;font-size:clamp(20px,6cqw,44px);line-height:1.25}
 .bigsub.long span{font-size:clamp(16px,4.6cqw,34px)}   /* 長い文は字を小さくして2行ほどに（切らない） */
@@ -162,7 +165,7 @@ html,body{background:var(--card)}
   <section id="lesson" hidden>
     <div class="top"><a class="back press" href="#"><svg aria-hidden="true"><use href="#i-back"/></svg>動画</a><span class="stepn" id="snum"></span></div>
     <h1 class="ttl" id="stitle"></h1>
-    <div class="player" id="player">
+    <div class="player tap" id="player" role="button" tabindex="0" aria-label="再生・一時停止">
       <video id="v" playsinline webkit-playsinline preload="metadata" disablepictureinpicture></video>
       <div class="cover" id="cover" hidden></div>
       <div class="bigsub" id="bs" hidden><span id="bse"></span></div>
@@ -287,7 +290,7 @@ $("#cats").onclick = e => { const b = e.target.closest("[data-cat]"); if (b) { c
 
 function open(x) {
   L = x; lv = x.level; cat = catOf(x); store.set(s => s.cat = cat); loopSeg = null; $("#home").hidden = true; $("#lesson").hidden = false;
-  v.src = L.video; $("#credit").textContent = L.credit; $("#player").classList.toggle("vert", !!L.vertical);
+  v.src = L.video; $("#player").classList.add("idle"); $("#credit").textContent = L.credit; $("#player").classList.toggle("vert", !!L.vertical);
   const rep = $("#rep"), mn = L.repeat === "minute";   // レベル5：1分ずつの区間をくり返す／ほか：今の文をもう一回
   rep.hidden = !mn; $("#again").hidden = mn;
   if (mn) {
@@ -391,7 +394,10 @@ v.addEventListener("loadedmetadata", skipIntro);
 v.addEventListener("play", skipIntro);
 v.addEventListener("timeupdate", () => { $("#seek").value = v.currentTime; $("#tm").textContent = fmt(v.currentTime); });
 $("#seek").oninput = e => { v.currentTime = +e.target.value; };
-v.onclick = () => $("#pp").click();
+/* 再生の画面（黒い所・動画）を押しても、Enter・スペースでも、下の再生ボタンと同じ（2026-12-27 kimi） */
+const tapPlay = (box, btn) => { box.onclick = () => btn.click(); box.onkeydown = e => { if (e.target === box && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (!e.repeat) btn.click(); } }; };
+tapPlay($("#player"), $("#pp"));
+v.addEventListener("play", () => $("#player").classList.remove("idle"));
 v.addEventListener("seeking", () => { if (stopAt != null && (v.currentTime < stopAt - 30 || v.currentTime > stopAt)) stopAt = null; });
 </script>
 <script src="/say.js"></script><script src="/lock.js"></script><script src="/install.js" defer></script>  <!-- ホーム画面に追加の案内・LINEから来た人・記録の引き継ぎ（2026-10-16） -->
