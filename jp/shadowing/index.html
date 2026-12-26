@@ -145,6 +145,8 @@ html,body{background:var(--card)}
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2.6v14H5zM20 5v14L9 12z"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 5H19v14h-2.6zM4 5l11 7-11 7z"/></symbol>
   <symbol id="i-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
 </svg>
 <main class="screen">
@@ -222,6 +224,53 @@ html,body{background:var(--card)}
 .jcode input{width:100%;height:54px;padding:0 16px;border:0;border-radius:6px;background:var(--bg);color:var(--ink);font-family:var(--en);font-weight:800;font-size:18px;letter-spacing:.06em}
 .jcode #jcodeMsg{margin:10px 2px 0;color:var(--ink)}
 .jzh{display:block;margin-top:.6em;font-family:var(--fd);font-weight:700;font-size:clamp(12px,3cqw,18px);color:rgba(255,255,255,.72)}
+/* ボタン（2026-12-27 kimi「ボタンだけ直して、より直感的に」）：大きい再生を真ん中に1つ・左右に前の文と次の文・下に「この文をもう一回」。3回聞くは、押す物ではなく進み具合の印 */
+#panel:has(#jpl){margin-top:0}
+.pbar{gap:12px;margin:8px 0 0}
+.pbar input{height:44px}
+.tp{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:8px;max-width:560px;margin:4px auto 0}
+.tp button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;border-radius:6px;background:var(--bg);color:var(--ink);font-family:var(--fd);font-weight:900;font-size:14px;line-height:1.2;touch-action:manipulation}
+.tp small{font-weight:700;font-size:11px;color:var(--mute)}
+.tp svg{width:20px;height:20px;flex:none}
+.tp button:active:not(:disabled){background:var(--line2)}
+.tp button:disabled{color:var(--mute);opacity:.45}
+.tp .play{width:auto;height:72px;flex-direction:row;gap:12px;background:var(--accent);color:var(--on);font-size:21px;text-align:left}
+.tp .play:active:not(:disabled){background:var(--accent2)}
+.tp .play svg{width:30px;height:30px}
+.tp .play small{display:block;margin-top:2px;font-size:12px;color:var(--on)}
+.tp .one{grid-column:1/-1;flex-direction:row;gap:10px;height:50px;font-size:16px}
+.tp .one small{font-size:12px}
+.tp .one[aria-pressed="true"]{background:var(--ink);color:var(--on)}
+.tp .one[aria-pressed="true"] small{color:var(--on)}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 16px;padding:0;list-style:none}
+.st3>*{position:relative;display:grid;justify-items:center;gap:6px;min-height:44px;background:none;font-family:var(--fd);font-weight:700;font-size:12px;color:var(--mute)}
+.st3>*+*::before{content:"";position:absolute;top:15px;right:calc(50% + 22px);left:calc(-50% + 22px);height:2px;background:var(--line2)}
+.st3 i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line2);font-style:normal;font-family:var(--en);font-weight:900;font-size:15px}
+.st3 svg{width:18px;height:18px}
+.st3 .on i{background:var(--ink);color:var(--on);box-shadow:none}
+.st3 .on+*::before{background:var(--ink)}
+.st3 .now{color:var(--ink)}
+.st3 .now i{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.fwd .lk{display:block;text-align:left;margin-top:2px;font-size:12px;font-weight:700;white-space:normal}
+.fwd:disabled{cursor:not-allowed}
+@media (min-width:1024px){.player:not(.vert){width:min(100%,max(420px,(100vh - 440px)*16/9));margin-left:auto;margin-right:auto}}   /* パソコン：下のボタンまで1画面に入る大きさ */
+@media (min-width:1024px){#ytbox:not([hidden]){width:min(100%,max(420px,(100vh - 560px)*16/9))}#ytbox:not([hidden])~#panel .player{width:100%;min-height:104px}}
+.jl{position:relative;padding-right:40px}
+.jl>svg{position:absolute;right:8px;top:18px;width:16px;height:16px;color:var(--mute)}
+.jl.on>svg{color:var(--accent)}
+.jrec{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:5;margin:12px 0 18px;padding:14px 0 12px;background:linear-gradient(to top,var(--card) 80%,transparent)}   /* 台本を読みながら、いつでも止められる */
+@media (min-width:1024px){.jrec{bottom:0}}
+.recb,.fwd.recb{justify-content:center;gap:12px;margin:0;min-height:64px;background:var(--accent);color:var(--on);font-size:19px}
+.fwd.recb:active{background:var(--accent2)}
+.fwd.recb::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:currentColor}
+.fwd.recb.live{background:var(--ink)}
+.fwd.recb.live::before{border-radius:2px;background:var(--accent);animation:rb 1.2s ease-in-out infinite}
+.recb time{font-family:var(--en);font-weight:900;font-variant-numeric:tabular-nums}
+.jg .recb{min-height:54px;font-size:16px;background:var(--ink)}
+.jg .recb.live{background:var(--accent2)}
+.jg .recb.live::before{background:currentColor}
+@keyframes rb{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.fwd.recb.live::before{animation:none}}
 </style>
 <script>
 /* 日本語のシャドーイング：jp/data/shadowing.json（[{id, level:"N4", title, lines:[{ja,zh}]}]）。進み具合は端末の中だけ（英語版と同じ store） */
@@ -237,12 +286,12 @@ const yt = {
   get state() { return ytp && ytp.getPlayerState ? ytp.getPlayerState() : -1; },
   get paused() { return this.state !== 1; },
   get currentTime() { return ytp && ytp.getCurrentTime ? ytp.getCurrentTime() : 0; },
-  get seeking() { if (ytWant < 0) return false; const t = this.currentTime; if (this.state === 1 && t >= ytWant - 1 && t < ytWant + 3) ytWant = -1; return ytWant >= 0; },   // 飛んだ直後は、前の時刻が返る事がある
+  get seeking() { if (ytWant < 0) return false; if (Date.now() < ytAt + 500) return true; const t = this.currentTime; if (this.state === 1 && (t >= ytWant - 1 && t < ytWant + 3 || Date.now() > ytAt + 2500)) ytWant = -1; return ytWant >= 0; },   // 飛んだ直後は、前の時刻が返る事がある
   pause() { ytWant = -1; if (ytp && ytp.pauseVideo) ytp.pauseVideo(); },
-  play(s) { ytWant = s; ytp.seekTo(s, true); ytp.playVideo(); },
+  play(s) { ytWant = s; ytAt = Date.now(); ytp.seekTo(s, true); ytp.playVideo(); },
 };
 const med = () => L && L.youtube ? yt : au;
-let endAt = 0, onEnd = null;
+let endAt = 0, onEnd = null, ytAt = 0;   // ytAt：飛んだ時刻。短い文だと、前の時刻のままで「終わった」と見まちがう
 au.preload = "metadata";   /* "none" だと、範囲の読み込みに答えないサーバーで途中へ飛べない（2026-12-10 手元で確認） */
 setInterval(() => {
   const m = med(); if (!real(L) || m.paused || m.seeking) return;
@@ -261,7 +310,7 @@ function clip(s, e, cb) {
 const WAIT = "音を用意しています… 正在准备音频…", NG = "音を用意できませんでした。一覧にもどって、もう一度開いてください。音频加载失败，请返回列表重新打开。";
 const YTN = "動画が動かない時は、動画を1回押してください。如果视频没有播放，请点一下视频。";
 let msg = "";
-function wait(t) { msg = t; const w = $("#jwait"); if (w) w.textContent = t; if ($("#jpp")) $("#jpp").disabled = !ready; }
+function wait(t) { msg = t; const w = $("#jwait"); if (w) w.textContent = t; paintPlay(); }
 async function prepare(x) {
   ready = !real(x); msg = ready ? "" : WAIT; $("#ytbox").hidden = !x.youtube; if (ytp) { ytp.destroy(); ytp = null; } if (ready) return;
   try {
@@ -285,7 +334,7 @@ function ytLoad(x) {
         if (e.data === 1 && !playing && !endAt) {   // 動画の方の再生を押した：こちらの再生と同じ扱い（使う所の外なら、はじめから）
           const t = yt.currentTime, i = Math.max(0, x.lines.findIndex(l => t >= l.s && t < l.e));
           if (step === 0) playFrom(i); else sayLine(i);
-        } else if (e.data === 2 && playing && ytWant < 0) { playing = false; endAt = 0; onEnd = null; paintPlay(); }
+        } else if (e.data === 2 && (playing || one) && ytWant < 0) { playing = one = false; endAt = 0; onEnd = null; paintPlay(); }
       }}});
     setTimeout(ng, 15000);
   }));
@@ -315,7 +364,7 @@ function setRate(r) { window.apRate = r; au.defaultPlaybackRate = au.playbackRat
 document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => setRate(+b.dataset.rate));
 const BG = ["#0B0B0C", "#7F1D1D", "#3F3F46", "#991B1B", "#27272A", "#52525B"];   // 絵の地の色（回ごと。赤い「つづき」の印が見えるよう、濃い色だけ）
 const SUB = ["#FFFFFF", "#FF5A47", "#FFC9C1"];   // 黒い画面の字幕の色（回ごと）
-let DB, L, step = 0, lv = "", rec = null, chunks = [], PI = -1, playing = false;
+let DB, L, step = 0, lv = "", rec = null, chunks = [], PI = -1, playing = false, one = false;   // one：1文だけ鳴らしている
 const store = {get() { try { return JSON.parse(localStorage.getItem("jpsh-shadowing:v1")) || {}; } catch (e) { return {}; } },
   set(f) { try { const s = store.get(); f(s); localStorage.setItem("jpsh-shadowing:v1", JSON.stringify(s)); } catch (e) {} }};
 const prog = id => store.get()[id] || {};
@@ -372,8 +421,8 @@ $("#sh-list").onclick = e => { const b = e.target.closest("button[data-lv]"); if
 $("#sh-list").addEventListener("error", e => { const a = e.target.closest && e.target.closest("[data-id]"), x = a && DB.lessons.find(l => l.id === a.dataset.id); if (x && e.target.dataset.c !== "1") { e.target.dataset.c = "1"; e.target.src = card(x); } }, true);   // 絵が読めない時
 $("#lvs").onclick = e => { const b = e.target.closest("[data-lv]"); if (b) { lv = b.dataset.lv; home(); } };
 function open(x) { stop(); L = x; lv = x.level; prepare(x); $("#home").hidden = true; $("#lesson").hidden = false; go(Math.min(prog(L.id).step || 0, 1)); window.scrollTo(0, 0); }
-function stop() { playing = false; sayStop(); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); paintPlay(); }
-const script = () => `<div id="jls">${L.lines.map((l, i) => `<button class="jl" data-l="${i}"><b>${esc(l.ja)}</b><small>${esc(apTr.of(l))}</small></button>`).join("")}</div>`;
+function stop() { playing = one = false; sayStop(); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); paintPlay(); }
+const script = () => `<div id="jls">${L.lines.map((l, i) => `<button class="jl" data-l="${i}"><b>${esc(l.ja)}</b><small>${esc(apTr.of(l))}</small>${icon("play")}</button>`).join("")}</div>`;
 /* 黒い画面に、今鳴っている文（日本語）と、その下に小さく中国語 */
 function show(i) {
   const l = L.lines[i], el = $("#jbse"); if (!el) return;
@@ -381,10 +430,22 @@ function show(i) {
   $("#jbs").classList.toggle("long", !!l && l.ja.length > 18);
   if ($("#jtm")) $("#jtm").textContent = (l ? i + 1 : 0) + " / " + L.lines.length;
   if ($("#jseek")) $("#jseek").value = l ? i + 1 : 0;
+  paintPlay();
 }
 /* 再生の画面（黒い所・動画）を押しても、Enter・スペースでも、下の再生ボタンと同じ（2026-12-27 kimi） */
 const tapPlay = (box, btn) => { box.onclick = () => btn.click(); box.onkeydown = e => { if (e.target === box && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (!e.repeat) btn.click(); } }; };
-function paintPlay() { const b = $("#jpp"); if (b) { b.innerHTML = icon(playing ? "pause" : "play"); b.setAttribute("aria-label", playing ? "止める 暂停" : "再生 播放"); } }
+/* ボタンの下の小さい字：選んだ言葉（英・中・韓） */
+const EN = (() => { try { return localStorage.getItem("jp_lang") === "en"; } catch (e) { return false; } })(), W3 = (zh, ko, en) => EN ? en : TL === "ko" ? ko : zh, W = (...a) => `<small>${W3(...a)}</small>`;
+function paintPlay() {   /* ボタンの見た目を、今の状態に合わせる（1文だけ鳴らしている間も「止める」） */
+  const b = $("#jpp"), on = playing || one; if (!b) return;
+  if (b.dataset.on !== String(on)) { b.dataset.on = on; b.innerHTML = icon(on ? "pause" : "play") + (on ? `<span>止める${W("暂停", "멈춤", "Stop")}</span>` : `<span>再生${W("播放", "재생", "Play")}</span>`); b.setAttribute("aria-label", on ? "止める 暂停" : "再生 播放"); }
+  b.disabled = $("#jagain").disabled = $("#jseek").disabled = !ready;
+  $("#jback").disabled = !ready || PI < 1; $("#jnext").disabled = !ready || PI >= L.lines.length - 1;
+  $("#jagain").setAttribute("aria-pressed", one);
+}
+/* 1文だけ鳴らす（もう一回・止まっている時の前の文／次の文）。流している時の前の文／次の文は、そこから続ける */
+function playOne(i) { if (!ready) return; stop(); one = true; show(i); sayLine(i, () => { one = false; paintPlay(); }); }
+function jump(i) { i = Math.max(0, Math.min(L.lines.length - 1, i)); if (playing) { stop(); playFrom(i); } else playOne(i); }
 function heardAll() { playing = false; paintPlay(); const k = prog(L.id).heard || 0; if (k < TIMES) setProg(L.id, "heard", k + 1); go(0); }   /* 最後まで聞いたら1回に数える（英語版と同じ） */
 function playFrom(i) {
   if (real(L)) { if (!ready) return; playing = true; paintPlay(); show(i); clip(L.lines[i].s, L.lines[L.lines.length - 1].e, heardAll); return; }   /* 本物の音声は止めずに通す */
@@ -397,23 +458,30 @@ function playFrom(i) {
   });
 }
 function go(n) {
-  stop(); step = n; setProg(L.id, "step", n);
+  stop(); PI = -1; step = n; setProg(L.id, "step", n);
   $("#stitle").textContent = L.title; $("#snum").innerHTML = `${n + 1}<i> / 2</i>`;
   const heard = Math.min(prog(L.id).heard || 0, TIMES), color = SUB[idx(L) % SUB.length];
   let h;
   if (n === 0) h = `<div class="player tap" id="jpl" role="button" tabindex="0" aria-label="再生・一時停止 播放・暂停"><div class="bigsub" id="jbs" style="color:${color}"><span id="jbse">▶</span></div></div>
-    <div class="pbar"><button class="play press" id="jpp" aria-label="再生 播放">${icon("play")}</button><input id="jseek" type="range" min="0" max="${L.lines.length}" step="1" value="0" disabled aria-label="位置"><span class="tm" id="jtm">0 / ${L.lines.length}</span><button class="again press" id="jagain" aria-label="この文をもう一回 再听一遍">${icon("again")}<span>もう一回</span></button></div>
-    <p class="jwait" id="jwait" role="status"></p><div id="panel-in" style="margin:30px 0 0"><h2>3回聞く 听3遍</h2><div class="count" id="heard">${[0, 1, 2].map(i => `<button class="press${i < heard ? " on" : ""}" aria-label="${i + 1}回目">${i + 1}</button>`).join("")}</div>
-    <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く 录音并回听</span>${icon("chev")}</button></div>${heard >= 1 && L.quiz ? jx() : ""}`;
-  else h = `<h2>録音して自分で聞く 录音并回听</h2><div class="jrec"><button class="fwd press" id="rec"><span>● 録音する 录音</span>${icon("chev")}</button><audio id="me" controls hidden></audio></div>${script()}
+    <div class="pbar"><input id="jseek" type="range" min="0" max="${L.lines.length}" step="1" value="0" disabled aria-label="位置"><span class="tm" id="jtm">0 / ${L.lines.length}</span></div>
+    <div class="tp"><button class="press" id="jback">${icon("prev")}<span>前の文</span>${W("上一句", "이전 문장", "Back")}</button><button class="play press" id="jpp"></button><button class="press" id="jnext">${icon("skip")}<span>次の文</span>${W("下一句", "다음 문장", "Next")}</button>
+      <button class="one press" id="jagain" aria-pressed="false">${icon("again")}<span>この文をもう一回</span>${W("再听一遍", "이 문장 다시", "Play this again")}</button></div>
+    <p class="jwait" id="jwait" role="status"></p><div id="panel-in" style="margin:30px 0 0"><h2>3回聞く 听3遍</h2><ol class="st3" id="heard">${[0, 1, 2].map(i => `<li class="${i < heard ? "on" : i === heard ? "now" : ""}"${i === heard ? ' aria-current="step"' : ""}><i>${i < heard ? icon("check") : i + 1}</i><span>${i + 1}回目</span></li>`).join("")}</ol>
+    <button class="fwd press" id="next" ${heard < TIMES ? "disabled" : ""}><span>録音して自分で聞く 录音并回听${heard < TIMES ? `<span class="lk">あと${TIMES - heard}回聞くと、押せます ${W3(`再听${TIMES - heard}遍即可点击`, `${TIMES - heard}번 더 들으면 열려요`, `Listen ${TIMES - heard} more to unlock`)}</span>` : ""}</span>${icon(heard < TIMES ? "lock" : "chev")}</button></div>${heard >= 1 && L.quiz ? jx() : ""}`;
+  else h = `<h2>録音して自分で聞く 录音并回听</h2>${script()}<div class="jrec"><audio id="me" controls hidden></audio><button class="fwd recb press" id="rec"><span>録音する 录音</span></button></div>
     ${prog(L.id).done ? fin() : ""}<button class="alt press" id="prev">${icon("back")}もう一度聞く 再听一遍</button>`;
   $("#panel").innerHTML = h; apTr.of(L.lines[0]); apTr.note($("#stitle"));
   $("#credit").innerHTML = L.credit ? (L.link ? `<a href="${esc(L.link)}" target="_blank" rel="noopener">${esc(L.credit)}</a>` : esc(L.credit)) : "";
   if (n === 0) {
     wait(msg);
-    $("#jpp").onclick = () => { if (playing) stop(); else playFrom(PI >= 0 && PI < L.lines.length - 1 ? PI : 0); };
+    paintPlay();
+    $("#jpp").onclick = () => { if (playing || one) stop(); else playFrom(PI >= 0 && PI < L.lines.length - 1 ? PI : 0); };
     tapPlay($("#jpl"), $("#jpp"));
-    $("#jagain").onclick = () => { const i = Math.max(0, PI); stop(); show(i); sayLine(i); };
+    $("#jagain").onclick = () => playOne(Math.max(0, PI));
+    $("#jback").onclick = () => jump(PI - 1); $("#jnext").onclick = () => jump(PI + 1);
+    const sk = $("#jseek"); let was = false;   /* 棒：動かしている間は文だけ見せ、離したら鳴らす */
+    sk.oninput = () => { was = was || playing; if (playing || one) stop(); show(Math.max(0, sk.value - 1)); };
+    sk.onchange = () => { const i = Math.max(0, sk.value - 1); if (was) playFrom(i); else playOne(i); was = false; };
     $("#next").onclick = () => go(1);
     if ($("#jx")) $("#jx").onclick = jxClick;
   } else {
@@ -435,7 +503,7 @@ function jx() {
     <button class="jl" data-l="${g.line}"><b>${hl(L.lines[g.line].ja, g.used)}</b><small>▶ ${esc(apTr.of(L.lines[g.line]))}</small></button>
     <p><span class="c">${esc(g.mean)}</span><br><span class="zh">${esc(apTr.of(g, "mean"))}</span></p><p>例 例句：${esc(g.ex)}</p>
     <p>「${esc(g.g)}」を使って、自分のことを話してください。用这个语法说一说你自己。</p>
-    <button class="fwd press" data-rec><span>● 話す 说</span>${icon("chev")}</button><div class="jr" role="status"></div></div>`).join("");
+    <button class="fwd recb press" data-rec><span>話す 说</span></button><div class="jr" role="status"></div></div>`).join("");
   return `<div id="jx"><div class="jx"><h2>内容のクイズ 内容测验</h2>${qz}</div>${gr ? `<div class="jx"><h2>文法 语法</h2>${gr}</div>` : ""}</div>`;
 }
 const apCall = (name, data) => new Promise((ok, ng) => { let n = 0; const t = setInterval(() => { if (window.APushSync) { clearInterval(t); window.APushSync.call(name, data).then(ok, ng); } else if (++n > 100) { clearInterval(t); ng(new Error("no sync")); } }, 100); });
@@ -452,7 +520,7 @@ async function jxClick(e) {
   stop(); const chunks = [], r = new MediaRecorder(st), t0 = Date.now(); grec = {r, btn: s};
   r.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
   r.onstop = async () => {
-    st.getTracks().forEach(x => x.stop()); grec = null; lab.textContent = "● もう一度話す 再说一次";
+    st.getTracks().forEach(x => x.stop()); grec = null; s.classList.remove("live"); lab.textContent = "もう一度話す 再说一次";
     const sec = (Date.now() - t0) / 1000; if (sec < 1.5) { out.textContent = "短すぎました。もう一度話してください。太短了，请再说一次。"; return; }
     const blob = new Blob(chunks, {type: r.mimeType || "audio/mp4"}); s.disabled = true; out.textContent = "添削しています… 正在批改…";
     try {
@@ -461,24 +529,25 @@ async function jxClick(e) {
     } catch (err) { out.textContent = err && err.message || "添削できませんでした。もう一度話してください。批改失败，请再说一次。"; }
     s.disabled = false;
   };
-  r.start(); lab.textContent = "■ 止めて添削 停止并批改"; out.textContent = "";
+  r.start(); s.classList.add("live"); lab.textContent = "止めて添削 停止并批改"; out.textContent = "";
 }
 async function toggleRec() {
-  const b = $("#rec");
+  const b = $("#rec"), lab = b.querySelector("span");
   if (rec) { rec.stop(); return; }
-  let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { b.querySelector("span").textContent = "マイクが使えませんでした 无法使用麦克风"; return; }
+  let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { lab.textContent = "マイクが使えませんでした 无法使用麦克风"; return; }
   stop(); chunks = []; rec = new MediaRecorder(st); const t0 = Date.now();
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   rec.onstop = () => {
-    st.getTracks().forEach(t => t.stop()); const a = $("#me"), type = rec.mimeType || "audio/mp4"; rec = null;
-    a.src = URL.createObjectURL(new Blob(chunks, {type})); a.hidden = false; b.querySelector("span").textContent = "● もう一度録音する 再录一次";
+    clearInterval(tick); b.classList.remove("live"); st.getTracks().forEach(t => t.stop()); const a = $("#me"), type = rec.mimeType || "audio/mp4"; rec = null;
+    a.src = URL.createObjectURL(new Blob(chunks, {type})); a.hidden = false; lab.textContent = "もう一度録音する 再录一次";
     if (Date.now() - t0 > 3000 && !prog(L.id).done) {
       setProg(L.id, "done", 1); const td = new Date().toDateString();
       if (prog(L.id).doneOn !== td) { apMark("shadow", 1, L.title); setProg(L.id, "doneOn", td); }
-      b.insertAdjacentHTML("afterend", fin());
+      $("#jls").insertAdjacentHTML("beforebegin", fin()); $("#lesson").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
     }
   };
-  rec.start(); b.querySelector("span").textContent = "■ 止める 停止";
+  const paint = () => { const s = Math.floor((Date.now() - t0) / 1000); lab.innerHTML = `止める 停止 <time>${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</time>`; }, tick = setInterval(paint, 500);
+  rec.start(); b.classList.add("live"); paint();
 }
 function fin() {
   const all = DB.lessons, nxt = all[all.indexOf(L) + 1];
