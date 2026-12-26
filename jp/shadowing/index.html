@@ -78,6 +78,7 @@ html,body{background:var(--card)}
 .player{container-type:inline-size}
 .player.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .player.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.player.tap.idle::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,11,12,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/34px no-repeat;pointer-events:none}   /* まだ始めていない時だけ、押せる印 */
 .bigsub{position:absolute;inset:0;display:grid;place-items:center;padding:0 8%;text-align:center;color:#fff;pointer-events:none}   /* 音だけの動画（screen:"black"）：字幕を黒い画面の真ん中に大きく。色は sub_color（data）を style で */
 .bigsub span{font-family:var(--en);font-weight:900;font-size:clamp(20px,6cqw,44px);line-height:1.25}
 .bigsub.long span{font-size:clamp(16px,4.6cqw,34px)}   /* 長い文は字を小さくして2行ほどに（切らない） */
@@ -322,7 +323,7 @@ const setProg = (id, k, val) => store.set(s => { s[id] = Object.assign(s[id] || 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const idx = x => DB.lessons.indexOf(x);
-/* 番組の回の絵（2026-12-27 kimi）：英会話と同じ形。言葉ごとに文字を変えた物（ja・zh・ko）。選んだ言葉（lang.js の jp_lang）→ 無ければ端末の言葉。ほかは日本語。絵が無い時は card */
+/* 番組の回の絵（2026-12-27 kimi）：英会話と同じ形。言葉ごとに文字を変えた物（ja・zh・ko）。選んだ言葉（lang.js の ap_lang）→ 無ければ端末の言葉。ほかは日本語。絵が無い時は card */
 const TL = (() => { let l = ""; try { l = localStorage.getItem("jp_lang") || ""; } catch (e) {} l = (l || navigator.language || "").slice(0, 2); return l === "zh" || l === "ko" ? l : "ja"; })();
 const thumb = x => real(x) ? "/jp/shadowing/thumbs/" + TL + "/" + x.id + ".webp" : card(x);
 const card = x => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="${BG[idx(x) % BG.length]}"/><text x="80" y="640" font-family="Archivo,Helvetica,sans-serif" font-weight="900" font-size="64" fill="#FFFFFF" opacity=".75">${x.level}</text><text x="640" y="420" text-anchor="middle" font-family="Zen Kaku Gothic New,Hiragino Sans,sans-serif" font-weight="900" font-size="${x.title.length > 8 ? 104 : 132}" fill="#FFFFFF">${esc(x.title)}</text></svg>`);
