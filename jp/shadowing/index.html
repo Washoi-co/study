@@ -15,6 +15,8 @@
 <link rel="icon" href="/jp/favicon.png">
 <link rel="apple-touch-icon" href="/jp/apple-touch-icon.png">
 <title>シャドーイング｜A-PUSH</title>
+<script>/* 専用リンク（#k=コード・2026-12-27 kimi「コードなしで開けるように」）：# の後ろはサーバーにも外のサイトにも渡らない。ほかを読む前に受け取って、アドレス欄から消す。このタブを閉じるまでだけ覚える */
+window.jpKey=function(){try{var m=/^#k=([\w-]{4,40})$/.exec(location.hash);if(!m)return false;history.replaceState(null,"",location.pathname+location.search);sessionStorage.setItem("jp_shadowkey",m[1]);return true;}catch(e){return false;}};jpKey();</script>
 <script src="/jp/activity.js"></script>
 <script>/* 生徒用：ログインしていなければトップへ。日本語アプリの見本（?mihon=1・2026-12-11 kimi）だけは通す＝読み上げの回だけ出す */try{if(!((window.SITE||{}).jp&&/[?&]mihon=1/.test(location.search))&&!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))location.replace("/jp/");}catch(e){location.replace("/jp/");}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,6 +210,9 @@ html,body{background:var(--card)}
 #ytbox:not([hidden])~#panel .player{aspect-ratio:auto;min-height:132px;margin-top:8px}   /* YouTube の回：動画の下に、字幕だけの低い黒い所（動画には重ねない） */
 .jwait{margin:12px 2px 0;font-size:12.5px;color:var(--mute)}
 .jwait:empty{display:none}
+.vid.th .ph b{left:auto;right:10px}   /* 絵の左上はレベル */
+.shl .say{margin:0;text-align:left;padding:18px 16px;border-radius:6px;background:var(--bg);font-size:14.5px;line-height:1.75;color:var(--ink);grid-column:1/-1}
+.shl .fwd{grid-column:1/-1;margin:0}
 .jcode{margin:34px 0 0}
 .jcode h2{font-family:var(--fd);font-weight:900;font-size:15px;margin:0 0 8px}
 .jcode p{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--mute)}
@@ -218,7 +223,7 @@ html,body{background:var(--card)}
 <script>
 /* 日本語のシャドーイング：jp/data/shadowing.json（[{id, level:"N4", title, lines:[{ja,zh}]}]）。進み具合は端末の中だけ（英語版と同じ store） */
 const $ = s => document.querySelector(s), v = {pause() {}};
-const LVS = ["N5", "N4", "N3", "N2", "N1", "Podcast"], TIMES = 3;
+const LVS = ["N5", "N4", "N3", "N2", "N1", "Podcast"], TIMES = 3, LOW = "N5・N4";   // LOW：まだ回が無いレベル。空にしないで、案内を出す
 /* 本物の音声の回（2026-12-10 kimi：許可のメールで OK をくれた人の物だけ）：lesson に audio か youtube・lines に s/e（秒）・credit・link。
    通して聞く＝音声をそのまま流して字幕を時刻で替える。1文だけ＝その文の s〜e。音声の無い回は今までどおり読み上げ（say.js）。
    2026-12-27：約束は「ログインした受講生だけ・公開しない」なので、音も文字もこのサイト（公開）には置かない。kanri の jpShadow が、コードをサーバーで確かめた人にだけ返す。
@@ -287,6 +292,14 @@ function addReal(p) {
   if (!p.length) return;
   const at = x => LVS.indexOf(x.level); DB.lessons = DB.lessons.filter(x => !real(x)).concat(p).sort((x, y) => at(x) - at(y));
 }
+/* 専用リンクで来た人：コードを打たずに開く。通ったか、だめだと分かったら忘れる（つながらない時だけ残して、次に開いた時にもう一度） */
+async function useKey() {
+  let k = ""; try { k = sessionStorage.getItem("jp_shadowkey") || ""; } catch (e) {}
+  if (!k) return false;
+  const drop = () => { try { sessionStorage.removeItem("jp_shadowkey"); } catch (e) {} };
+  try { const p = (await apCall("jpShadow", {kind: "unlock", code: k})).data.lessons || []; drop(); $("#jcode").hidden = true; addReal(p); lv = (p[0] || {}).level || lv; return true; }
+  catch (err) { const no = /not-found/.test(err && err.code); if (no) drop(); $("#jcode").hidden = false; $("#jcodeMsg").textContent = no ? "この専用リンクは、もう使えません。新しいリンクをもらってください。此专用链接已失效，请索取新的链接。" : "専用リンクを確かめられませんでした。少し待って、開き直してください。暂时无法确认专用链接，请稍后重新打开。"; return false; }
+}
 $("#jcode").onsubmit = async e => {
   e.preventDefault(); const b = $("#jcode button"), m = $("#jcodeMsg"); b.disabled = true; m.textContent = "確かめています… 正在确认…";
   try { const p = (await apCall("jpShadow", {kind: "unlock", code: $("#jcodeIn").value.trim()})).data.lessons || []; m.textContent = ""; $("#jcode").hidden = true; addReal(p); lv = (p[0] || {}).level || lv; home(); }
@@ -307,7 +320,8 @@ const setProg = (id, k, val) => store.set(s => { s[id] = Object.assign(s[id] || 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const idx = x => DB.lessons.indexOf(x);
-const thumb = x => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="${BG[idx(x) % BG.length]}"/><text x="80" y="640" font-family="Archivo,Helvetica,sans-serif" font-weight="900" font-size="64" fill="#FFFFFF" opacity=".75">${x.level}</text><text x="640" y="420" text-anchor="middle" font-family="Zen Kaku Gothic New,Hiragino Sans,sans-serif" font-weight="900" font-size="${x.title.length > 8 ? 104 : 132}" fill="#FFFFFF">${esc(x.title)}</text></svg>`);
+const thumb = x => card(x);
+const card = x => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="${BG[idx(x) % BG.length]}"/><text x="80" y="640" font-family="Archivo,Helvetica,sans-serif" font-weight="900" font-size="64" fill="#FFFFFF" opacity=".75">${x.level}</text><text x="640" y="420" text-anchor="middle" font-family="Zen Kaku Gothic New,Hiragino Sans,sans-serif" font-weight="900" font-size="${x.title.length > 8 ? 104 : 132}" fill="#FFFFFF">${esc(x.title)}</text></svg>`);
 function nextLesson() {
   const all = DB.lessons, p = x => prog(x.id), lastDone = all.reduce((k, x, i) => p(x).done ? i : k, -1);
   return all.find(x => p(x).step && !p(x).done) || all.slice(lastDone + 1).find(x => !p(x).done) || all.find(x => !p(x).done) || all[0];
@@ -315,33 +329,42 @@ function nextLesson() {
 /* 見本（?mihon=1）：許可のお願いを送った方に見せる。ログイン不要なので、許可をもらった方の音声（Podcast）は出さない（約束は「ログインした受講生だけ」）。受け取りにも行かない */
 const MIHON = /[?&]mihon=1/.test(location.search);
 if (MIHON) document.documentElement.classList.add("mihon");
-let route = () => {};
-fetch("/jp/data/shadowing.json").then(r => r.json()).then(a => {
-  DB = {lessons: a.filter(x => !real(x))};
+let route = () => {}, net = "wait";   // net：入口の返事（wait＝待っている・lock＝コードがまだ・fail＝つながらない・ok）
+/* 自作の回は 2026-12-27 に外した（kimi「過去のやつは全て削除・新しい podcast だけ」）。data/shadowing.json は見本の画面（?mihon=1）の1本だけ */
+(MIHON ? fetch("/jp/data/shadowing.json").then(r => r.json()) : Promise.resolve([])).then(a => {
+  DB = {lessons: a};
   route = () => { const x = DB.lessons.find(l => l.id === location.hash.slice(1)); x ? open(x) : home(); };
   const today = /[?&]today=1/.test(location.search), go1 = () => { if (today) { const x = nextLesson(); history.replaceState(null, "", location.pathname + (x ? "#" + x.id : "")); } route(); };
-  window.onhashchange = () => route();
+  window.onhashchange = () => { if (jpKey() && !MIHON) { useKey().then(() => home()); return; } route(); };   // 開いたままの画面で、専用リンクを押した時
   if (!store.get().intro) $("#intro").hidden = false;
   go1(); if (MIHON) return;
-  apCall("jpShadow", {kind: "list"}).then(r => {   // コードを入れた人だけ、本物の音声の回が増える
-    const d = r.data || {}; $("#jcode").hidden = !!d.ok; addReal(d.lessons || []);
+  apCall("jpShadow", {kind: "list"}).then(async r => {   // コードを入れた人だけ、本物の音声の回が増える
+    const d = r.data || {};
+    if (d.ok) { try { sessionStorage.removeItem("jp_shadowkey"); } catch (e) {} }
+    if (d.ok || !(await useKey()) && !DB.lessons.some(real)) { $("#jcode").hidden = !!d.ok; addReal(d.lessons || []); }
+    net = DB.lessons.length ? "ok" : "lock";
     if (!L || $("#lesson").hidden) route();   // 練習の途中なら、画面は変えない
-  }).catch(() => {});   // 入口につながらない時は、自作の回だけ
+  }).catch(() => { net = "fail"; if (!DB.lessons.length) home(); });
 });
 $("#howto").onclick = () => { $("#intro").hidden = false; };
 $("#introOk").onclick = () => { $("#intro").hidden = true; store.set(s => s.intro = 1); };
 function home() {
   stop(); $("#lesson").hidden = true; $("#home").hidden = false;
-  const nx = nextLesson(), lvs = LVS.filter(k => DB.lessons.some(x => x.level === k));
+  const nx = nextLesson(), has = LVS.filter(k => DB.lessons.some(x => x.level === k)), lvs = MIHON || !has.length || has.includes("N4") ? has : [LOW, ...has];
   if (!lvs.includes(lv)) lv = nx ? nx.level : lvs[0];
   $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>${k[0] === "N" ? "JLPT" : "本物 真实"}</small></button>`).join("");
   $("#lvnote").textContent = MIHON ? "見本です。実際の教材では、ご本人の音声に日本語の字幕と中国語の訳を付け、お名前と番組へのリンクを出します。見られるのはログインした受講生だけです。" : DB.lessons.some(x => x.level === lv && real(x)) ? "「本物」「動画」は、作った人の許可をもらって使っています。外に出さないでください。标有「本物」「動画」的内容已获得作者许可，请勿外传。" : "";
+  $("#lvs").hidden = !lvs.length;
+  const say = !lvs.length ? {wait: "読み込んでいます… 正在加载…", lock: "スクールから届いた専用リンクを開くか、下にコードを入れてください。<br>请打开学校发来的专用链接，或在下方输入验证码。", fail: "つながりませんでした。少し待って、開き直してください。<br>连接失败，请稍后重新打开。"}[net] || ""
+    : lv === LOW ? "N5・N4の回は、まだありません。先に、N3の短い昔話を、ゆっくり聞いてみましょう。<br>目前还没有N5、N4的内容。可以先慢慢听N3的短篇故事。" : "";
   $("#credits").textContent = [...new Set(DB.lessons.filter(x => x.level === lv && x.credit).map(x => x.credit))].join(" / ");
-  $("#sh-list").innerHTML = DB.lessons.filter(x => x.level === lv).map((x, i) => {
+  $("#sh-list").innerHTML = say ? `<p class="say" role="status">${say}</p>${lv === LOW && lvs.length ? `<button class="fwd press" data-lv="N3"><span>N3を見る 查看N3</span>${icon("chev")}</button>` : ""}` : DB.lessons.filter(x => x.level === lv).map((x, i) => {
     const p = prog(x.id), st = p.done ? icon("check") : (p.step || p.heard ? `${(p.step || 0) + 1} / 2` : "") + icon("chev"), cls = p.done ? " done" : x === nx ? " next" : "";
-    return `<a class="vid th press${cls}" data-id="${x.id}" href="#${x.id}"><span class="ph"><img src="${thumb(x)}" alt="" width="1280" height="720">${cls === " next" ? "<b>つづき 继续</b>" : ""}</span><span class="cap"><span class="n">${i + 1}</span><span class="t">${esc(x.title)}<small>${x.lines.length}文${x.youtube ? " ・ 動画 视频" : x.audio ? " ・ 本物 真实" : ""}</small></span><span class="st">${st}</span></span></a>`;
+    return `<a class="vid th press${cls}" data-id="${x.id}" href="#${x.id}"><span class="ph"><img src="${thumb(x)}" alt="" width="1280" height="720" loading="lazy" decoding="async">${cls === " next" ? "<b>つづき 继续</b>" : ""}</span><span class="cap"><span class="n">${i + 1}</span><span class="t">${esc(x.title)}<small>${x.lines.length}文${x.youtube ? " ・ 動画 视频" : x.audio ? " ・ 本物 真实" : ""}</small></span><span class="st">${st}</span></span></a>`;
   }).join("");
 }
+$("#sh-list").onclick = e => { const b = e.target.closest("button[data-lv]"); if (b) { lv = b.dataset.lv; home(); window.scrollTo(0, 0); } };
+$("#sh-list").addEventListener("error", e => { const a = e.target.closest && e.target.closest("[data-id]"), x = a && DB.lessons.find(l => l.id === a.dataset.id); if (x && e.target.dataset.c !== "1") { e.target.dataset.c = "1"; e.target.src = card(x); } }, true);   // 絵が読めない時
 $("#lvs").onclick = e => { const b = e.target.closest("[data-lv]"); if (b) { lv = b.dataset.lv; home(); } };
 function open(x) { stop(); L = x; lv = x.level; prepare(x); $("#home").hidden = true; $("#lesson").hidden = false; go(Math.min(prog(L.id).step || 0, 1)); window.scrollTo(0, 0); }
 function stop() { playing = false; sayStop(); document.querySelectorAll(".jl.on").forEach(b => b.classList.remove("on")); paintPlay(); }
