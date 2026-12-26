@@ -25,7 +25,7 @@
   var KIND = { rec: ["sp"], chunk: ["sp"], sp: ["sp"], speak: ["sp"], words: ["wd", "wn"], wordsTest: ["wd"], wd: ["wd"], mix: ["wd"], shadow: ["sh"], sh: ["sh"] };
 
   /* 何の画面か → 練習の名前（時間を分けて数える。団体のサイト engine.js と同じ wd/sp/sh/ad） */
-  var LASTK = { rec: "sp", chunk: "sp", words: "wd", wordsTest: "wd", shadow: "sh", adlib: "ad", exam: "sp" };
+  var LASTK = { rec: "sp", chunk: "sp", words: "wd", wordsTest: "wd", shadow: "sh", adlib: "ad", exam: "sp", speak: "sp" };
   /* 時間と「どこまで」を送る場所：本コースと J-PUSH（jpsh。2026-12-05：会社の人事が「いつ・何を・何分」を見る。ログインの画面にそう書いた） */
   function timed() { return !!O && (O.org === "honka" || O.org === "jpsh"); }
 
@@ -68,6 +68,7 @@
     var p = (location.pathname.slice(3)||"/"), v = function (id) { var e = document.getElementById(id); return e && !e.hidden; };
     if (/^\/words\//.test(p)) return "wd";
     if (/^\/shadowing\//.test(p)) return "sh";
+    if (/^\/jishu\//.test(p)) { var c = document.body.getAttribute("data-kind"); return c || ""; }   /* 今日の自習（日本語アプリ）：いまの段で分ける */
     if (O.org === "jpsh" && /^\/exam\//.test(p)) return /daily=writing/.test(location.search) ? "ad" : "sp";   /* J-PUSH：テスト＝sp・作文の添削＝ad */
     if (/^\/(index\.html)?$/.test(p)) return v("v-adlib") || v("v-fix") ? "ad" : "sp";
     return "";   /* 今日＆計画・試験など：滞在にだけ入る */
@@ -102,7 +103,7 @@
     if (!O) return;
     var d = today();
     if (what && LASTK[k] && timed()) { var x0 = S.days[d] = S.days[d] || { sp: 0, wd: 0, sh: 0, wn: 0 }; (x0.last = x0.last || {})[LASTK[k]] = String(what).slice(0, 40); save(); }   /* その練習で、今日最後にやった所 */
-    var ks = KIND[k] || (k === "exam" && O.org === "jpsh" ? ["sp"] : null); if (!ks) return;   /* J-PUSH のテストは sp（管理画面の「テスト」） */
+    var ks = KIND[k] || ((k === "exam" || k === "adlib") && O.org === "jpsh" ? ["sp"] : null); if (!ks) return;   /* J-PUSH のテストは sp（管理画面の「テスト」） */
     n = Math.max(0, Math.min(500, Number(n) || 1));
     var x = S.days[d] = S.days[d] || { sp: 0, wd: 0, sh: 0, wn: 0 };
     ks.forEach(function (key) { x[key] = (x[key] || 0) + n; });
@@ -167,7 +168,7 @@
     connecting = signIn()
       .then(function () { return S.linked === uid ? null : link({ sid: S.sid, name: S.name }); })
       .then(function () { ready = true; return pull(); })
-      .then(function () { saveMe(); watchInbox(); sendPlan(); sendVocab(); sendCleared(); pushNudge(); return push(); })
+      .then(function () { saveMe(); watchInbox(); sendPlan(); sendVocab(); sendCleared(); pullBox(); pushNudge(); return push(); })
       .catch(function (e) { connecting = null; if (/permission-denied/.test(e && e.code)) { S.linked = ""; save(); } warn(e); });   /* 名簿の uids が消えていた（契約の写し・取り込み）＝次はつなぎ直す */
     return connecting;
   }
@@ -179,6 +180,7 @@
     /* 今日の復習（録音）の章 {day, lv, ch:[…], label}（functions の speakDaily が毎晩書く・本コースだけ）。計画と録音のページ（/）が ap_today を読む */
     me().get().then(function (d) {
       var t = d.get("spToday") || null;
+      if (window.apFix && apFix.lessons && d.get("jp")) { apFix.lessons((d.get("jp") || {}).les || []); try { dispatchEvent(new Event("ap-today")); } catch (e) {} }   /* 日本語：先生が入れたレッスンの日（kanri の teacherJp）。復習の日は、ここから数える */
       cleared(d.get("cleared"));   /* 前の端末で章クリアした分も足す（名簿の cleared は足し合わせだけ＝減らさない） */
       /* 別の端末で入り直した時（2026-11-17）：自分の計画（plan）と単語テストの結果（vocab）も戻す＝もう一度聞かない。この端末に無い時だけ */
       try {
@@ -191,7 +193,7 @@
           localStorage.setItem("jp_vocab", JSON.stringify(v)); localStorage.setItem("jp_path", JSON.stringify(v.path || []));
           localStorage.setItem("jp_levelcheck", JSON.stringify({ g: "General", id: v.start, scores: [], date: v.at || "" })); localStorage.setItem("jpsh-words-course", v.start); moved = true;
         }
-        if (moved && /^\/start\//.test((location.pathname.slice(3)||"/")) && g.why) location.replace(localStorage.getItem("jp_vocab") ? "/" : "/jp/words/check.html?full=1");   /* 計画のページに飛ばされていた：戻した物に合わせて先へ */
+        if (moved && /^\/start\//.test((location.pathname.slice(3)||"/")) && g.why) location.replace((window.SITE || {}).jp ? (SITE.vocabTest && !localStorage.getItem("jp_vocab") ? "/jp/words/check.html?full=1" : "/jp/plan/") : localStorage.getItem("jp_vocab") ? "/" : "/jp/words/check.html?full=1");   /* 計画のページに飛ばされていた：戻した物に合わせて先へ */
       } catch (e) {}
       try { localStorage.setItem("jp_today", JSON.stringify(t)); } catch (e) {}
       window.dispatchEvent(new Event("ap-today"));
@@ -431,6 +433,7 @@
   /* 本コース（鍵 tok がある時）：添削は名簿の uids にこの端末が要る。同意（記録を送る）とは別に、まだならつないでから呼ぶ。
      「ログインしてから」（permission-denied）が返ったら、名簿の uids が消えていた＝つなぎ直して1回だけやり直す（2026-10-30） */
   function call(name, data) {
+    if (name === "jpReview" && data && !data.lang && window.apLang) data = Object.assign({ lang: window.apLang.get() }, data);   /* 添削の説明も、選んだ言葉で */
     var mustLink = function () { return O && O.org === "honka" && O.tok && S.sid && S.name; };
     var go = function () { return fb.functions(REGION).httpsCallable(name, name === "assess" ? { timeout: 300000 } : undefined)(data); };   /* assess は7分の話で長い。SDK の既定70秒で切らない（サーバーは300秒） */
     return (window.FB_CONFIG ? Promise.resolve() : js(BASE + "config.js")).then(function () {
@@ -503,7 +506,16 @@
     var j = JSON.stringify(S.cleared);
     me().update({ cleared: S.cleared, updatedAt: TS() }).then(function () { S.clearedSent = j; save(); }).catch(warn);
   }
-  var API = { start: start, mark: mark, words: words, plan: plan, vocab: vocab, cleared: cleared, profile: profile, settings: settings, inbox: openInbox, login: function () { if (O && cfg()) ask(true); }, call: call };
+  /* 復習の箱（日本語アプリ。fix.js）：書くで直された所を、パソコンとスマホで同じにする。1人1件・文字だけ（写真は入らない）。会社の担当者・幹部には見えない（firestore.rules の box）。2026-12-26 */
+  var boxT = null, boxNow = null;
+  function boxRef() { return me().collection("box").doc("fix"); }
+  function fixbox(o) { if (!O || O.org !== "jpsh" || !o) return; boxNow = o; if (!ready) return; clearTimeout(boxT); boxT = setTimeout(sendBox, 3000); }
+  function sendBox() { if (!boxNow || !ready) return; var j = JSON.stringify(boxNow); if (j.length > 400000 || j === S.boxSent) return; boxRef().set({ j: j, at: TS(), l: window.apLang ? window.apLang.get() : "zh" }).then(function () { S.boxSent = j; save(); }).catch(warn); }
+  function pullBox() {
+    if (!O || O.org !== "jpsh" || !window.apFix) return;
+    boxRef().get().then(function (d) { if (d.exists) { try { window.apFix.merge(JSON.parse(d.data().j)); } catch (e) { warn(e); } } boxNow = window.apFix.all(); sendBox(); }).catch(warn);
+  }
+  var API = { fixbox: fixbox, start: start, mark: mark, words: words, plan: plan, vocab: vocab, cleared: cleared, profile: profile, settings: settings, inbox: openInbox, login: function () { if (O && cfg()) ask(true); }, call: call };
   function run(a) { try { if (a && API[a[0]]) API[a[0]].apply(null, a.slice(1)); } catch (e) { warn(e); } }
   var q = window.aps || [];
   window.aps = { push: run };

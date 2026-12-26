@@ -9,7 +9,7 @@
   var el = new Audio(), seq = 0, tapped = false, done = null;
   var JA = /[\u3040-\u30ff\u4e00-\u9fff]/;   // 日本語（JPSH・2026-12-05）は端末の日本語の声。OpenAI の声は kanri の say が日本語の指示に替える
   function device(t) {
-    try { if (!("speechSynthesis" in window)) return end(); speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t), k = seq; u.lang = JA.test(t) ? "ja-JP" : "en-US"; u.rate = .9; u.onend = function () { if (k === seq) end(); }; speechSynthesis.speak(u); } catch (e) { end(); }
+    try { if (!("speechSynthesis" in window)) return end(); speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t), k = seq; u.lang = JA.test(t) ? "ja-JP" : "en-US"; u.rate = .9 * (window.apRate || 1); u.onend = function () { if (k === seq) end(); }; speechSynthesis.speak(u); } catch (e) { end(); }
   }
   function end() { var f = done; done = null; if (f) f(); }   // 読み終わり（apSay の2つ目。シャドーイングで「1回聞いた」に数える）
   el.onended = end;
@@ -20,14 +20,15 @@
   }
   ["click", "keydown"].forEach(function (k) { document.addEventListener(k, unlock, true); });
   window.apSayStop = function () { seq++; done = null; try { speechSynthesis.cancel(); } catch (e) {} el.pause(); };
-  window.apSay = function (t, onEnd) {
+  window.apSay = function (t, onEnd, b) {   // b＝2人目の声（日本語の会話の B）。window.apRate＝速さ（日本語のシャドーイング）
     t = String(t || "").replace(/\s+/g, " ").trim().slice(0, 300);
     if (!t || !tapped) return;   // まだ1回もタップしていない（開いた直後の自動の読み上げ）：Safari は OpenAI の声を止めて端末の古い声になるので、鳴らさない（2026-11-04）
     window.apSayStop(); done = onEnd || null;
     var n = seq, fell = false;
     var back = function (e) { if (fell || n !== seq || (e && e.name === "AbortError")) return; fell = true; device(t); };   // AbortError＝次の文に替わった
     el.onerror = back;
-    el.src = FN + "?v=3&t=" + encodeURIComponent(t);
+    el.src = FN + "?v=3&t=" + encodeURIComponent(t) + (b && JA.test(t) ? "&b=1" : "");
+    el.defaultPlaybackRate = el.playbackRate = window.apRate || 1;
     var p = el.play(); if (p && p.catch) p.catch(back);
   };
 })();

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n2","syncUrl":"","courses":[{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。メールや電話番号は聞きません。输入昵称即可开始。公司负责人可以看到您何时练习了什么、练习了多少分钟（显示昵称）。不会询问邮箱或电话号码。","code":false},"jp":true,"vocabTest":false};</script>
+<script>window.SITE={"id":"jpsh","domain":"study.apush.jp/jp","tourKey":"jpsh","login":true,"words":{"title":"A-PUSH Japanese 単語トレーニング","dir":"","index":false,"check":false,"default":"n5","syncUrl":"","courses":[{"g":"JLPT","id":"n5","t":"N5"},{"g":"JLPT","id":"n4","t":"N4"},{"g":"JLPT","id":"n3","t":"N3"},{"g":"JLPT","id":"n2","t":"N2"},{"g":"JLPT","id":"n1","t":"N1"}]},"links":{},"tours":null,"manifest":{"name":"A-PUSH -Japanese Program-","short":"A-PUSH Japanese","description":"A-PUSH -Japanese Program- の日本語の練習（計画・シャドーイング・単語・テスト・作文の添削）。","start_url":"/jp/?from=home","color":"#F4F4F5"},"exams":[{"id":"bjt","bank":true,"title":"BJT 形式","desc":"10分トレーニング・ショートタイムチャレンジ・パート別（聴解・聴読解・読解）"},{"id":"n5","title":"N5 約25分","minutes":25},{"id":"n4","title":"N4 約30分","minutes":30},{"id":"n3","title":"N3 約40分","minutes":40},{"id":"n2","title":"N2 約50分","minutes":50},{"id":"n1","title":"N1 約60分","minutes":60}],"daily":true,"free":null,"org":"jpsh","join":{"title":"A-PUSH -Japanese Program-","note":"ニックネームを入れてはじめます。会社の方には、いつ・何を・何分練習したかが、ニックネームと一緒に見えます。メールや電話番号は聞きません。输入昵称即可开始。公司负责人可以看到您何时练习了什么、练习了多少分钟（显示昵称）。不会询问邮箱或电话号码。","code":false},"jp":true,"vocabTest":false};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4F4F5">
@@ -15,7 +15,7 @@
 <script>/* 生徒用：ログインしていなければトップへ */try{if(!JSON.parse(localStorage.getItem("jp_pass"))&&!JSON.parse(localStorage.getItem("jp_tcode")))location.replace("/jp/");}catch(e){location.replace("/jp/");}</script>
 <link rel="icon" href="/jp/favicon.png">
 <link rel="apple-touch-icon" href="/jp/apple-touch-icon.png">
-<title>学习方法｜A-PUSH</title>
+<title>使い方｜A-PUSH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
@@ -86,15 +86,82 @@
 .hw.sp h3{font-size:clamp(16px,4.9cqi,42px)}
 .hw-ph{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border:1px solid var(--line2);border-radius:3cqi}
 .hw-ph.pe{aspect-ratio:auto;height:auto;border:0}   /* 人の写真は切らずに元の形（2026-11-20 kimi） */
+/* 日本語アプリのスライド（使い方・コースの説明）：訳が下に付くので、見出しは少し小さく、説明は読みやすい大きさに */
+.hw h3{font-size:clamp(20px,5.6cqi,46px)}
+.hw p{font-size:clamp(14px,3cqi,20px)}
+.hw-3 div{font-size:clamp(12px,2.7cqi,18px)}
+.hw-n.md{font-size:clamp(32px,9cqi,84px);letter-spacing:-.01em}.hw-n.md small{font-family:var(--fd);font-size:.4em;margin-left:.2em}
+.hw-n>.tl{font-size:clamp(12px,2.7cqi,18px)!important;color:var(--mute);margin-top:6px!important}
+.hw-s{color:var(--mute)}
+.hw-f{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 1.4cqi;font-weight:700;font-size:clamp(13px,3cqi,18px)}
+.hw-f li{display:flex;align-items:center}
+.hw-f span{display:inline-block;border:1px solid var(--line2);border-radius:3px;padding:.35em .6em}
+.hw-f li+li::before{content:"→";margin-right:1.4cqi;color:var(--mid)}
+.screen .sect{margin-top:26px}
+@media(min-width:1024px){.slides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.slides>.hw{min-height:27cqi}}
 </style>
+<script src="/jp/lang.js"></script>
 </head>
 <body data-tab="how">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="aplogo" viewBox="0 0 228.41 58.35"><polygon points="21.57 0 0 57.45 16.22 57.45 25.48 57.45 25.48 45.57 20.25 45.57 29.37 18.69 38.55 45.57 33.35 45.57 33.35 57.45 42.61 57.45 59.18 57.45 37.53 0 21.57 0"/><path d="M93.35.33h-20.4v28.56h-15v12.25h15v16.31h14.61v-16.31h5.63c12.49-.16,22.44-6.95,22.44-20.66v-.33C115.62,7.34,106.81.33,93.35.33ZM100.94,21.05c0,4.81-3.1,7.83-8.24,7.83h-5.14v-16h5.06c5.3,0,8.32,2.69,8.32,7.92v.25Z"/><path d="M215.36,12.4c-5.63,0-9.22,3.18-11.67,6.69V.33h-14.36v43.41c0-7.51-5.39-10.77-13.38-13.79-4.32-1.79-6.53-2.69-6.53-4.32v-.16c0-1.22,1.06-2.28,3.35-2.28,3.18,0,7.34,1.55,10.85,3.75l5.22-9.71c-4.9-3.18-10.69-4.73-16.16-4.73-9.63,0-16.4,5.3-16.4,14.2v.16c0,8,5.71,11.1,13.47,13.95,4.41,1.71,6.45,2.53,6.45,4.24v.16c0,1.39-1.14,2.45-3.59,2.45-3.92,0-8.49-1.79-12.81-4.81l-4.66,8.26V13.3h-14.36v26.03c0,4.08-2.2,6.28-5.3,6.28s-5.06-2.2-5.06-6.28V13.3h-14.36v30.44c0,8.98,4.81,14.61,13.06,14.61,5.63,0,9.22-3.18,11.67-6.69v5.79h14.36v-4.55c5.54,3.86,11.77,5.44,17.56,5.44,9.96,0,16.65-5.22,16.65-14.44v13.55h14.36v-26.03c0-4.08,2.2-6.28,5.3-6.28s5.06,2.2,5.06,6.28v26.03h14.36v-30.44c0-8.98-4.81-14.61-13.06-14.61Z"/></symbol></svg>
 
 <main class="screen">
-  <div class="nav"><span class="navl"><svg class="aplogo" viewBox="0 0 228.41 58.35" fill="currentColor" role="img" aria-label="A-PUSH"><use href="#aplogo"/></svg><span class="mini">学习方法</span></span></div>
-  <h1 class="large">学习方法</h1>
+  <div class="nav"><span class="navl"><svg class="aplogo" viewBox="0 0 228.41 58.35" fill="currentColor" role="img" aria-label="A-PUSH"><use href="#aplogo"/></svg><span class="mini">使い方</span></span></div>
+  <h1 class="large">使い方</h1>
+<!-- 使い方（日本語アプリ。2026-12-26 kimi「英会話と全く同じでよい」）：1枚に1つだけ・短い文。名前と数は計画の「今日の分」（jishu/today.js・set.json）と同じ。
+     訳は data/jp-i18n.json の「使い方」。文を直したら、そちらの同じ文も直す -->
+  <h2 class="sect">今日の分</h2>
   <div class="slides">
+    <div class="hw dk"><span class="hw-k"></span><h3>毎日、<em>「計画」</em>を開きます。</h3><p>今日やることが、上から順に出ます。</p></div>
+    <div class="hw"><span class="hw-k"></span><h3>今日の分は、<em>3つ</em>です。</h3><div class="hw-3"><div><b>復習</b>前の章</div><div><b>反射テスト</b>すぐ答える</div><div><b>今日の章</b>新しい章</div></div></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">復習</span><h3>前の章を、<em>もう一度</em>。</h3><span class="hw-n md">1・4・11・25<small>日後</small></span><p>習った日から数えます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">STEP 3　反射</span><h3>聞いたら、<em>すぐ</em>答えます。</h3><p>3秒までに、話し始めます。</p><p>習った章から、10問出ます。</p><p>まちがえた章は、もう一度練習します。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">今日の章</span><h3>新しい章は、<em>1日に1つ</em>。</h3><ol class="hw-f"><li><span>言葉</span></li><li><span>漢字</span></li><li><span>読む</span></li><li><span>聞く</span></li><li><span>STEP 1</span></li><li><span>STEP 2</span></li><li><span>書く</span></li></ol><p>できたら、✓ がつきます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">言葉</span><h3>先に、<em>言葉と文法</em>を見ます。</h3><p>意味と読み方を選びます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">漢字</span><h3>漢字は、<em>紙に</em>書きます。</h3><p>大きく、2回ずつ。</p><p>写真を入れると、AI が字を見ます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">読む</span><h3>読んで、<em>質問</em>に答えます。</h3><p>線のある言葉を押すと、意味が出ます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">聞く</span><h3>会話を<em>聞いて</em>、答えます。</h3><p>もう一度聞くこともできます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">STEP 1　型</span><h3>教科書を見ながら、<em>3回</em>言います。</h3><p>会話の型を、口で覚えます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">STEP 2　アドリブ</span><h3><em>自分のこと</em>を、答えます。</h3><p>AI が、文を直します。</p><p>直した文を、3回言います。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">書く</span><h3><em>紙とペン</em>で、書きます。</h3><ol class="hw-f"><li><span>パソコンで問題を見る</span></li><li><span>紙に書く</span></li><li><span>写真を入れる</span></li><li><span>AI が直す</span></li></ol><p>写真は、A-PUSH には残りません。</p></div>
+    <div class="hw"><span class="hw-k"></span><h3>まちがいは、<em>また出ます</em>。</h3><div class="hw-3 two"><div><b>字と言葉</b>単語の練習に入ります</div><div><b>文法</b>直した文を、声に出します</div></div></div>
+  </div>
+  <h2 class="sect">毎日の練習</h2>
+  <div class="slides">
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">単語</span><h3>単語は、<em>5つの箱</em>を進みます。</h3><span class="hw-n md">1・3・7・14・30<small>日後</small></span><p>正解すると、次の箱へ。</p><p>まちがえると、前の箱へもどります。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">単語</span><h3>朝、覚えます。夜、<em>もう一度</em>。</h3><p>次の日に、テストをします。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">シャドーイング</span><h3>聞いて、<em>まねて</em>言います。</h3><ol class="hw-f"><li><span>文を見て、3回聞く</span></li><li><span>声を録音する</span></li><li><span>聞いて、比べる</span></li></ol><p>この録音は、送りません。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">テスト</span><h3>今日のことを、<em>話します</em>。</h3><p>書くこともできます。</p><p>AI が、直した文を見せます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">テスト</span><h3>試験の形で、<em>力</em>を見ます。</h3><div class="hw-3 two"><div><b>JLPT</b>N5〜N1</div><div><b>BJT</b>10分から</div></div><p>点は、目安です。</p></div>
+  </div>
+  <h2 class="sect">カレンダーとゴール</h2>
+  <div class="slides">
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">カレンダー</span><h3>できた日に、<em>色</em>がつきます。</h3><p>続けた日の数も、出ます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">ゴール</span><h3>ゴールは、<em>自分で</em>決めます。</h3><div class="hw-3"><div><b>毎日</b>練習の数</div><div><b>今月</b>やりたいこと</div><div><b>3ヶ月</b>なりたい自分</div></div><p>「計画」の下で、変えられます。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">カレンダー</span><h3>練習の<em>時間</em>も、決めます。</h3><p>自分のカレンダーに入れられます。</p></div>
+  </div>
+  <h2 class="sect">レッスンとコーチ</h2>
+  <div class="slides">
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">ネイティブレッスン</span><h3>レッスンは、<em>話すだけ</em>。</h3><span class="hw-n md">2<small>回／週</small></span><p>1回、50分です。N2 は60分です。</p><p>ネイティブの先生と話します。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">自習</span><h3>知識と書くことは、<em>自習</em>で。</h3><span class="hw-n md">2<small>時間／日</small></span><p>1日に、約2時間です。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">N5〜N3 の2時間</span><h3>半分より多く、<em>話します</em>。</h3><div class="hw-3 two"><div><b>30分</b>STEP 1　型</div><div><b>30分</b>STEP 2　アドリブ</div><div><b>30分</b>STEP 3　反射</div><div><b>15分</b>言葉・漢字</div><div><b>15分</b>書く</div></div></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">N2・N1 の2時間</span><h3><em>知識</em>が、ふえます。</h3><div class="hw-3 two"><div><b>15分</b>STEP 1　型</div><div><b>10分</b>STEP 2　アドリブ</div><div><b>15分</b>STEP 3　反射</div><div><b>30分</b>言葉・漢字</div><div><b>30分</b>読む・聞く</div><div><b>20分</b>書く</div></div></div>
+    <div class="hw"><span class="hw-k"></span><h3>いそがしい日は、<em>10分</em>。</h3><p>0分の日を、作りません。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">コーチ</span><h3>コーチと、<em>進め方</em>を決めます。</h3><p>こまった時は、コーチに聞きます。</p></div>
+  </div>
+  <h2 class="sect">お知らせとアプリ</h2>
+  <div class="slides">
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">通知</span><h3>復習の日を、<em>お知らせ</em>します。</h3><ol class="hw-f"><li><span>「はい」を押す</span></li><li><span>「許可」を押す</span></li></ol><p>iPhone は、先にアプリにします。</p></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">iPhone</span><h3>ホーム画面に、<em>追加</em>します。</h3><ol class="hw-f"><li><span>共有ボタンを押す</span></li><li><span>「ホーム画面に追加」</span></li><li><span>「追加」</span></li></ol></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">Android</span><h3>ホーム画面に、<em>追加</em>します。</h3><ol class="hw-f"><li><span>右上の ⋮ を押す</span></li><li><span>「アプリをインストール」</span></li></ol></div>
+    <div class="hw"><span class="hw-k"></span><span class="hw-s">生徒ID</span><h3><em>生徒ID</em>を、残してください。</h3><p>スマホをかえた時に、使います。</p></div>
+    <div class="hw dk"><span class="hw-k"></span><h3>毎日、<em>声</em>に出しましょう。</h3><a class="hw-btn" href="/jp/plan/">今日の分へ</a></div>
+  </div>
+  <div class="crs-wrap">
+  <a class="crs-book" href="/jp/course/">コースの説明</a>
+  <details class="crs">
+    <summary>なぜ、話せないのか</summary>
+    <div class="slides">
 <div class="hw dk" role="group" aria-roledescription="スライド"><span class="hw-k"></span><h3>为什么学了很久日语，<br>还是<em>开不了口</em>？</h3></div>
 <div class="hw" role="group" aria-roledescription="スライド"><span class="hw-k"></span><h3>一直在学<em>知识</em>，<br>却没练过怎么用。</h3>
   <ol class="hw-f"><li><span>讲解语法</span></li><li><span>句型操练</span></li><li><span>背单词和汉字</span></li><li><span>笔试</span></li></ol>
@@ -113,6 +180,8 @@
 <div class="hw" role="group" aria-roledescription="スライド"><span class="hw-k"></span><h3>已有 N1・N2，<br><em>同样</em>有效。</h3><p>这套方法作用于语言的感觉和画面。知识越多，越能变成真正的日语能力。</p></div>
 <div class="hw dk" role="group" aria-roledescription="スライド"><span class="hw-k"></span><span class="hw-n">A-PUSH</span><h3>会说的你，<em>我们全力以赴</em>。</h3></div>
 
+    </div>
+  </details>
   </div>
 
 </main>
@@ -135,6 +204,7 @@
 })();
 </script>
 <script src="/jp/activity.js"></script>
+<script src="/jp/say.js"></script><script src="/jp/install.js" defer></script>
 
 <script src="/jp/ui.js" defer></script>
 </body>
