@@ -437,7 +437,7 @@ const tapPlay = (box, btn) => { box.onclick = () => btn.click(); box.onkeydown =
 /* ボタンの下の小さい字：選んだ言葉（英・中・韓） */
 const EN = (() => { try { return localStorage.getItem("jp_lang") === "en"; } catch (e) { return false; } })(), W3 = (zh, ko, en) => EN ? en : TL === "ko" ? ko : zh, W = (...a) => `<small>${W3(...a)}</small>`;
 function paintPlay() {   /* ボタンの見た目を、今の状態に合わせる（1文だけ鳴らしている間も「止める」） */
-  const b = $("#jpp"), on = playing || one; if (!b) return;
+  const b = $("#jpp"), on = playing || one; if (!b || !L) return;
   if (b.dataset.on !== String(on)) { b.dataset.on = on; b.innerHTML = icon(on ? "pause" : "play") + (on ? `<span>止める${W("暂停", "멈춤", "Stop")}</span>` : `<span>再生${W("播放", "재생", "Play")}</span>`); b.setAttribute("aria-label", on ? "止める 暂停" : "再生 播放"); }
   b.disabled = $("#jagain").disabled = $("#jseek").disabled = !ready;
   $("#jback").disabled = !ready || PI < 1; $("#jnext").disabled = !ready || PI >= L.lines.length - 1;
