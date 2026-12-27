@@ -19966,7 +19966,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B1-1.jpg"
+   "thumb": "thumbs/B1-1.jpg",
+   "level2": 4,
+   "score": 5.86
   },
   {
    "id": "B1-2",
@@ -20240,7 +20242,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B1-2.jpg"
+   "thumb": "thumbs/B1-2.jpg",
+   "level2": 4,
+   "score": 6.24
   },
   {
    "id": "B2-1",
@@ -20518,7 +20522,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B2-1.jpg"
+   "thumb": "thumbs/B2-1.jpg",
+   "level2": 5,
+   "score": 8.87
   },
   {
    "id": "B2-2",
@@ -20784,7 +20790,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B2-2.jpg"
+   "thumb": "thumbs/B2-2.jpg",
+   "level2": 5,
+   "score": 6.77
   },
   {
    "id": "B2-3",
@@ -21076,7 +21084,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B2-3.jpg"
+   "thumb": "thumbs/B2-3.jpg",
+   "level2": 5,
+   "score": 8.11
   },
   {
    "id": "B3-1",
@@ -21360,7 +21370,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B3-1.jpg"
+   "thumb": "thumbs/B3-1.jpg",
+   "level2": 3,
+   "score": 3.95
   },
   {
    "id": "B3-2",
@@ -21656,7 +21668,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B3-2.jpg"
+   "thumb": "thumbs/B3-2.jpg",
+   "level2": 5,
+   "score": 8.98
   },
   {
    "id": "B3-3",
@@ -21976,7 +21990,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B3-3.jpg"
+   "thumb": "thumbs/B3-3.jpg",
+   "level2": 5,
+   "score": 8.71
   },
   {
    "id": "B4-1",
@@ -22236,7 +22252,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B4-1.jpg"
+   "thumb": "thumbs/B4-1.jpg",
+   "level2": 4,
+   "score": 6.07
   },
   {
    "id": "B4-2",
@@ -22544,7 +22562,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B4-2.jpg"
+   "thumb": "thumbs/B4-2.jpg",
+   "level2": 5,
+   "score": 9.47
   },
   {
    "id": "B4-3",
@@ -22816,7 +22836,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B4-3.jpg"
+   "thumb": "thumbs/B4-3.jpg",
+   "level2": 4,
+   "score": 5.78
   },
   {
    "id": "B5-1",
@@ -23094,7 +23116,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B5-1.jpg"
+   "thumb": "thumbs/B5-1.jpg",
+   "level2": 5,
+   "score": 10.01
   },
   {
    "id": "B5-2",
@@ -23372,7 +23396,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B5-2.jpg"
+   "thumb": "thumbs/B5-2.jpg",
+   "level2": 5,
+   "score": 6.89
   },
   {
    "id": "B5-3",
@@ -23658,7 +23684,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B5-3.jpg"
+   "thumb": "thumbs/B5-3.jpg",
+   "level2": 5,
+   "score": 6.5
   },
   {
    "id": "B6-1",
@@ -23978,7 +24006,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B6-1.jpg"
+   "thumb": "thumbs/B6-1.jpg",
+   "level2": 5,
+   "score": 11.42
   },
   {
    "id": "B6-2",
@@ -24268,7 +24298,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B6-2.jpg"
+   "thumb": "thumbs/B6-2.jpg",
+   "level2": 5,
+   "score": 12.06
   },
   {
    "id": "B6-3",
@@ -24594,7 +24626,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B6-3.jpg"
+   "thumb": "thumbs/B6-3.jpg",
+   "level2": 5,
+   "score": 9.8
   },
   {
    "id": "B7-1",
@@ -24796,7 +24830,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B7-1.jpg"
+   "thumb": "thumbs/B7-1.jpg",
+   "level2": 5,
+   "score": 8.99
   },
   {
    "id": "B7-2",
@@ -25068,7 +25104,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B7-2.jpg"
+   "thumb": "thumbs/B7-2.jpg",
+   "level2": 4,
+   "score": 5.31
   },
   {
    "id": "B7-3",
@@ -25286,7 +25324,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B7-3.jpg"
+   "thumb": "thumbs/B7-3.jpg",
+   "level2": 4,
+   "score": 6.0
   },
   {
    "id": "B8-1",
@@ -25564,7 +25604,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B8-1.jpg"
+   "thumb": "thumbs/B8-1.jpg",
+   "level2": 5,
+   "score": 6.93
   },
   {
    "id": "B8-2",
@@ -25854,7 +25896,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B8-2.jpg"
+   "thumb": "thumbs/B8-2.jpg",
+   "level2": 5,
+   "score": 6.72
   },
   {
    "id": "B8-3",
@@ -26108,7 +26152,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B8-3.jpg"
+   "thumb": "thumbs/B8-3.jpg",
+   "level2": 5,
+   "score": 7.52
   },
   {
    "id": "B9-1",
@@ -26382,7 +26428,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B9-1.jpg"
+   "thumb": "thumbs/B9-1.jpg",
+   "level2": 5,
+   "score": 7.45
   },
   {
    "id": "B9-2",
@@ -26656,7 +26704,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B9-2.jpg"
+   "thumb": "thumbs/B9-2.jpg",
+   "level2": 5,
+   "score": 7.56
   },
   {
    "id": "B9-3",
@@ -26904,7 +26954,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B9-3.jpg"
+   "thumb": "thumbs/B9-3.jpg",
+   "level2": 4,
+   "score": 4.82
   },
   {
    "id": "B10-1",
@@ -27200,7 +27252,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B10-1.jpg"
+   "thumb": "thumbs/B10-1.jpg",
+   "level2": 4,
+   "score": 6.39
   },
   {
    "id": "B10-2",
@@ -27520,7 +27574,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B10-2.jpg"
+   "thumb": "thumbs/B10-2.jpg",
+   "level2": 5,
+   "score": 6.88
   },
   {
    "id": "B10-3",
@@ -27810,7 +27866,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/B10-3.jpg"
+   "thumb": "thumbs/B10-3.jpg",
+   "level2": 4,
+   "score": 5.88
   },
   {
    "id": "T1-1",
@@ -28486,7 +28544,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T1-1.jpg"
+   "thumb": "thumbs/T1-1.jpg",
+   "level2": 5,
+   "score": 7.62
   },
   {
    "id": "T1-2",
@@ -29142,7 +29202,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T1-2.jpg"
+   "thumb": "thumbs/T1-2.jpg",
+   "level2": 5,
+   "score": 7.53
   },
   {
    "id": "T2-1",
@@ -29722,7 +29784,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T2-1.jpg"
+   "thumb": "thumbs/T2-1.jpg",
+   "level2": 5,
+   "score": 8.13
   },
   {
    "id": "T2-2",
@@ -30494,7 +30558,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T2-2.jpg"
+   "thumb": "thumbs/T2-2.jpg",
+   "level2": 5,
+   "score": 6.52
   },
   {
    "id": "T3-1",
@@ -31204,7 +31270,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T3-1.jpg"
+   "thumb": "thumbs/T3-1.jpg",
+   "level2": 4,
+   "score": 5.92
   },
   {
    "id": "T3-2",
@@ -31684,7 +31752,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T3-2.jpg"
+   "thumb": "thumbs/T3-2.jpg",
+   "level2": 4,
+   "score": 5.07
   },
   {
    "id": "T4-1",
@@ -32396,7 +32466,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T4-1.jpg"
+   "thumb": "thumbs/T4-1.jpg",
+   "level2": 5,
+   "score": 7.82
   },
   {
    "id": "T4-2",
@@ -33044,7 +33116,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T4-2.jpg"
+   "thumb": "thumbs/T4-2.jpg",
+   "level2": 5,
+   "score": 8.94
   },
   {
    "id": "T5-1",
@@ -33684,7 +33758,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T5-1.jpg"
+   "thumb": "thumbs/T5-1.jpg",
+   "level2": 3,
+   "score": 3.02
   },
   {
    "id": "T5-2",
@@ -34204,7 +34280,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T5-2.jpg"
+   "thumb": "thumbs/T5-2.jpg",
+   "level2": 4,
+   "score": 4.34
   },
   {
    "id": "T6-1",
@@ -34874,7 +34952,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T6-1.jpg"
+   "thumb": "thumbs/T6-1.jpg",
+   "level2": 4,
+   "score": 5.75
   },
   {
    "id": "T6-2",
@@ -35706,7 +35786,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T6-2.jpg"
+   "thumb": "thumbs/T6-2.jpg",
+   "level2": 4,
+   "score": 5.24
   },
   {
    "id": "T7-1",
@@ -36328,7 +36410,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T7-1.jpg"
+   "thumb": "thumbs/T7-1.jpg",
+   "level2": 4,
+   "score": 4.99
   },
   {
    "id": "T7-2",
@@ -36888,7 +36972,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T7-2.jpg"
+   "thumb": "thumbs/T7-2.jpg",
+   "level2": 3,
+   "score": 2.89
   },
   {
    "id": "T8-1",
@@ -37540,7 +37626,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T8-1.jpg"
+   "thumb": "thumbs/T8-1.jpg",
+   "level2": 3,
+   "score": 3.6
   },
   {
    "id": "T8-2",
@@ -38162,7 +38250,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T8-2.jpg"
+   "thumb": "thumbs/T8-2.jpg",
+   "level2": 3,
+   "score": 3.35
   },
   {
    "id": "T9-2",
@@ -38672,7 +38762,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T9-2.jpg"
+   "thumb": "thumbs/T9-2.jpg",
+   "level2": 3,
+   "score": 3.17
   },
   {
    "id": "T10-1",
@@ -39496,7 +39588,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T10-1.jpg"
+   "thumb": "thumbs/T10-1.jpg",
+   "level2": 4,
+   "score": 6.41
   },
   {
    "id": "T10-2",
@@ -39958,7 +40052,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/T10-2.jpg"
+   "thumb": "thumbs/T10-2.jpg",
+   "level2": 3,
+   "score": 3.52
   },
   {
    "id": "H1-1",
@@ -40694,7 +40790,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H1-1.jpg"
+   "thumb": "thumbs/H1-1.jpg",
+   "level2": 3,
+   "score": 3.86
   },
   {
    "id": "H1-2",
@@ -41052,7 +41150,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H1-2.jpg"
+   "thumb": "thumbs/H1-2.jpg",
+   "level2": 4,
+   "score": 5.08
   },
   {
    "id": "H1-3",
@@ -41412,7 +41512,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H1-3.jpg"
+   "thumb": "thumbs/H1-3.jpg",
+   "level2": 5,
+   "score": 7.4
   },
   {
    "id": "H2-1",
@@ -41818,7 +41920,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H2-1.jpg"
+   "thumb": "thumbs/H2-1.jpg",
+   "level2": 3,
+   "score": 3.06
   },
   {
    "id": "H2-2",
@@ -42176,7 +42280,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H2-2.jpg"
+   "thumb": "thumbs/H2-2.jpg",
+   "level2": 1,
+   "score": 1.17
   },
   {
    "id": "H2-3",
@@ -42552,7 +42658,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H2-3.jpg"
+   "thumb": "thumbs/H2-3.jpg",
+   "level2": 2,
+   "score": 2.63
   },
   {
    "id": "H3-1",
@@ -42838,7 +42946,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H3-1.jpg"
+   "thumb": "thumbs/H3-1.jpg",
+   "level2": 5,
+   "score": 7.25
   },
   {
    "id": "H3-2",
@@ -43244,7 +43354,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H3-2.jpg"
+   "thumb": "thumbs/H3-2.jpg",
+   "level2": 5,
+   "score": 7.29
   },
   {
    "id": "H3-3",
@@ -43686,7 +43798,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H3-3.jpg"
+   "thumb": "thumbs/H3-3.jpg",
+   "level2": 4,
+   "score": 6.25
   },
   {
    "id": "H4-1",
@@ -44248,7 +44362,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H4-1.jpg"
+   "thumb": "thumbs/H4-1.jpg",
+   "level2": 3,
+   "score": 3.8
   },
   {
    "id": "H4-2",
@@ -44636,7 +44752,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H4-2.jpg"
+   "thumb": "thumbs/H4-2.jpg",
+   "level2": 4,
+   "score": 5.0
   },
   {
    "id": "H4-3",
@@ -44976,7 +45094,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H4-3.jpg"
+   "thumb": "thumbs/H4-3.jpg",
+   "level2": 4,
+   "score": 4.73
   },
   {
    "id": "H5-1",
@@ -45310,7 +45430,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H5-1.jpg"
+   "thumb": "thumbs/H5-1.jpg",
+   "level2": 4,
+   "score": 6.1
   },
   {
    "id": "H5-2",
@@ -45746,7 +45868,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H5-2.jpg"
+   "thumb": "thumbs/H5-2.jpg",
+   "level2": 5,
+   "score": 6.87
   },
   {
    "id": "H5-3",
@@ -46128,7 +46252,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H5-3.jpg"
+   "thumb": "thumbs/H5-3.jpg",
+   "level2": 4,
+   "score": 5.3
   },
   {
    "id": "H6-1",
@@ -46510,7 +46636,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H6-1.jpg"
+   "thumb": "thumbs/H6-1.jpg",
+   "level2": 5,
+   "score": 8.23
   },
   {
    "id": "H6-2",
@@ -46922,7 +47050,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H6-2.jpg"
+   "thumb": "thumbs/H6-2.jpg",
+   "level2": 5,
+   "score": 8.11
   },
   {
    "id": "H6-3",
@@ -47286,7 +47416,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H6-3.jpg"
+   "thumb": "thumbs/H6-3.jpg",
+   "level2": 5,
+   "score": 11.01
   },
   {
    "id": "H7-1",
@@ -47794,7 +47926,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H7-1.jpg"
+   "thumb": "thumbs/H7-1.jpg",
+   "level2": 5,
+   "score": 10.11
   },
   {
    "id": "H7-2",
@@ -48188,7 +48322,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H7-2.jpg"
+   "thumb": "thumbs/H7-2.jpg",
+   "level2": 4,
+   "score": 6.23
   },
   {
    "id": "H7-3",
@@ -48528,7 +48664,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H7-3.jpg"
+   "thumb": "thumbs/H7-3.jpg",
+   "level2": 5,
+   "score": 6.71
   },
   {
    "id": "H8-1",
@@ -48856,7 +48994,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H8-1.jpg"
+   "thumb": "thumbs/H8-1.jpg",
+   "level2": 5,
+   "score": 6.61
   },
   {
    "id": "H8-2",
@@ -49184,7 +49324,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H8-2.jpg"
+   "thumb": "thumbs/H8-2.jpg",
+   "level2": 5,
+   "score": 7.37
   },
   {
    "id": "H8-3",
@@ -49530,7 +49672,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H8-3.jpg"
+   "thumb": "thumbs/H8-3.jpg",
+   "level2": 5,
+   "score": 7.62
   },
   {
    "id": "H9-1",
@@ -50002,7 +50146,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H9-1.jpg"
+   "thumb": "thumbs/H9-1.jpg",
+   "level2": 5,
+   "score": 7.55
   },
   {
    "id": "H9-2",
@@ -50522,7 +50668,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H9-2.jpg"
+   "thumb": "thumbs/H9-2.jpg",
+   "level2": 5,
+   "score": 7.8
   },
   {
    "id": "H9-3",
@@ -51018,7 +51166,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H9-3.jpg"
+   "thumb": "thumbs/H9-3.jpg",
+   "level2": 4,
+   "score": 5.79
   },
   {
    "id": "H10-1",
@@ -51370,7 +51520,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H10-1.jpg"
+   "thumb": "thumbs/H10-1.jpg",
+   "level2": 3,
+   "score": 3.43
   },
   {
    "id": "H10-2",
@@ -51812,7 +51964,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H10-2.jpg"
+   "thumb": "thumbs/H10-2.jpg",
+   "level2": 4,
+   "score": 4.14
   },
   {
    "id": "H10-3",
@@ -52122,7 +52276,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H10-3.jpg"
+   "thumb": "thumbs/H10-3.jpg",
+   "level2": 4,
+   "score": 6.03
   },
   {
    "id": "H11-1",
@@ -52588,7 +52744,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H11-1.jpg"
+   "thumb": "thumbs/H11-1.jpg",
+   "level2": 3,
+   "score": 3.61
   },
   {
    "id": "H11-2",
@@ -52886,7 +53044,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H11-2.jpg"
+   "thumb": "thumbs/H11-2.jpg",
+   "level2": 4,
+   "score": 6.08
   },
   {
    "id": "H11-3",
@@ -53310,7 +53470,9 @@
      "ja": ""
     }
    ],
-   "thumb": "thumbs/H11-3.jpg"
+   "thumb": "thumbs/H11-3.jpg",
+   "level2": 4,
+   "score": 4.02
   }
  ]
 }
