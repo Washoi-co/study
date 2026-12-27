@@ -251,7 +251,7 @@ html,body{background:var(--card)}
 .st3 .on+*::before{background:var(--ink)}
 .st3 .now{color:var(--ink)}
 .st3 .now i{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.fwd .lk{display:block;text-align:left;margin-top:2px;font-size:12px;font-weight:700;white-space:normal}
+.fwd .lk{display:block;text-align:left;margin:2px 0 0;font-size:12px;font-weight:700;white-space:normal}
 .fwd:disabled{cursor:not-allowed}
 @media (min-width:1024px){.player:not(.vert){width:min(100%,max(420px,(100vh - 440px)*16/9));margin-left:auto;margin-right:auto}}   /* パソコン：下のボタンまで1画面に入る大きさ */
 @media (min-width:1024px){#ytbox:not([hidden]){width:min(100%,max(420px,(100vh - 560px)*16/9))}#ytbox:not([hidden])~#panel .player{width:100%;min-height:104px}}
@@ -308,6 +308,8 @@ function clip(s, e, cb) {
 }
 /* 音の用意。押した時に受け取ると iPhone は鳴らさないので、回を開いた時に受け取っておく */
 const WAIT = "音を用意しています… 正在准备音频…", NG = "音を用意できませんでした。一覧にもどって、もう一度開いてください。音频加载失败，请返回列表重新打开。";
+/* YouTube の自動の吹き替えが付いている動画（dub）：日本語でない声が出る事がある */
+const DUB = "日本語の声でない時は、動画の歯車（設定）→「音声トラック」→「日本語」。如果声音不是日语，请点视频的齿轮（设置）→“音轨”→“日语”。";
 const YTN = "動画が動かない時は、動画を1回押してください。如果视频没有播放，请点一下视频。";
 let msg = "";
 function wait(t) { msg = t; const w = $("#jwait"); if (w) w.textContent = t; paintPlay(); }
@@ -319,7 +321,7 @@ async function prepare(x) {
       if (!got.has(x.id)) { const d = (await apCall("jpShadow", {kind: "audio", id: x.id})).data; got.set(x.id, URL.createObjectURL(new Blob([Uint8Array.from(atob(d.b64), c => c.charCodeAt(0))], {type: d.mime}))); }
       if (L === x) { au.src = got.get(x.id); au.load(); }
     }
-    if (L === x) { ready = true; wait(x.youtube ? YTN : ""); }
+    if (L === x) { ready = true; wait(x.youtube ? (x.dub ? DUB : YTN) : ""); }
   } catch (e) { if (L === x) wait(NG); }
 }
 let ytApi = null;
@@ -328,7 +330,7 @@ function ytLoad(x) {
   return ytApi.then(() => new Promise((ok, ng) => {
     if (L !== x) return ok();
     $("#ytbox").innerHTML = '<div id="ytp"></div>'; ytWant = -1;
-    const p = ytp = new window.YT.Player("ytp", {host: "https://www.youtube-nocookie.com", videoId: x.youtube, playerVars: {start: Math.floor(x.lines[0].s), rel: 0, playsinline: 1, origin: location.origin},
+    const p = ytp = new window.YT.Player("ytp", {host: "https://www.youtube-nocookie.com", videoId: x.youtube, playerVars: {start: Math.floor(x.lines[0].s), hl: "ja", rel: 0, playsinline: 1, origin: location.origin},
       events: {onReady: () => { p.setPlaybackRate(window.apRate || 1); ok(); }, onError: () => ng(new Error("youtube")), onStateChange: e => {
         if (L !== x || p !== ytp || !ready) return;
         if (e.data === 1 && !playing && !endAt) {   // 動画の方の再生を押した：こちらの再生と同じ扱い（使う所の外なら、はじめから）
@@ -407,7 +409,7 @@ function home() {
   const nx = nextLesson(), has = LVS.filter(k => DB.lessons.some(x => x.level === k)), lvs = MIHON || !has.length || has.includes("N4") ? has : [LOW, ...has];
   if (!lvs.includes(lv)) lv = nx ? nx.level : lvs[0];
   $("#lvs").innerHTML = lvs.map(k => `<button class="press" role="tab" data-lv="${k}" aria-selected="${k === lv}"><b>${k}</b><small>${k[0] === "N" ? "JLPT" : "本物 真实"}</small></button>`).join("");
-  $("#lvnote").textContent = MIHON ? "見本です。実際の教材では、ご本人の音声に日本語の字幕と中国語の訳を付け、お名前と番組へのリンクを出します。見られるのはログインした受講生だけです。" : DB.lessons.some(x => x.level === lv && real(x)) ? "「本物」「動画」は、作った人の許可をもらって使っています。外に出さないでください。标有「本物」「動画」的内容已获得作者许可，请勿外传。" : "";
+  $("#lvnote").textContent = MIHON ? "見本です。実際の教材では、ご本人の音声に日本語の字幕と中国語の訳を付け、お名前と番組へのリンクを出します。見られるのはログインした受講生だけです。" : DB.lessons.some(x => x.level === lv && real(x)) ? "「本物」「動画」は、作った人の許可や、国の利用の決まりにそって使っています。外に出さないでください。标有「本物」「動画」的内容已获得作者许可，或依照政府的使用规定使用，请勿外传。" : "";
   $("#lvs").hidden = !lvs.length;
   const say = !lvs.length ? {wait: "読み込んでいます… 正在加载…", lock: "スクールから届いた専用リンクを開くか、下にコードを入れてください。请打开学校发来的专用链接，或在下方输入验证码。", fail: "つながりませんでした。少し待って、開き直してください。连接失败，请稍后重新打开。"}[net] || ""
     : lv === LOW ? "N5・N4の回は、まだありません。先に、N3の短い昔話を、ゆっくり聞いてみましょう。目前还没有N5、N4的内容。可以先慢慢听N3的短篇故事。" : "";
