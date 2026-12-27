@@ -434,7 +434,8 @@ function open(x) {
   L = x; lv = x.level; cat = catOf(x); store.set(s => s.cat = cat); loopSeg = null; $("#home").hidden = true; $("#lesson").hidden = false;
   if (FLAT) store.set(s => s.lv = lv); v.load(L); $("#player").classList.add("idle"); $("#player").classList.toggle("yt", !!L.youtube);
   $("#credit").innerHTML = esc(L.credit) + "<br>" + [[L.source_url, L.youtube || L.video && !L.stream ? "この動画の、もとの回" : "この音の、もとの回"], [L.show_url, srcName(L) + " のサイト"], [L.site, L.site_name || ""]].filter(a => /^https:\/\//.test(a[0] || "")).map(a => `<a href="${esc(a[0])}" target="_blank" rel="noopener">${esc(a[1])}</a>`).join("");
-  const r9 = $('[data-rate="0.9"]'); r9.hidden = !!L.youtube; if (L.youtube && v.playbackRate === .9) setRate(1);   // YouTube は 0.9 に対応していない $("#player").classList.toggle("vert", !!L.vertical);
+  const r9 = $('[data-rate="0.9"]'); r9.hidden = !!L.youtube; if (L.youtube && v.playbackRate === .9) setRate(1);   /* YouTube は 0.9 に対応していない */
+  $("#player").classList.toggle("vert", !!L.vertical);
   const rep = $("#rep"), mn = L.repeat === "minute";   // レベル5：1分ずつの区間をくり返す／ほか：今の文をもう一回
   rep.hidden = !mn; $("#again").hidden = $("#bk").hidden = $("#nxl").hidden = mn; $(".tp").classList.toggle("solo", mn); held = null; paintBtns();
   if (mn) {
