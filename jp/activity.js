@@ -20,7 +20,7 @@ window.apWords = function (id) {
   /* JPSH（日本語・2026-12-05）：jp/data/words_<id>.json（[{w,r,pos,en}]）をそのまま読む。表＝w、裏＝en（意味）と r（読み。4つ目） */
   if (S.jp) return fetch("/jp/data/words_" + id + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (a) { var c = (S.words.courses || []).filter(function (x) { return x.id === id; })[0] || {};
-      return a.length ? { id: id, title: (c.g ? c.g + " " : "") + (c.t || id), words: a.map(function (x) { return [x.w, [[x.zh || x.en, ""]], null, x.r]; }) } : null; })
+      return a.length ? { id: id, title: (c.g ? c.g + " " : "") + (c.t || id), words: a.map(function (x) { return [x.w, [[apTr.of(x), ""]], null, x.r]; }) } : null; })
     .catch(function () { return null; });
   if (S.login) {
     var pk = null; try { pk = JSON.parse(localStorage.getItem("jp_pk") || "null"); } catch (e) {}
@@ -38,6 +38,12 @@ window.apWords = function (id) {
     s.onerror = function () { done(null); };
     document.head.appendChild(s);
   });
+};
+
+/* もう練習した記録・決めたゴールがあるか（日本語アプリの /start/ に通すかどうか） */
+window.apHasRec = function () {
+  var g = function (k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, o = g("jp_goals");
+  return !!(Object.keys(g("jp_activity")).length || Object.keys(g("jp_jishu").done || {}).length || Object.keys(g("jp_fix")).length || o.hist || o.m3Text || o.monthText);
 };
 
 /* ---- A-PUSH 共通の記録（kanri.apush.jp）につなぐ。2026-10-16 ----
@@ -64,6 +70,8 @@ window.apWords = function (id) {
       /* 日本語アプリ（2026-12-06 kimi）：入会して、まだ単語のレベルテストをしていない人は、どのページからもテストへ（英語版の /start/ と同じ半強制） */
       if (S0.jp && S0.vocabTest && sid && nm && inok && !JSON.parse(localStorage.getItem("jp_vocab") || "null") && !/^\/words\/check/.test((location.pathname.slice(3)||"/"))) { location.replace("/jp/words/check.html?full=1"); return; }
       if (sid && nm && inok && !g0.why && !S0.jp && !/^\/(start\/|words\/check)/.test((location.pathname.slice(3)||"/"))) location.replace("/jp/start/");
+      /* 日本語アプリ（2026-12-26）：はじめての人だけ、「なぜ」へ（英語版と同じ形）。もう練習の記録がある人は止めない＝計画のページの1行から開ける */
+      if (sid && nm && inok && !g0.why && !apHasRec() && !/^\/(start\/|words\/check)/.test((location.pathname.slice(3)||"/"))) location.replace("/jp/start/");
     } catch (e) {}
   }
   /* スマホを替えて生徒IDで入り直した時：前の記録を、このページの記録（ap_activity）に戻す。数は大きい方。
